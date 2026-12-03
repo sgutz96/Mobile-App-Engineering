@@ -214,10 +214,11 @@ Estos temas no forman parte de la secuencia principal, pero pueden trabajarse co
 
 ## Estructura del repositorio
 
-El repositorio está organizado en carpetas, una por clase:
+El repositorio está organizado en carpetas, una por clase, más una carpeta de talleres:
 
 ```
-curso-flutter/
+USBAcademic_MultimediaMoviles/
+├── Talleres/
 ├── clase-01-entorno-dart-basico/
 ├── clase-02-widgets-basicos/
 ├── clase-03-temas-estilizado/
@@ -242,7 +243,7 @@ Cada carpeta contiene el código de la clase, los ejercicios propuestos y, cuand
 
 ## Requisitos
 
-- **Flutter:** versión 3.24 o superior
+- **Flutter:** versión 3.35 o superior
 - **Dart:** versión 3.x (incluida con Flutter)
 - **IDE recomendado:** Android Studio o VS Code con las extensiones de Flutter y Dart
 - **Dispositivo de pruebas:** emulador de Android o dispositivo físico con depuración USB activada
@@ -263,13 +264,13 @@ Para comenzar a trabajar con el código, sigue estos pasos:
 1. Clona este repositorio:
 
    ```bash
-   git clone https://github.com/tuusuario/curso-flutter.git
+   git clone https://github.com/sgutz96/USBAcademic_MultimediaMoviles.git
    ```
 
 2. Entra en la carpeta del repositorio y luego en la clase que quieras ejecutar:
 
    ```bash
-   cd curso-flutter/clase-01-entorno-dart-basico
+   cd USBAcademic_MultimediaMoviles/clase-01-entorno-dart-basico
    ```
 
 3. Instala las dependencias:
@@ -283,5 +284,3 @@ Para comenzar a trabajar con el código, sigue estos pasos:
    ```bash
    flutter run
    ```
-
-Reemplaza `tuusuario` por el nombre de usuario del repositorio real antes de publicarlo.

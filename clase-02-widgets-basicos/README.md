@@ -1,0 +1,953 @@
+# Clase 02: Widgets Básicos, Identidad Visual (Logo y Tipografía) y Pantalla de Inicio del Catálogo
+
+## Objetivo
+
+Comprender la idea central de Flutter: **todo es un widget**. Se trabajan los widgets `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`, y se aprende a **leer y a escribir el árbol de widgets** que forma una pantalla. Con ellos se arma, paso a paso, la **pantalla de inicio del catálogo de películas** usando datos estáticos.
+
+Además, la clase aborda la **identidad visual de la app**: por qué una app bien presentada importa, cómo convertir el **logo** que ya sabes crear en el **ícono de la aplicación** y cómo elegir y aplicar **tipografías** pensando en legibilidad y en diseño.
+
+---
+
+## Tarea: Pantalla de Inicio del Catálogo de Películas
+
+Para esta entrega semanal, construirás la **pantalla de inicio de tu catálogo de películas** con datos fijos: una película destacada, una lista de películas populares, el logo de tu app en la barra superior y tu propio ícono instalado en el dispositivo. Esta pantalla es la base del proyecto integrador: **la Clase 03 continuará sobre ella**.
+
+### Requisitos obligatorios del entregable
+
+1. **Widgets y árbol documentado:** La pantalla debe usar, con sentido, los siete widgets de la clase: `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`. Incluir en el `README.md` del proyecto el **árbol de widgets** de la pantalla (en texto, como el de la guía, o con una captura del *Flutter Inspector*).
+2. **Datos estáticos y pantalla completa:** Crear el modelo `Pelicula` en `lib/models/` y una lista de **mínimo 6 películas** en `lib/data/`. La pantalla debe mostrar **una película destacada** (usando `Stack`: imagen, degradado y texto encima) y **una lista de tarjetas** generadas a partir de los datos. Las imágenes se cargan desde `assets/img/`. Ningún dato de película se escribe a mano dentro de la pantalla.
+3. **Logo e ícono de la app:** Usar el logo propio como **ícono de la aplicación** (visible en el menú del dispositivo, sin el ícono de Flutter), cambiar el **nombre de la app** que aparece bajo el ícono y mostrar el logo en la barra superior (`AppBar`).
+4. **Tipografías propias:** Usar **dos familias** (una para títulos y otra para texto de lectura), incluidas como archivos en `assets/fonts/` y declaradas en `pubspec.yaml`. Aplicarlas con una jerarquía clara de tamaños y pesos. Justificar la elección en el `README.md` del proyecto (2 o 3 líneas por familia).
+5. **Git y evidencias:** Repositorio público con **mínimo 3 commits descriptivos** hechos desde terminal, sin `build/` ni `.dart_tool/`. Incluir en `docs/` dos capturas: `inicio.png` (la pantalla en ejecución) e `icono-app.png` (el ícono y el nombre de la app en el menú del dispositivo).
+
+> **Alcance:** los colores y estilos se escriben directamente en los widgets. La Clase 03 los centraliza en un tema (`ThemeData`). No se usan aún `ListView`, navegación ni estado: la lista se arma con datos fijos y la interacción llegará más adelante.
+
+---
+
+## Rúbrica de Evaluación (nota máxima: 5.0)
+
+| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **1. Widgets y árbol** | Usa los 7 widgets con sentido y anidación legible. No hay franjas amarillas de desbordamiento. El árbol documentado en el `README.md` coincide con el código. | Usa entre 5 y 6 de los 7 widgets, o el árbol no está documentado o no coincide con el código. | Usa 4 o menos widgets, o la pantalla muestra desbordamientos (*overflow*) visibles. | No presenta código modificado. | **/ 1.0** |
+| **2. Datos y contenido** | Modelo `Pelicula` y datos en archivos propios, mínimo 6 películas. Destacada con `Stack` y lista generada desde los datos. Imágenes desde `assets/` con `BoxFit.cover` y bien proporcionadas. | Datos correctos pero menos de 6 películas, o textos de películas escritos a mano en la pantalla, o imágenes deformadas. | Tarjetas copiadas una a una con datos fijos, o imágenes que no cargan. | No presenta pantalla de inicio. | **/ 1.0** |
+| **3. Logo e ícono de la app** | Ícono propio visible en el dispositivo (captura), con versión adaptable de Android, nombre de app actualizado y logo en el `AppBar`. No queda el ícono de Flutter. | El ícono cambió pero se recorta mal en la máscara circular, falta el logo en el `AppBar`, o el nombre sigue siendo `clase02_flutter`. | Sigue el ícono por defecto de Flutter o la configuración del ícono tiene errores. | No presenta logo ni ícono. | **/ 1.0** |
+| **4. Tipografía** | Dos familias locales declaradas en `pubspec.yaml` y aplicadas con jerarquía clara. Tildes y `ñ` se ven bien, el contraste es suficiente y hay justificación breve en el `README.md`. | Usa una sola familia, o la aplica solo en parte de la pantalla, o falta la justificación. | La fuente está declarada pero no se ve aplicada (el nombre no coincide), o el texto es difícil de leer por tamaño o contraste. | Usa solo la fuente por defecto. | **/ 1.0** |
+| **5. Git y evidencias** | Repositorio público limpio (sin `build/` ni `.dart_tool/`), mínimo 3 commits semánticos y las dos capturas en `docs/`. | Funcional, pero con commits genéricos, menos de 3 commits o falta una de las capturas. | Archivos subidos manualmente desde la web de GitHub, el repositorio incluye `build/` o es privado. | No entrega enlace al repositorio. | **/ 1.0** |
+
+---
+
+## Dinámica de clase: "Armando la Pantalla de Inicio, Widget por Widget"
+
+* **Duración sugerida:** 120 minutos
+* **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
+
+### Cronograma de la sesión
+
+1. **Bloque 1: Calentamiento, importancia de las apps y "todo es un widget" (20 min)**
+   * Discusión: qué apps usamos a diario, qué las hace buenas y qué comunica su ícono y su primera pantalla.
+   * Idea central de Flutter: la interfaz es un **árbol de widgets**. Lectura del árbol de la pantalla que se va a construir.
+2. **Bloque 2: Laboratorio guiado, `Text`, `Container`, `Row`, `Column` e `Icon` (25 min)**
+   * Preparación del proyecto y experimentos pequeños con *hot reload*.
+   * Ejes principal y cruzado de `Row` y `Column`.
+3. **Bloque 3: `Stack` e `Image`, la película destacada (20 min)**
+   * Imagen de fondo, degradado y texto superpuesto con `Stack` y `Positioned`.
+4. **Bloque 4: Reto práctico, datos estáticos y tarjetas (25 min)**
+   * Modelo `Pelicula`, lista de datos y tarjetas generadas con `for`.
+   * *Checkpoint en aula:* revisión de pantallas para validar rutas de imágenes, desbordamientos y uso del *Flutter Inspector*.
+5. **Bloque 5: Identidad visual, logo y tipografía (20 min)**
+   * Fuentes en `pubspec.yaml`, ícono de la app con `flutter_launcher_icons` y cambio del nombre.
+6. **Bloque 6: Git, documentación y cierre (10 min)**
+   * Commits por etapas, README con árbol de widgets y `git push`.
+
+---
+
+## Fundamentos teóricos de la semana
+
+### ¿Por qué importan las aplicaciones móviles?
+
+El teléfono es el dispositivo personal que más acompaña a las personas durante el día. Por eso, una gran parte de lo que se hace hoy con tecnología (pagar, moverse por la ciudad, estudiar, ver una película, pedir comida, hablar con otras personas) ocurre dentro de una **app**.
+
+* **Siempre a la mano:** la app vive en la pantalla de inicio. Su ícono es una **presencia diaria de la marca**, incluso cuando no se abre.
+* **Aprovecha el dispositivo:** cámara, ubicación, sensores, biometría y notificaciones se integran de forma directa y confiable.
+* **Experiencia fluida y offline:** puede guardar datos en el dispositivo y seguir funcionando con poca o ninguna conexión.
+* **Canal directo con el usuario:** permite construir una relación continua (notificaciones, cuentas, preferencias, favoritos) y sostiene modelos de negocio como suscripciones, compras dentro de la app, publicidad o comercio electrónico.
+* **Un medio para el perfil Multimedia:** una app es un producto donde conviven diseño visual, imagen, tipografía, movimiento, narrativa e interacción. Es también una pieza fuerte de portafolio.
+
+| Aspecto | Sitio web (responsive) | Aplicación móvil |
+| :--- | :--- | :--- |
+| **Acceso** | Se abre desde el navegador con una URL | Se instala desde una tienda y vive en la pantalla de inicio |
+| **Funciones del dispositivo** | Acceso más limitado y desigual entre navegadores | Acceso amplio a cámara, sensores, notificaciones y almacenamiento |
+| **Uso sin conexión** | Limitado | Posible y controlado por la app |
+| **Presencia de marca** | Una pestaña entre muchas | Un ícono propio, siempre visible |
+| **Distribución** | Publicar y listo | Requiere compilar y publicar en tiendas (se ve en la Clase 16) |
+
+> **¿Qué hace buena a una app?** Un propósito claro, una primera pantalla que se entiende en pocos segundos, una identidad visual coherente (logo, color y tipografía), texto legible y respuesta rápida. La primera impresión se juega en tres lugares: **el ícono, la pantalla de inicio y la tipografía**. Esta clase trabaja los tres.
+
+---
+
+### Todo es un widget
+
+En Flutter, **cada elemento de la interfaz es un widget**: un texto, un botón, un margen, una imagen, una fila y hasta la propia aplicación. Los widgets se **anidan** unos dentro de otros y forman un **árbol**. Construir una pantalla es decidir qué widget contiene a cuál.
+
+Un widget propio es una clase que extiende `StatelessWidget` y devuelve otros widgets en su método `build`:
+
+```dart
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Text('Hola, widgets');   // build siempre devuelve un widget
+  }
+}
+```
+
+* **`Stateless`** significa "sin estado interno": el widget se dibuja igual siempre que reciba los mismos datos. El estado (datos que cambian) se estudia en la Clase 08.
+* **`const`** en un widget indica que no cambiará nunca, y Flutter puede reutilizarlo sin reconstruirlo. El analizador de código sugiere agregarlo cuando es posible.
+* **Estructura básica de una pantalla:** `Scaffold` (el esqueleto) con un `appBar` (barra superior) y un `body` (el contenido).
+
+---
+
+### Los widgets de la clase
+
+| Widget | Para qué sirve | Propiedades clave |
+| :--- | :--- | :--- |
+| **`Text`** | Muestra texto | `style` (`TextStyle`), `maxLines`, `overflow`, `textAlign` |
+| **`Container`** | Caja que agrupa un hijo y le da tamaño, espacio y apariencia | `padding`, `margin`, `width`, `height`, `decoration` (`BoxDecoration`: `color`, `borderRadius`, `border`, `gradient`) |
+| **`Row`** | Coloca hijos en **horizontal** | `children`, `mainAxisAlignment`, `crossAxisAlignment`, `mainAxisSize` |
+| **`Column`** | Coloca hijos en **vertical** | Las mismas que `Row` |
+| **`Stack`** | **Superpone** hijos uno sobre otro | `children`, `alignment`; con `Positioned` se ubica cada hijo |
+| **`Image`** | Muestra una imagen | `Image.asset(...)`, `fit`, `width`, `height` |
+| **`Icon`** | Muestra un ícono vectorial | `Icons.xxx`, `size`, `color` |
+
+**Widgets de apoyo** que aparecerán en la guía: `Scaffold`, `AppBar`, `SafeArea`, `SingleChildScrollView` (permite desplazar el contenido), `SizedBox` (espacio fijo entre widgets), `ClipRRect` (recorta con esquinas redondeadas) y `Expanded` (reparte el espacio sobrante, se profundiza en la Clase 04).
+
+> **Regla práctica:** `Container` para dar caja y fondo, `Padding`/`SizedBox` para separar, `Row` y `Column` para ordenar, `Stack` solo cuando algo debe quedar *encima* de otra cosa.
+
+---
+
+### Row y Column: eje principal y eje cruzado
+
+`Row` y `Column` ordenan a sus hijos a lo largo de un **eje principal** y los alinean en el **eje cruzado** (el perpendicular).
+
+| | Eje principal (`mainAxis`) | Eje cruzado (`crossAxis`) |
+| :--- | :--- | :--- |
+| **`Row`** | Horizontal | Vertical |
+| **`Column`** | Vertical | Horizontal |
+
+| `mainAxisAlignment` | Efecto |
+| :--- | :--- |
+| `start` / `center` / `end` | Agrupa los hijos al inicio, centro o final |
+| `spaceBetween` | Primer y último hijo en los extremos, espacio igual entre ellos |
+| `spaceAround` / `spaceEvenly` | Reparte el espacio libre alrededor o de forma pareja |
+
+Para `crossAxisAlignment` los valores habituales son `start`, `center`, `end` y `stretch` (estira los hijos a todo el ancho o alto disponible).
+
+> **Importante:** una `Column` ocupa por defecto **todo el alto disponible** (`mainAxisSize: MainAxisSize.max`). Cuando se quiere que ocupe solo lo que necesita, se usa `mainAxisSize: MainAxisSize.min`.
+
+---
+
+### Stack y Positioned
+
+`Stack` apila sus hijos: el primero queda al fondo y el último arriba. Su tamaño lo define el hijo **no posicionado** más grande. Con `Positioned` se fija un hijo a los bordes del `Stack`:
+
+```dart
+Stack(
+  children: [
+    Image.asset('assets/img/pelicula_1.jpg'),        // fondo
+    Positioned(left: 16, bottom: 16, child: Text('Título')),   // encima, abajo a la izquierda
+  ],
+)
+```
+
+`Positioned.fill` estira un hijo para cubrir todo el `Stack`, y es la forma habitual de poner un **degradado** sobre una imagen para que el texto se lea bien.
+
+---
+
+### Leer el árbol de widgets
+
+Leer el árbol es la habilidad central de esta clase: dado un diseño, saber qué widgets lo componen y cómo se anidan. El árbol de la pantalla de esta clase es:
+
+```text
+MaterialApp
+└── HomeScreen
+    └── Scaffold
+        ├── AppBar
+        │   └── Row
+        │       ├── Image            (logo)
+        │       ├── SizedBox
+        │       └── Text             (nombre de la app)
+        └── SafeArea
+            └── SingleChildScrollView
+                └── Column
+                    ├── Text         ("Destacada")
+                    ├── ClipRRect
+                    │   └── Stack
+                    │       ├── Image
+                    │       ├── Positioned.fill → Container   (degradado)
+                    │       └── Positioned → Column
+                    │           ├── Container → Text          (etiqueta de género)
+                    │           ├── Text                      (título)
+                    │           └── Row → Icon + Text         (calificación)
+                    ├── Text         ("Populares")
+                    └── Container × n    (una tarjeta por película)
+                        └── Row
+                            ├── ClipRRect → Image
+                            └── Expanded → Column
+                                ├── Text (título)
+                                ├── Text (género y año)
+                                ├── Row → Icon + Text
+                                └── Text (sinopsis)
+```
+
+Con la app en ejecución, el **Flutter Inspector** (en Android Studio, o en las *DevTools* desde VS Code) muestra este mismo árbol y permite seleccionar un elemento de la pantalla para ver qué widget lo produce.
+
+---
+
+### Identidad visual: el logo como ícono de la app
+
+Ya sabes diseñar logos; en esta clase ese logo se convierte en el **ícono de la aplicación**. Esto es lo que debes tener en cuenta:
+
+**Archivos que necesitas**
+
+| Archivo | Descripción | Uso |
+| :--- | :--- | :--- |
+| `assets/icon/icon.png` | PNG **cuadrado de 1024 × 1024 px**, **opaco** (con el color de fondo incluido), logo centrado y sin esquinas redondeadas. | iOS y Android clásico |
+| `assets/icon/icon_foreground.png` | PNG de 1024 × 1024 px con **fondo transparente** y solo el logo, con aire alrededor. | Capa frontal del ícono adaptable de Android |
+| `assets/img/logo.png` | Logo en PNG con fondo transparente, para mostrar dentro de la app (por ejemplo, `AppBar`). | Interfaz |
+
+**Criterios de diseño**
+
+* **Forma simple y reconocible:** pocos elementos, uno o dos colores, alto contraste con el fondo.
+* **Debe leerse pequeño:** redúcelo a 48 × 48 px y comprueba que se sigue entendiendo. Evita textos largos y detalles finos.
+* **Deja margen de seguridad:** Android recorta el ícono con una máscara (círculo, cuadrado redondeado u otras formas según el fabricante). Mantén lo importante en el **centro, aproximadamente el 60 %** del lienzo.
+* **Coherencia:** usa la misma paleta y el mismo carácter visual de la app (colores y tipografía).
+* **iOS no admite transparencia** en el ícono, y exige que el diseño llene todo el cuadrado. Por eso `icon.png` es opaco y de borde a borde.
+* **Originalidad:** usa un logo propio. No copies marcas existentes.
+
+**Nombre de la app:** es el texto que aparece bajo el ícono. Debe ser **corto** (idealmente de unos 12 caracteres o menos) para que el sistema no lo trunque.
+
+> **Ícono adaptable de Android:** se compone de dos capas, una de fondo y una de frente, que el sistema recorta y puede mover ligeramente. Por eso se entrega el logo en una capa transparente aparte y el fondo como un color.
+
+---
+
+### Tipografía: legibilidad y diseño
+
+La tipografía es una de las decisiones que más afectan la percepción de una app, porque **casi toda la interfaz es texto**. Una buena elección equilibra dos objetivos: que el texto se **lea sin esfuerzo** y que **exprese la personalidad** del producto.
+
+**Principios**
+
+* **Máximo dos familias:** una para **títulos** (con carácter) y otra para **texto de lectura** (neutra y muy legible). Más familias generan ruido visual.
+* **Títulos con personalidad, cuerpo con claridad:** una fuente decorativa sirve en un título corto, pero cansa en un párrafo.
+* **La jerarquía se construye con tamaño y peso**, no con más fuentes. Un título más grande y en negrita, un metadato más pequeño y en gris.
+* **Tamaños en pantalla móvil:** el texto de lectura funciona bien desde **14 px** en adelante. Evita bajar de **12 px** y evita pesos muy finos en tamaños pequeños.
+* **Contraste suficiente:** la recomendación de accesibilidad (WCAG AA) es una relación de **4,5:1** para texto normal. Puedes comprobarlo con el *Contrast Checker* de WebAIM.
+* **Interlineado cómodo:** para párrafos, entre 1,4 y 1,6 veces el tamaño de letra (`height: 1.4` en `TextStyle`).
+* **Evita el texto todo en mayúsculas** en frases largas: se lee más lento.
+* **Verifica los caracteres del español:** la fuente debe incluir `á é í ó ú ñ ü ¿ ¡`. Si faltan, aparecen cuadros vacíos.
+* **Respeta el tamaño de texto del usuario:** quien aumenta la letra en los ajustes del teléfono no debe ver la interfaz rota. Por eso no se fijan alturas ajustadas en cajas que contienen texto.
+
+**Pareja de fuentes sugeridas** (todas en [Google Fonts](https://fonts.google.com/), con licencia libre que permite incluirlas en una app):
+
+| Estilo | Títulos | Texto de lectura | Cuándo usarla |
+| :--- | :--- | :--- | :--- |
+| **Moderno y limpio** | Poppins | Lato | Catálogos, apps de contenido, interfaces actuales |
+| **Editorial / cine clásico** | Playfair Display | Source Sans 3 | Cartelera, crítica, estilo elegante |
+| **Cinematográfico** | Bebas Neue (solo títulos cortos) | Roboto | Afiches y portadas con impacto |
+| **Tecnológico** | Montserrat | Open Sans | Apps funcionales y neutras |
+
+**Escala tipográfica de la pantalla de esta clase:**
+
+| Rol | Familia | Tamaño | Peso |
+| :--- | :--- | :---: | :--- |
+| Título de la película destacada | Poppins | 26 | Bold (700) |
+| Título de sección | Poppins | 18 | SemiBold (600) |
+| Título de tarjeta | Poppins | 16 | SemiBold (600) |
+| Sinopsis (texto de lectura) | Lato | 14 | Regular (400) |
+| Género y año (metadatos) | Lato | 13 | Regular (400) |
+| Etiqueta | Lato | 12 | Bold (700) |
+
+> En la **Clase 03** esta escala se centralizará en el tema de la app (`ThemeData` y `TextTheme`), de modo que los estilos se definan una sola vez.
+
+---
+
+## Guía paso a paso
+
+### Paso 1: Crear el proyecto y limpiar la plantilla
+
+```bash
+flutter create clase02_flutter
+cd clase02_flutter
+```
+
+Reemplaza todo el contenido de `lib/main.dart` por:
+
+```dart
+import 'package:flutter/material.dart';
+import 'screens/home_screen.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'CineMóvil',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.indigo,
+          brightness: Brightness.dark,
+        ),
+        scaffoldBackgroundColor: const Color(0xFF0F172A),
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+```
+
+Crea el archivo `lib/screens/home_screen.dart` con una versión mínima para que el proyecto compile:
+
+```dart
+import 'package:flutter/material.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      body: Center(child: Text('Hola, widgets')),
+    );
+  }
+}
+```
+
+Ejecuta `flutter run` y comprueba que se ve el texto. Borra también el archivo `test/widget_test.dart` (hace referencia a la app de ejemplo que ya no existe y fallaría).
+
+---
+
+### Paso 2: Preparar los recursos (imágenes, logo y fuentes)
+
+**Estructura de carpetas de recursos:**
+
+```text
+clase02_flutter/
+└── assets/
+    ├── fonts/
+    │   ├── Poppins-Regular.ttf
+    │   ├── Poppins-SemiBold.ttf
+    │   ├── Poppins-Bold.ttf
+    │   ├── Lato-Regular.ttf
+    │   └── Lato-Bold.ttf
+    ├── icon/
+    │   ├── icon.png                  # 1024x1024, opaco
+    │   └── icon_foreground.png       # 1024x1024, fondo transparente
+    └── img/
+        ├── logo.png                  # logo para el AppBar
+        ├── pelicula_1.jpg
+        ├── pelicula_2.jpg
+        └── ... (mínimo 6)
+```
+
+**Fuentes:**
+
+1. Entra a [fonts.google.com](https://fonts.google.com/), busca **Poppins** y **Lato**, y descarga cada familia.
+2. Del archivo descomprimido copia a `assets/fonts/` solo los pesos que vas a usar (*Regular*, *SemiBold* y *Bold* para Poppins; *Regular* y *Bold* para Lato).
+3. **Los nombres de archivo pueden variar** según la versión de la descarga (algunas incluyen una carpeta `static/`). Copia el nombre exacto que descargaste en el `pubspec.yaml`.
+
+**Imágenes de las películas:**
+
+* Usa imágenes libres de derechos o de tu propia autoría (por ejemplo, de [Unsplash](https://unsplash.com/) o [Pexels](https://www.pexels.com/)), o afiches de tu propio diseño para películas ficticias.
+* **Reduce su tamaño** antes de usarlas: con unos 600 px de ancho y menos de 300 KB por imagen es suficiente. Las imágenes enormes ralentizan la app.
+* Nombres en minúsculas, **sin espacios ni tildes**.
+
+**Declarar recursos y fuentes en `pubspec.yaml`:**
+
+Busca la sección `flutter:` y déjala así. **La indentación con espacios (nunca tabuladores) es parte de la sintaxis de YAML**:
+
+```yaml
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/img/
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
+    - family: Lato
+      fonts:
+        - asset: assets/fonts/Lato-Regular.ttf
+        - asset: assets/fonts/Lato-Bold.ttf
+          weight: 700
+```
+
+Guarda y ejecuta:
+
+```bash
+flutter pub get
+```
+
+> `assets/img/` (con la barra final) declara **toda la carpeta**. La carpeta `assets/icon/` no se declara: solo la lee la herramienta que genera el ícono (Paso 6), la app no la carga al ejecutarse.
+
+---
+
+### Paso 3: Modelo y datos estáticos
+
+**`lib/models/pelicula.dart`**
+
+```dart
+class Pelicula {
+  final int id;
+  final String titulo;
+  final String genero;
+  final int anio;
+  final double calificacion;
+  final String imagen;
+  final String sinopsis;
+
+  const Pelicula({
+    required this.id,
+    required this.titulo,
+    required this.genero,
+    required this.anio,
+    required this.calificacion,
+    required this.imagen,
+    required this.sinopsis,
+  });
+}
+```
+
+Es la clase `Pelicula` de la Clase 01, ampliada. El constructor es `const` para poder declarar los datos como constantes.
+
+**`lib/data/peliculas.dart`**
+
+```dart
+import '../models/pelicula.dart';
+
+const List<Pelicula> peliculas = [
+  Pelicula(
+    id: 1,
+    titulo: 'Título de la película 1',
+    genero: 'Ciencia ficción',
+    anio: 2014,
+    calificacion: 8.7,
+    imagen: 'assets/img/pelicula_1.jpg',
+    sinopsis: 'Sinopsis corta y coherente con la imagen elegida.',
+  ),
+  Pelicula(
+    id: 2,
+    titulo: 'Título de la película 2',
+    genero: 'Drama',
+    anio: 2019,
+    calificacion: 8.5,
+    imagen: 'assets/img/pelicula_2.jpg',
+    sinopsis: 'Sinopsis corta y coherente con la imagen elegida.',
+  ),
+  // ... hasta completar mínimo 6 películas, cada una con un id distinto
+];
+```
+
+Registra el primer commit:
+
+```bash
+git init
+git add .
+git commit -m "chore: agregar recursos, fuentes, modelo y datos de peliculas"
+```
+
+---
+
+### Paso 4: Calentamiento, los widgets uno por uno
+
+Antes de armar la pantalla final, experimenta. Reemplaza el contenido de `home_screen.dart` por este ejemplo y úsalo con *hot reload*:
+
+```dart
+import 'package:flutter/material.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Hola, widgets')),
+      body: Center(
+        child: Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: Colors.indigo,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.movie, color: Colors.white),
+              SizedBox(width: 10),
+              Text(
+                'Mi primer widget compuesto',
+                style: TextStyle(color: Colors.white, fontSize: 18),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+**Tu turno (no se entrega, es para entender):**
+
+* Cambia `Row` por `Column` y observa cómo cambia el eje principal. Ajusta `mainAxisAlignment` y `crossAxisAlignment`.
+* Agrega `width: 300` al `Container` y prueba `mainAxisAlignment: MainAxisAlignment.spaceBetween` en el `Row` (quita antes `mainAxisSize: MainAxisSize.min`).
+* Reemplaza el `Icon` por `Image.asset('assets/img/pelicula_1.jpg', width: 60)` y prueba los valores de `fit`: `BoxFit.cover`, `contain` y `fill`.
+* Envuelve el `Container` dentro de un `Stack` junto a otro `Container` de otro color y observa el orden de las capas.
+* Escribe un texto más largo que la pantalla y observa la franja amarilla y negra de desbordamiento (`overflow`).
+
+---
+
+### Paso 5: Construir la pantalla de inicio
+
+Reemplaza `lib/screens/home_screen.dart` por la versión completa. Léela de arriba a abajo siguiendo el árbol de la teoría:
+
+```dart
+import 'package:flutter/material.dart';
+import '../data/peliculas.dart';
+import '../models/pelicula.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  // Colores (en la Clase 03 pasarán al tema de la app)
+  static const Color _fondo = Color(0xFF0F172A);
+  static const Color _fondoTarjeta = Color(0xFF1E293B);
+  static const Color _borde = Color(0xFF334155);
+  static const Color _acento = Color(0xFF38BDF8);
+
+  // Estilos de texto: títulos en Poppins, lectura en Lato
+  static const TextStyle _estiloSeccion = TextStyle(
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w600,
+    fontSize: 18,
+    color: Colors.white,
+  );
+  static const TextStyle _estiloTituloDestacada = TextStyle(
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w700,
+    fontSize: 26,
+    color: Colors.white,
+  );
+  static const TextStyle _estiloTituloTarjeta = TextStyle(
+    fontFamily: 'Poppins',
+    fontWeight: FontWeight.w600,
+    fontSize: 16,
+    color: Colors.white,
+  );
+  static const TextStyle _estiloMeta = TextStyle(
+    fontFamily: 'Lato',
+    fontSize: 13,
+    color: Color(0xFF94A3B8),
+  );
+  static const TextStyle _estiloCuerpo = TextStyle(
+    fontFamily: 'Lato',
+    fontSize: 14,
+    height: 1.4,
+    color: Color(0xFFCBD5E1),
+  );
+  static const TextStyle _estiloEtiqueta = TextStyle(
+    fontFamily: 'Lato',
+    fontWeight: FontWeight.w700,
+    fontSize: 12,
+    color: _fondo,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: _fondo,
+        title: Row(
+          children: [
+            Image.asset('assets/img/logo.png', height: 32),
+            const SizedBox(width: 10),
+            const Text(
+              'CineMóvil',
+              style: TextStyle(
+                fontFamily: 'Poppins',
+                fontWeight: FontWeight.w700,
+                fontSize: 20,
+              ),
+            ),
+          ],
+        ),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Destacada', style: _estiloSeccion),
+              const SizedBox(height: 12),
+              _construirDestacada(peliculas.first),
+              const SizedBox(height: 24),
+              const Text('Populares', style: _estiloSeccion),
+              const SizedBox(height: 12),
+              for (final pelicula in peliculas) _construirTarjeta(pelicula),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // Película destacada: imagen + degradado + texto, superpuestos con Stack
+  Widget _construirDestacada(Pelicula pelicula) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: Stack(
+        children: [
+          Image.asset(
+            pelicula.imagen,
+            width: double.infinity,
+            height: 240,
+            fit: BoxFit.cover,
+          ),
+          Positioned.fill(
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.transparent, Colors.black87],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 16,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: _acento,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(pelicula.genero, style: _estiloEtiqueta),
+                ),
+                const SizedBox(height: 8),
+                Text(pelicula.titulo, style: _estiloTituloDestacada),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    const Icon(Icons.star, color: Colors.amber, size: 18),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${pelicula.calificacion} · ${pelicula.anio}',
+                      style: _estiloCuerpo,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Tarjeta de película: Container con un Row (imagen + textos)
+  Widget _construirTarjeta(Pelicula pelicula) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: _fondoTarjeta,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: _borde),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.asset(
+              pelicula.imagen,
+              width: 80,
+              height: 110,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(pelicula.titulo, style: _estiloTituloTarjeta),
+                const SizedBox(height: 2),
+                Text(
+                  '${pelicula.genero} · ${pelicula.anio}',
+                  style: _estiloMeta,
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    const Icon(Icons.star, color: Colors.amber, size: 16),
+                    const SizedBox(width: 4),
+                    Text('${pelicula.calificacion}', style: _estiloMeta),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  pelicula.sinopsis,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: _estiloCuerpo,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+**Puntos para observar:**
+
+* `for (final pelicula in peliculas) _construirTarjeta(pelicula)` es un **`for` dentro de una lista de widgets**: genera una tarjeta por cada película. Es el `for` de la Clase 01 aplicado a la interfaz. En la Clase 10 se reemplaza por `ListView.builder`.
+* `Expanded` hace que la columna de textos use **solo el ancho sobrante** de la fila; sin él, un texto largo desborda.
+* `Column(mainAxisSize: MainAxisSize.min)` dentro de `Positioned` evita que la columna ocupe todo el alto del `Stack` y deje el texto arriba.
+* `ClipRRect` recorta la imagen con esquinas redondeadas. `Container` no recorta a sus hijos por sí solo.
+* `_construirDestacada` y `_construirTarjeta` son métodos auxiliares para mantener el código legible. En la **Clase 11** se convertirán en widgets propios y reutilizables.
+
+Con el logo ya incluido en `assets/img/logo.png`, ejecuta la app. Si no tienes aún el logo, deja un archivo provisional con ese nombre.
+
+```bash
+git add .
+git commit -m "feat: construir pantalla de inicio con Stack, Row y Column"
+```
+
+---
+
+### Paso 6: Ícono de la app y nombre
+
+**6.1 Configurar `flutter_launcher_icons`**
+
+Agrega el paquete como dependencia de desarrollo:
+
+```bash
+flutter pub add dev:flutter_launcher_icons
+```
+
+Luego agrega este bloque en `pubspec.yaml`, **al nivel de `flutter:`** (sin indentación, como una sección propia del archivo):
+
+```yaml
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#0F172A"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+```
+
+* `image_path`: el ícono opaco de 1024 × 1024 px.
+* `adaptive_icon_background`: color de fondo del ícono adaptable de Android (pon el color de tu paleta).
+* `adaptive_icon_foreground`: el logo con fondo transparente.
+* `remove_alpha_ios`: quita la transparencia en iOS, que no la admite.
+
+Genera los íconos:
+
+```bash
+flutter pub get
+dart run flutter_launcher_icons
+```
+
+La herramienta crea todos los tamaños necesarios dentro de `android/` y `ios/`.
+
+**6.2 Cambiar el nombre de la app (Android)**
+
+Abre `android/app/src/main/AndroidManifest.xml` y modifica el atributo `android:label` de la etiqueta `<application>`:
+
+```xml
+<application
+    android:label="CineMóvil"
+    android:name="${applicationName}"
+    android:icon="@mipmap/ic_launcher">
+```
+
+> Deja los demás atributos como están. Solo cambia el valor de `android:label`.
+
+**6.3 Reinstalar y verificar**
+
+Los cambios de ícono y nombre son **recursos nativos**: *hot reload* y *hot restart* no los aplican. Desinstala la app del dispositivo (o del emulador) y vuelve a ejecutarla:
+
+```bash
+flutter run
+```
+
+Sal de la app (botón de inicio) y busca el ícono en el menú de aplicaciones. Toma las dos capturas: `docs/inicio.png` (la app abierta) y `docs/icono-app.png` (el ícono y el nombre en el menú).
+
+```bash
+git add .
+git commit -m "feat: agregar icono propio y nombre de la app"
+```
+
+---
+
+### Paso 7: Documentar y subir a GitHub
+
+Reemplaza el `README.md` del proyecto por una versión propia con este contenido mínimo:
+
+```markdown
+# CineMóvil - Pantalla de inicio (Clase 02)
+
+Pantalla de inicio de un catálogo de películas con datos estáticos, hecha con Flutter.
+
+## Capturas
+![Pantalla de inicio](docs/inicio.png)
+![Ícono de la app](docs/icono-app.png)
+
+## Árbol de widgets
+(pega aquí el árbol de tu pantalla, como en la guía de la clase)
+
+## Tipografías
+- **Títulos: [nombre de la fuente].** Por qué la elegí (personalidad, relación con la temática).
+- **Texto de lectura: [nombre de la fuente].** Por qué la elegí (legibilidad, tamaños, tildes y ñ).
+
+## Identidad
+Breve descripción del logo: qué representa, qué colores usa y cómo se adapta a la paleta de la app.
+```
+
+Haz el commit de documentación y sube el proyecto:
+
+```bash
+git add .
+git commit -m "docs: agregar capturas, arbol de widgets y justificacion de tipografias"
+
+git status    # build/ y .dart_tool/ NO deben aparecer
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
+git push -u origin main
+```
+
+Estructura final esperada:
+
+```text
+clase02_flutter/
+├── android/ ios/ ...            # generados por Flutter (con tu ícono)
+├── assets/
+│   ├── fonts/
+│   ├── icon/
+│   └── img/
+├── docs/
+│   ├── inicio.png
+│   └── icono-app.png
+├── lib/
+│   ├── data/peliculas.dart
+│   ├── models/pelicula.dart
+│   ├── screens/home_screen.dart
+│   └── main.dart
+├── .gitignore
+├── pubspec.yaml
+└── README.md
+```
+
+---
+
+## Ejemplo y otras alternativas
+
+### Ejemplo de referencia (identidad de la app)
+
+* **Nombre:** *CineMóvil*
+* **Logo:** una claqueta o un triángulo de reproducción simplificado, en celeste (`#38BDF8`) sobre azul noche (`#0F172A`).
+* **Ícono adaptable:** fondo color azul noche, logo centrado en la capa frontal.
+* **Tipografías:** Poppins (títulos) y Lato (texto de lectura).
+* **Pantalla:** una película destacada con degradado y etiqueta de género, seguida de una lista de tarjetas con póster, título, género, año, calificación y sinopsis.
+
+### Otras alternativas técnicas
+
+1. **Fuentes con el paquete `google_fonts`:** `flutter pub add google_fonts` y luego `GoogleFonts.poppins(...)`. Es cómodo, pero por defecto **descarga la fuente por internet** la primera vez. Para esta clase se usan archivos locales porque la app funciona sin conexión y se entiende qué declara `pubspec.yaml`.
+2. **Ícono sin paquetes:** en Android Studio, clic derecho sobre la carpeta `android/app/src/main/res` > **New > Image Asset** genera los tamaños de forma visual. Es una opción válida, pero el resultado queda solo en el proyecto de Android.
+3. **`Card` en lugar de `Container`:** `Card` es un widget de Material que ya incluye elevación y bordes redondeados. Usamos `Container` porque permite ver y controlar cada propiedad de `BoxDecoration`.
+4. **`ListView` en lugar de `SingleChildScrollView` + `Column`:** `ListView` es más eficiente con listas largas. Se estudia en la Clase 10.
+5. **Espacios con `spacing`:** a partir de Flutter 3.27, `Row` y `Column` aceptan el parámetro `spacing` para separar hijos sin usar `SizedBox`. Con versiones anteriores no existe.
+6. **Logo en SVG:** el paquete `flutter_svg` permite mostrar logos vectoriales que escalan sin perder nitidez. Se puede explorar como ampliación.
+7. **Imágenes desde internet:** `Image.network('https://...')` sirve para prototipos, pero depende de la conexión. Se usará en la Clase 12 con una API.
+
+### Retos opcionales
+
+1. **Calificación sobre el póster:** coloca la calificación en una esquina de la imagen de la tarjeta usando un `Stack` y un `Positioned`.
+2. **Sombras:** agrega `boxShadow` a la `BoxDecoration` de las tarjetas.
+3. **Íconos de acción:** agrega a la `AppBar` el parámetro `actions` con un `Icon(Icons.search)` (aún sin funcionalidad).
+4. **Prueba de accesibilidad:** en los ajustes del teléfono aumenta el tamaño de la letra y comprueba que la pantalla no muestra desbordamientos.
+5. **Otra pareja de fuentes:** prueba la combinación *Editorial* de la tabla y compara la personalidad de la pantalla.
+
+---
+
+## Checklist de verificación y solución rápida de errores
+
+### Checklist antes de entregar
+
+- [ ] La pantalla usa `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`.
+- [ ] Existen `lib/models/pelicula.dart` y `lib/data/peliculas.dart` con mínimo 6 películas.
+- [ ] No hay franjas amarillas de desbordamiento ni advertencias en la consola.
+- [ ] Las imágenes cargan, están proporcionadas y no pesan demasiado.
+- [ ] Dos familias de fuentes en `assets/fonts/`, declaradas en `pubspec.yaml` y visibles en pantalla.
+- [ ] Las tildes y la `ñ` se ven correctamente.
+- [ ] El ícono propio aparece en el menú del dispositivo, con el nombre actualizado.
+- [ ] El logo aparece en el `AppBar`.
+- [ ] `README.md` con capturas, árbol de widgets y justificación de las tipografías.
+- [ ] Repositorio público con mínimo 3 commits desde terminal y sin `build/` ni `.dart_tool/`.
+
+### Errores frecuentes: widgets y diseño
+
+* **`A RenderFlex overflowed by N pixels on the right` (franja amarilla y negra):** el contenido de un `Row` o `Column` es más grande que el espacio. Envuelve el hijo largo en `Expanded`, limita el texto con `maxLines` y `overflow: TextOverflow.ellipsis`, o permite desplazar con `SingleChildScrollView`.
+* **`Incorrect use of ParentDataWidget`:** `Positioned` solo funciona como hijo directo de un `Stack`, y `Expanded` solo dentro de un `Row` o `Column`.
+* **`Cannot provide both a color and a decoration to the Container`:** si usas `decoration`, el color va dentro de `BoxDecoration(color: ...)`, no como parámetro aparte.
+* **`Not a constant expression` o `Invalid constant value`:** usaste `const` con un dato que se conoce al ejecutar (por ejemplo, `const Text(pelicula.titulo)`). Quita el `const` de ese widget.
+* **El texto del `Stack` queda arriba y no abajo:** falta `mainAxisSize: MainAxisSize.min` en la `Column` que está dentro del `Positioned`.
+* **Vertical viewport was given unbounded height:** colocaste un `ListView` o similar dentro de una `Column` sin límite de altura. En esta clase no hace falta `ListView`: usa `SingleChildScrollView` + `Column`.
+* **La imagen se ve estirada o deformada:** agrega `fit: BoxFit.cover` y define `width` y `height`.
+* **`Bad state: No element`:** usaste `peliculas.first` con una lista vacía. Verifica que `peliculas.dart` tenga datos.
+
+### Errores frecuentes: recursos, fuentes e ícono
+
+* **`Unable to load asset: "assets/img/pelicula_1.jpg"`:** la ruta no coincide (mayúsculas, extensión o carpeta), la carpeta no está declarada en `pubspec.yaml`, o no se ejecutó `flutter pub get`. Tras cambiar `pubspec.yaml` haz *hot restart* o vuelve a ejecutar la app.
+* **`Error on line X, column Y: Mapping values are not allowed here` en `pubspec.yaml`:** error de indentación. YAML usa **espacios** (no tabuladores) y cada nivel debe estar bien alineado.
+* **La fuente no se aplica y no aparece ningún error:** Flutter usa la fuente por defecto en silencio. Verifica que el nombre de `family:` en `pubspec.yaml` sea **idéntico** a `fontFamily:` en el código, que las rutas de los `.ttf` existan y que hayas reiniciado la app.
+* **Aparecen cuadros vacíos en lugar de tildes o `ñ`:** la fuente no incluye esos caracteres. Elige una con soporte para el alfabeto latino extendido (las de la tabla de la clase lo tienen).
+* **El peso (`FontWeight.w600`) no cambia el aspecto:** falta declarar ese archivo con su `weight:` en `pubspec.yaml`.
+* **El ícono no cambia en el dispositivo:** desinstala la app y ejecútala de nuevo. Si persiste, ejecuta `flutter clean`, `flutter pub get`, `dart run flutter_launcher_icons` y vuelve a ejecutar.
+* **El ícono se ve recortado en la máscara circular:** el logo ocupa demasiado de la capa frontal. Deja más aire alrededor (el centro, aproximadamente el 60 %) en `icon_foreground.png`.
+* **El ícono se ve con un cuadro negro en iOS:** el ícono tenía transparencia. Usa un `icon.png` opaco y mantén `remove_alpha_ios: true`.
+* **El nombre bajo el ícono sigue siendo `clase02_flutter`:** falta cambiar `android:label` en `AndroidManifest.xml`, o no desinstalaste la app antes de volver a ejecutarla.
+* **Aviso `'withOpacity' is deprecated`:** si usas transparencias en un color, reemplaza `color.withOpacity(0.5)` por `color.withValues(alpha: 0.5)` (disponible desde Flutter 3.27). En esta guía se evita con `Colors.black87` y `Colors.transparent`.
+
+### Errores frecuentes: Git
+
+* **`build/` o `.dart_tool/` aparecen en `git status`:** el `.gitignore` fue borrado o modificado. Restáuralo y ejecuta `git rm -r --cached build .dart_tool`.
+* **El repositorio pesa demasiado:** probablemente subiste imágenes sin reducir. Optimízalas antes de hacer commit.
+* **`rejected ... fetch first` al hacer `git push`:** creaste el repositorio en GitHub con README o `.gitignore`. Crea uno nuevo completamente vacío.
