@@ -21,13 +21,21 @@ Implementar persistencia local para conservar información entre ejecuciones. Se
 
 Se trabajan **Flutter** (lectura y escritura local), **Clean Code** (servicio/repositorio), **UX/UI** (continuidad y feedback) y **Evaluación de app** (pruebas de cierre, reapertura, actualización y eliminación).
 
-> **Requisito técnico:** Flutter 3.35 o superior, Dart 3.x y proyecto de la Clase 12. Instalar con `flutter pub add shared_preferences` y `flutter pub add sqflite path`. `sqflite` está orientado principalmente a plataformas móviles; verifica los destinos soportados.
+### Cambio pedagógico
+
+La persistencia se organiza alrededor de necesidades reales: preferencias simples con `shared_preferences` y datos estructurados con SQLite. El laboratorio principal será CRUD, recuperación al abrir y funcionamiento offline limitado a datos existentes. No duplicar ambos sistemas en profundidad: SQLite es la práctica estructurada principal.
+
+### Ejercicio asignado: Agenda de viajes guardada
+
+Esta clase empieza desde cero con `flutter create agenda_viajes`. Guarda una preferencia de unidad o región y destinos favoritos en SQLite. La reapertura debe conservar configuraciones y la lista de destinos; no continúes el proyecto de transporte.
+
+> **Requisito técnico:** Crear una app nueva con Flutter 3.35 o superior y Dart 3.x. Instalar `shared_preferences` y `sqflite path`. `sqflite` está orientado principalmente a plataformas móviles; verifica los destinos soportados.
 
 ## Tarea
 
-### Tus favoritos deben sobrevivir al cierre
+### Los destinos guardados deben sobrevivir al cierre
 
-Partirás del catálogo conectado a la API de la Clase 12. Implementarás almacenamiento local para que el usuario marque películas como favoritas, cierre la aplicación y las encuentre nuevamente al abrirla.
+Crea desde cero una agenda de viajes local. Implementa preferencias y una tabla SQLite para que el usuario marque destinos como favoritos, cierre la aplicación y los encuentre nuevamente al abrirla.
 
 ### Requisitos obligatorios del entregable
 
@@ -181,7 +189,7 @@ Cuando cambie el esquema, incrementa la versión y define `onUpgrade`. No borres
 
 ## Guía paso a paso
 
-1. Continúa desde Clase 12 y verifica el catálogo remoto.
+1. Crea desde cero el proyecto `agenda_viajes` con `flutter create` y verifica que compile.
 2. Instala `shared_preferences`, `sqflite` y `path`.
 3. Define una preferencia sencilla y su valor inicial.
 4. Crea `PreferenciasService` y prueba lectura/escritura.

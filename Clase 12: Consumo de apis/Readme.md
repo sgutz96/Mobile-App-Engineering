@@ -21,13 +21,21 @@ Integrar una API REST en Flutter mediante `http`, transformar respuestas JSON en
 
 Se articulan **Desarrollo con Flutter** (peticiones HTTP y widgets asíncronos), **Clean Code** (modelos y servicios separados), **UX/UI** (feedback y recuperación) y **Evaluación de app** (pruebas con respuestas válidas, vacías, lentas y fallidas).
 
-> **Requisito técnico:** Flutter 3.35 o superior, Dart 3.x, conexión a internet y proyecto funcional de la Clase 11. Instalar `http` con `flutter pub add http`.
+### Cambio pedagógico
+
+La petición remota debe responder a una necesidad visible del usuario. Además de cargar datos, la interfaz explica qué está ocurriendo y cómo recuperarse. Cada laboratorio debe distinguir loading, success, empty y error, y probar pérdida de conexión o JSON inesperado.
+
+### Ejercicio asignado: Información de transporte público
+
+Esta clase empieza desde cero con `flutter create transporte_publico`. Consulta una API pública de transporte, clima o alertas de ruta y convierte su JSON a modelos tipados. No reutilices el proyecto de finanzas ni continúes una app anterior.
+
+> **Requisito técnico:** Flutter 3.35 o superior, Dart 3.x y conexión a internet. Instalar `http` con `flutter pub add http`.
 
 ## Tarea
 
-### El catálogo se conecta al mundo real
+### La información de transporte se conecta al mundo real
 
-Partirás del proyecto de la Clase 11. El catálogo consultará una API pública de películas y mostrará información remota. La interfaz debe seguir siendo comprensible cuando la conexión sea lenta, no existan resultados o el servidor responda con un error.
+Crea desde cero un proyecto nuevo. La app consultará una API pública relacionada con transporte, clima o alertas y mostrará resultados remotos. La interfaz debe seguir siendo comprensible cuando la conexión sea lenta, no existan resultados o el servidor responda con un error.
 
 ### Requisitos obligatorios del entregable
 
@@ -203,7 +211,7 @@ No muestres tokens, URLs privadas ni trazas completas al usuario.
 
 ## Guía paso a paso
 
-1. Continúa desde la Clase 11 y verifica que compile.
+1. Crea el proyecto `transporte_publico` con `flutter create` y verifica que compile desde cero.
 2. Instala `flutter pub add http`.
 3. Selecciona una API pública y revisa documentación, límites y estructura JSON.
 4. Crea `lib/services/pelicula_service.dart`.

@@ -23,6 +23,17 @@ Comprender la idea central de Flutter: **todo es un widget**. Se trabajan los wi
 
 Además, la clase aborda la **identidad visual de la app**: por qué una app bien presentada importa, cómo convertir el **logo** que ya sabes crear en el **ícono de la aplicación** y cómo elegir y aplicar **tipografías** pensando en legibilidad y en diseño.
 
+### Secuencia de la clase
+
+1. **Problema UX:** identificar qué información necesita ver primero una persona al abrir el catálogo.
+2. **Concepto técnico:** usar widgets para expresar jerarquía visual, proximidad y alineación.
+3. **Laboratorio:** crear un wireframe sencillo en Figma y compararlo con el árbol de widgets.
+4. **Validación:** comprobar que jerarquía, lectura y composición sean comprensibles en teléfono.
+
+### Ejercicio asignado: Cartelera de eventos culturales
+
+Esta clase empieza desde cero con `flutter create cartelera_eventos`. Construye una pantalla de eventos culturales o conciertos con identidad propia. No reutilices ni continúes proyectos de la Clase 01.
+
 ---
 
 ## Tarea

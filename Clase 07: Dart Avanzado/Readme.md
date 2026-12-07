@@ -23,6 +23,14 @@ Profundizar en Dart para que la lógica del negocio viva en **funciones puras, d
 
 Al finalizar la sesión, el catálogo contará con filtros componibles, ordenamiento inmutable y una **simulación de carga con retardo y fallo controlado**, todo ejecutable desde consola mediante `dart run`.
 
+### Cambio pedagógico
+
+Esta clase introduce la lógica pura como un laboratorio independiente de la interfaz. También puede usarse el dominio del juego social para practicar, por ejemplo, filtros de actividades, ordenamiento por puntos y carga asíncrona de turnos. El resultado debe ser una función predecible y testeable, no una pantalla nueva.
+
+### Ejercicio asignado: Motor lógico de un torneo
+
+Esta clase empieza desde cero con `flutter create torneo_logico` o `dart create torneo_logico`. Implementa participantes, fases, puntuaciones y cierres de ronda como lógica pura. Practica funciones, colecciones, modelos y `Future`; no implemente una interfaz ni continúe una app anterior.
+
 > **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x: se emplean `switch` como expresión y `enum` con campos).
 
 ---
@@ -31,7 +39,7 @@ Al finalizar la sesión, el catálogo contará con filtros componibles, ordenami
 
 ### De la Lista al Detalle
 
-Partirás del **proyecto base de la Clase 06**. En esta sesión no se modifican pantallas ni widgets: todo el trabajo se concentra en la capa de dominio y datos (`lib/models/pelicula.dart`, `lib/logica/`) y en la batería de pruebas en `ejercicios_dart/`, dejando lista la lógica que alimentará el flujo de navegación entre lista y detalle.
+Crea desde cero un proyecto nuevo llamado `torneo_logico`. En esta sesión no se modifican pantallas ni se continúa una app anterior: el trabajo se concentra en la capa de dominio y datos (`lib/models/`, `lib/logica/`) y en ejercicios en `ejercicios_dart/`.
 
 ### Requisitos obligatorios del entregable
 
@@ -225,10 +233,11 @@ await for (final n in contar()) {
 
 ### Paso 1: Preparar el proyecto base
 
-Duplica el proyecto de la Clase 06 en una carpeta llamada `clase07_flutter` (excluyendo `build/`, `.dart_tool/` y `.git`, pero conservando `.gitignore`). Actualiza la propiedad `name:` en `pubspec.yaml` a `clase07_flutter`.
+Crea desde cero el proyecto asignado. No copies carpetas ni código de clases anteriores.
 
 ```bash
-cd clase07_flutter
+flutter create torneo_logico
+cd torneo_logico
 flutter pub get
 git init
 git add .

@@ -21,13 +21,21 @@ Aplicar animaciones implícitas y transiciones de navegación para comunicar cam
 
 Se integran **UX/UI** (continuidad y feedback), **Flutter** (widgets animados y rutas), **Clean Code** (componentes configurables) y **Evaluación de app** (fluidez, accesibilidad y preferencias de movimiento).
 
-> **Requisito técnico:** proyecto de la Clase 14, Flutter 3.35 o superior y Dart 3.x. No se requieren paquetes adicionales para los ejemplos principales.
+### Cambio pedagógico
+
+No se evalúa la cantidad de animaciones, sino el problema de comunicación o interacción que resuelve cada una. Toda transición debe mantener orientación, control de navegación, rendimiento y una alternativa accesible ante movimiento reducido.
+
+### Ejercicio asignado: Aplicación de bienestar diario
+
+Esta clase empieza desde cero con `flutter create bienestar_diario`. Anima únicamente acciones útiles de una rutina diaria: seleccionar una actividad, registrar progreso y volver al resumen. No continúes el catálogo local ni reutilices componentes completos de clases anteriores.
+
+> **Requisito técnico:** Proyecto nuevo con Flutter 3.35 o superior y Dart 3.x. No se requieren paquetes adicionales para los ejemplos principales.
 
 ## Tarea
 
-### Un catálogo que comunica con movimiento
+### Una rutina comunica con movimiento
 
-Partirás del proyecto reorganizado en la Clase 14. Aplicarás animaciones al catálogo y al recorrido desde una tarjeta hasta el detalle. El movimiento debe reforzar la comprensión, no convertirse en decoración que retrase tareas.
+Crea desde cero una aplicación de bienestar diario. Aplica animaciones al registro de una actividad y al recorrido hacia su resumen. El movimiento debe reforzar comprensión y feedback sin retrasar tareas ni ocultar controles.
 
 ### Requisitos obligatorios del entregable
 

@@ -23,13 +23,21 @@ Escalar el catálogo para que maneje **colecciones extensas y datos externos est
 
 Desde los pilares del curso, la sesión enfatiza **Clean Code** (separar el parseo de JSON y la lógica de filtrado de los widgets), **UX/UI** (scroll fluido a $60\text{–}120\text{ FPS}$, retroalimentación de búsqueda, estados vacío y de error de datos), **Desarrollo con Flutter** (construcción perezosa bajo demanda) y **Evaluación de app** (medición de elementos construidos en pantalla, resiliencia ante JSON malformado o vacío y pruebas sobre búsqueda/parseo).
 
+### Cambio pedagógico
+
+La colección debe permitir explorar información, no solo mostrar tarjetas. Además del catálogo de películas, puede trabajarse el archivo JSON de cartas o actividades del juego social. La interfaz debe diferenciar carga inicial, búsqueda activa, resultados y lista vacía.
+
+### Ejercicio asignado: Explorador de recetas
+
+Esta clase empieza desde cero con `flutter create explorador_recetas`. Carga al menos 10 recetas desde JSON local y usa `.builder`, búsqueda, filtros y estados vacío/error. No continúes el panel de equipo ni uses una API remota.
+
 > **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x) y paquete `provider` heredado de la Clase 09.
 
 ## Tarea
 
 ### De la Lista al Detalle
 
-Partirás del **proyecto de la Clase 09**. El catálogo migra de colecciones estáticas en memoria y `Wrap` completos hacia **constructores `.builder` / `.separated`** alimentados por un **archivo JSON local (`assets/data/peliculas.json`)** y equipados con **búsqueda en tiempo real** que conduce limpiamente a la pantalla de detalle.
+Crea desde cero un proyecto llamado `explorador_recetas`. Usa un JSON local propio, construye listas y cuadrículas bajo demanda y añade búsqueda, filtros y navegación al detalle sin continuar el panel de equipo.
 
 ### Requisitos obligatorios del entregable
 
@@ -193,10 +201,11 @@ Una búsqueda efectiva en aplicaciones móviles no solo filtra texto: **guía y 
 
 ### Paso 1: Preparar el proyecto base
 
-Duplica el proyecto de la Clase 09 en una carpeta llamada `clase10_flutter` (excluyendo `build/`, `.dart_tool/` y `.git`, pero conservando `.gitignore`). Actualiza `name:` en `pubspec.yaml` a `clase10_flutter` y verifica dependencias con `flutter pub get`:
+Crea desde cero el proyecto asignado. No copies carpetas ni código de clases anteriores.
 
 ```
-cd clase10_flutter
+flutter create explorador_recetas
+cd explorador_recetas
 flutter pub get
 git init
 git add .

@@ -23,6 +23,17 @@ En esta clase se construye un formulario de búsqueda para el catálogo, con cam
 
 Al finalizar, el catálogo tiene un formulario de búsqueda y filtros que muestra errores claros y lleva a una pantalla de resultados. Con esta clase se **cierra el primer corte**.
 
+### Secuencia de la clase
+
+1. **Problema UX:** ayudar al usuario a completar la búsqueda sin dudas ni errores evitables.
+2. **Concepto técnico:** usar controles, etiquetas, controladores y validadores.
+3. **Laboratorio:** diseñar estados vacío, obligatorio, error y éxito en el formulario.
+4. **Validación:** comprobar mensajes accionables, navegación por teclado, lector de pantalla y corrección de errores.
+
+### Ejercicio asignado: Buscador de adopción de mascotas o biblioteca
+
+Esta clase empieza desde cero con `flutter create buscador_adopcion` o `flutter create buscador_biblioteca`. Construye un formulario con filtros, validaciones, resultados y estado vacío propio de ese dominio. No continúes la guía turística.
+
 > **Requisito de versión:** Flutter 3.35 o superior (se usan `initialValue` en el menú desplegable e `InputDecorationThemeData`).
 
 ---
@@ -31,7 +42,7 @@ Al finalizar, el catálogo tiene un formulario de búsqueda y filtros que muestr
 
 ### Búsqueda y Filtros del Catálogo
 
-Partirás del **proyecto de la Clase 05** (catálogo con navegación).
+Crea desde cero un proyecto llamado `buscador_adopcion` o `buscador_biblioteca`, según el dominio asignado. No continúes la guía turística.
 
 ### Requisitos obligatorios del entregable
 
@@ -161,7 +172,7 @@ Para convertir texto en número usa `int.tryParse` o `double.tryParse`: devuelve
 
 ### Paso 1: Preparar el proyecto
 
-Copia el proyecto de la Clase 05 como `clase06_flutter`, sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`. Cambia `name:` en `pubspec.yaml`.
+Crea desde cero el proyecto asignado. No copies ni continúes el proyecto de la Clase 05.
 
 ```bash
 cd clase06_flutter

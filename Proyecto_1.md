@@ -4,6 +4,23 @@ Bienvenido al espacio central del **Primer Corte (Clases 01 a 06)**. Aquí encon
 
 Usa este documento como tu **lista de verificación (checklist)** cada semana para saber exactamente qué llevas avanzado y qué te falta por entregar.
 
+### Condición transversal de evaluación
+
+No basta con que el código tenga una función: debe utilizarse correctamente. La entrega debe mostrar decisiones de UX/UI justificadas, un flujo completo, contraste y etiquetas accesibles, pruebas con usuarios y una sustentación clara. El APK instalado es evidencia obligatoria de uso móvil; el despliegue web es complementario.
+
+### Metodología UX obligatoria
+
+La intervención debe seguir una secuencia visible:
+
+1. **Investigar:** delimitar usuarios, tarea principal y problemas observables.
+2. **Sintetizar:** documentar hallazgos y priorizar exactamente cuatro componentes.
+3. **Idear y prototipar:** justificar cambios y crear estados navegables en Figma.
+4. **Evaluar:** probar con 2–3 personas y registrar éxitos, dudas y errores.
+5. **Iterar:** aplicar al menos un ajuste derivado de la evaluación.
+6. **Comprobar:** volver a probar el flujo final en Android y documentar criterios de éxito.
+
+Cada evidencia debe indicar qué decisión produjo y qué dato la sustentó.
+
 ---
 
 ## 📋 Tablero de Control Rápido: ¿Qué debes entregar?
@@ -65,9 +82,11 @@ Implementa el flujo y las cuatro mejoras con las herramientas vistas en las Clas
 - [ ] **Pruebas de implementación:** Ejecutar `flutter analyze` y `flutter test`; probar además el flujo completo en emulador o dispositivo y registrar resultados de casos exitosos y errores.
 - [ ] **Historial Git:** Mantener al menos **6 commits semánticos**, hechos durante el desarrollo. El historial debe incluir cambios de implementación (`feat:`), pruebas (`test:`), correcciones derivadas de pruebas (`fix:`) y documentación (`docs:`); no se aceptan commits vacíos o agrupados al final.
 - [ ] **Repositorio:** GitHub público, sin `build/` ni `.dart_tool/`; incluye el código y los archivos de prueba.
-- [ ] **Despliegue obligatorio:** Ejecutar `flutter build web` y publicar la app en una URL accesible (por ejemplo, GitHub Pages, Firebase Hosting, Netlify o Vercel). Verificar en esa URL el flujo principal, rutas, fuentes e imágenes.
+- [ ] **APK obligatorio:** Compilar `flutter build apk --release`, instalar el APK en Android y probar el flujo completo en una pantalla real o emulador. Documentar navegación, validaciones, claro/oscuro, adaptación y teclado.
+- [ ] **Despliegue web:** Ejecutar `flutter build web` y publicar la app en una URL accesible (por ejemplo, GitHub Pages, Firebase Hosting, Netlify o Vercel). La versión web complementa la entrega y permite compartirla, pero no sustituye la comprobación en Android.
+- [ ] **Documento de release:** Registrar versión, identificador, pasos de build e instalación, dispositivo usado, resultados de pruebas y cualquier limitación conocida sin publicar claves o credenciales.
 - [ ] **README final:** Incluir enlace al deploy y al prototipo de Figma; referencia y alcance; diagrama de navegación; tabla de los cuatro componentes (problema, mejora y evidencia); resultados de pruebas funcionales/automatizadas y criterios de éxito.
-- [ ] **Evidencias:** Capturas comparativas de la referencia y la app implementada, pantallas del prototipo y evidencia de que el deploy funciona.
+- [ ] **Evidencias:** Capturas comparativas de la referencia y la app implementada, pantallas del prototipo, evidencia de instalación Android y evidencia de que el deploy web funciona.
 
 ---
 
@@ -77,9 +96,9 @@ Implementa el flujo y las cuatro mejoras con las herramientas vistas en las Clas
 | :--- | :--- | :--- | :--- | :--- |
 | **1. Réplica y diagnóstico** | El flujo de referencia está delimitado y reproducido en 3–4 pantallas; identifica problemas concretos y criterios de éxito. | El flujo se entiende, pero la referencia o los problemas están descritos superficialmente. | La app no guarda relación verificable con una referencia o intenta cubrirla completa sin foco. | No presenta el flujo. |
 | **2. Mejora de cuatro componentes** | Mejora exactamente 4 componentes, justifica cada cambio y presenta comparación antes/después con evidencia de prueba. | Presenta cuatro componentes, pero alguna mejora o su justificación no es clara. | Hay menos de cuatro mejoras verificables o cambios cosméticos sin resolver problemas. | No presenta mejoras. |
-| **3. Diseño y experiencia** | Prototipo o diseño documentado, tema coherente, contraste adecuado, adaptación a tamaños y flujo navegable consistente. | El flujo funciona, pero presenta inconsistencias menores de diseño o adaptación. | Interfaz confusa, ilegible o con desbordamientos que impiden completar la tarea. | No presenta diseño funcional. |
+| **3. Diseño, accesibilidad y usabilidad** | Prototipo probado, tema coherente, contraste ≥4.5:1, etiquetas y controles accesibles, adaptación y ajustes documentados. | Funciona con inconsistencias menores de contraste, etiquetas, adaptación o evidencia de prueba. | Interfaz confusa, inaccesible o con desbordamientos que impiden completar la tarea. | No presenta diseño funcional. |
 | **4. Implementación Flutter** | Usa las bases de Dart, widgets, `ThemeData`, diseño adaptable, navegación y formularios según el alcance elegido; pruebas y análisis sin errores críticos. | Funciona con faltantes puntuales en validación, tema, navegación o adaptabilidad. | No compila o el flujo principal no se puede completar. | No presenta código. |
-| **5. Evaluación, Git, deploy y documentación** | Pruebas documentadas, al menos 6 commits semánticos que incluyen implementación/pruebas/correcciones, deploy accesible y README con enlaces y evidencias. | Deploy o historial presentes, pero falta una prueba, evidencia o parte de la documentación. | No hay deploy funcional, pruebas rastreables o el historial no muestra el proceso. | No entrega el repositorio ni la documentación. |
+| **5. Evaluación, Android, Git y documentación** | APK instalado y probado, al menos 6 commits semánticos, pruebas documentadas, deploy web complementario y README completo. | APK, web o historial presentes, pero falta una prueba, evidencia o parte de la documentación. | No hay comprobación Android verificable, pruebas rastreables o historial suficiente. | No entrega el repositorio, APK ni documentación. |
 
 ---
 

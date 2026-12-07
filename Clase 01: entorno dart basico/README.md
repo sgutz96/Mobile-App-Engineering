@@ -23,6 +23,17 @@ Configurar un entorno estable de desarrollo móvil (**Flutter SDK, Android Studi
 
 Esta clase es la base de todo el curso: desde la Clase 02 se escribe Dart en cada widget, y la clase `Pelicula` que se crea hoy reaparece en el **proyecto integrador (catálogo de películas)**.
 
+### Secuencia de la clase
+
+1. **Problema UX:** identificar una dificultad observable en una app usada habitualmente.
+2. **Concepto técnico:** comprender el entorno, el proyecto Flutter y los fundamentos de Dart.
+3. **Laboratorio:** crear y ejecutar una app mínima, aplicar ajustes y resolver ejercicios de lenguaje.
+4. **Validación:** comprobar el entorno, Git y la ejecución en emulador o dispositivo sin personalizar en exceso la plantilla.
+
+### Ejercicio asignado: Inventario de videojuegos o gadgets
+
+Esta clase empieza desde cero con `flutter create inventario_gadgets`. Utiliza el inventario como temática exclusiva: objetos, estados, cantidades y clasificación básica. No continúes el proyecto de ninguna clase anterior.
+
 ---
 
 ## Tarea

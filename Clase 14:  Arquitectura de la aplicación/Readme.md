@@ -21,13 +21,21 @@ Refactorizar la aplicación en capas con responsabilidades definidas: modelos, s
 
 Se trabajan **Clean Code** (cohesión y bajo acoplamiento), **Flutter** (organización por capas o funcionalidades), **UX/UI** (consistencia sin alterar flujos) y **Evaluación de app** (análisis estático, DevTools y pruebas de regresión).
 
-> **Requisito técnico:** proyecto funcional de la Clase 13, Flutter 3.35 o superior, Dart 3.x y `provider`. Se reorganiza la aplicación existente; no se requiere cambiar su funcionalidad ni incorporar otro framework.
+### Cambio pedagógico
+
+Esta sesión audita y refactoriza el producto real del estudiante. Presentación, datos y lógica de negocio deben quedar separados; los modelos no conocen widgets y las vistas no ejecutan HTTP ni SQL. Conserva el flujo funcional mientras documenta dependencias y decisiones.
+
+### Ejercicio asignado: Catálogo de productos locales
+
+Esta clase empieza desde cero con `flutter create catalogo_locales`. Implementa primero un flujo pequeño de productos o comercios locales, luego organiza explícitamente modelos, servicios, repositorios, providers y vistas. No reutilices código de agenda de viajes ni automatices la reorganización sin explicar las responsabilidades.
+
+> **Requisito técnico:** Proyecto nuevo con Flutter 3.35 o superior, Dart 3.x y `provider`. Esta clase reorganiza esa aplicación desde su propio diseño de arquitectura.
 
 ## Tarea
 
 ### De un proyecto que funciona a uno mantenible
 
-Partirás de la aplicación de la Clase 13. Reorganizarás el código para separar API, persistencia, estado y pantallas. Debes conservar catálogo remoto, detalle, favoritos y preferencias persistentes.
+Crea desde cero el proyecto `catalogo_locales`. Diseña el flujo principal y luego reorganiza el código desde el inicio para separar API o datos locales, persistencia si aplica, estado y pantallas.
 
 ### Requisitos obligatorios del entregable
 

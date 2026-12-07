@@ -23,6 +23,17 @@ Convertir una app de una sola pantalla en una app con **varias pantallas conecta
 
 Al finalizar, al tocar una película del catálogo se abre su **detalle**, y desde allí se puede volver.
 
+### Secuencia de la clase
+
+1. **Problema UX:** describir qué tarea debe completar el usuario y qué decisiones toma al navegar.
+2. **Concepto técnico:** definir rutas, paso de datos, profundidad y retorno.
+3. **Laboratorio:** dibujar el user flow y implementarlo con `Navigator` y rutas con nombre.
+4. **Validación:** recorrer el flujo completo y verificar orientación, datos faltantes y regreso sin pantallas duplicadas.
+
+### Ejercicio asignado: Guía turística de la ciudad
+
+Esta clase empieza desde cero con `flutter create guia_turistica`. Implementa inicio, detalle y un destino adicional; usa objetos turísticos reales o ficticios documentados. No continúes el catálogo de cursos.
+
 > **Requisito de versión:** Flutter 3.35 o superior.
 
 ---
@@ -31,7 +42,7 @@ Al finalizar, al tocar una película del catálogo se abre su **detalle**, y des
 
 ### De la Lista al Detalle
 
-Partirás del **proyecto de la Clase 04** (catálogo adaptable) y agregarás la pantalla de detalle, conservando el tema, la rejilla y la escala de espaciado.
+Crea desde cero un proyecto llamado `guia_turistica`. Implementa inicio, detalle y otra pantalla propia sin continuar el catálogo de cursos.
 
 ### Requisitos obligatorios del entregable
 
@@ -158,7 +169,7 @@ Después de un `await`, comprueba `context.mounted` antes de usar `context`: la 
 
 ### Paso 1: Preparar el proyecto
 
-Copia el proyecto de la Clase 04 como `clase05_flutter`, sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`. Cambia `name:` en `pubspec.yaml` a `clase05_flutter`.
+Crea desde cero el proyecto asignado. No copies ni continúes el proyecto de la Clase 04.
 
 ```bash
 cd clase05_flutter

@@ -4,6 +4,37 @@ Bienvenido al espacio central del **Segundo Corte (Clases 07 a 11)**. Aquí enco
 
 Usa este documento como tu **tablero de control y lista de verificación** para coordinar el trabajo en equipo, validar el avance técnico y asegurar una entrega sólida en los cuatro ejes del curso: **Desarrollo con Flutter**, **UX/UI**, **Evaluación de app** y **Clean Code**.
 
+## Estrategia de las prácticas y el proyecto integrador
+
+Las prácticas semanales de las Clases 07 a 11 son ejercicios distintos creados desde cero. Cada clase conserva su propia temática asignada y no continúa automáticamente el proyecto de la semana anterior. El proyecto integrador del juego social se desarrolla **en paralelo**, desde un proyecto nuevo, y aplica las técnicas aprendidas a un producto distinto.
+
+Al finalizar, entrega el proyecto integrador y las evidencias o repositorios de las prácticas semanales claramente identificados.
+
+### Condición transversal de evaluación
+
+Una regla debe comprenderse y completarse; no se califica solo que el botón exista. El prototipo, la interfaz, las interacciones, la accesibilidad, la prueba con usuarios, la arquitectura y el README deben demostrar que la partida puede iniciarse, continuarse, pausarse o recuperarse con claridad en Android.
+
+### Metodología UX obligatoria
+
+1. **Investigar:** revisar dos juegos o dinámicas y observar cómo se inicia, entiende y termina una partida.
+2. **Sintetizar:** definir el público, el bucle de juego y los criterios de éxito.
+3. **Idear y prototipar:** diseñar estados Figma para configuración, turnos, carta, búsqueda y resultado.
+4. **Evaluar:** realizar una prueba breve y una partida con usuarios reales.
+5. **Iterar:** registrar ajustes de comprensión, ritmo, legibilidad o recuperación.
+6. **Comprobar:** validar la partida final en Android y documentar el caso de pasar una carta.
+
+Una prueba solo cuenta como evidencia si incluye tarea, observación, hallazgo y cambio aplicado.
+
+### Alineación entre prácticas 07–11 y el proyecto
+
+| Clase | Ejercicio distinto desde cero | Aplicación paralela en el juego social |
+|---|---|---|
+| 07 | Motor lógico de un torneo | Modelo `CartaJuego`, filtros, carga local y streams opcionales |
+| 08 | Seguimiento de hábitos con estado local | Estado de turno, ronda, carta actual y acciones |
+| 09 | Panel compartido de equipo con Provider | Provider para jugadores, marcador y estado compartido |
+| 10 | Explorador de recetas desde JSON | 30+ cartas desde JSON, búsqueda y estado vacío |
+| 11 | Componentes reutilizables de finanzas personales | Tarjeta de juego, indicador de ronda y marcador |
+
 ---
 
 ## Tablero de Control Rápido: ¿Qué deben entregar?
@@ -71,7 +102,8 @@ La aplicación debe crearse desde cero (`flutter create`), reflejar el flujo dis
 * [ ] **Pruebas de implementación:** Ejecutar `flutter analyze` y `flutter test`, probar el flujo completo y registrar los casos de reglas, carga JSON y estados vacíos.
 * [ ] **Trabajo en Git:** Mantener al menos **8 commits semánticos** repartidos durante el proyecto, con contribuciones del equipo. El historial debe mostrar implementación (`feat:`), pruebas (`test:`), correcciones hechas tras probar (`fix:`), refactorización (`refactor:`) y documentación (`docs:`); no se aceptan commits vacíos ni un único commit final.
 * [ ] **Repositorio en GitHub:** Público y limpio (sin `build/` ni `.dart_tool/` en el historial del código fuente), con ramas o autores que permitan identificar el trabajo colaborativo.
-* [ ] **Despliegue obligatorio:** Ejecutar `flutter build web` y publicar la app en una URL accesible (por ejemplo, GitHub Pages, Firebase Hosting, Netlify o Vercel). Verificar desde la URL el inicio de sesión de juego, la carga de JSON, navegación y assets.
+* [ ] **APK obligatorio:** Ejecutar `flutter build apk --release`, instalar el APK en Android y probar una partida completa en un dispositivo real o emulador. Verificar configuración, turnos, marcadores, pasar carta, reinicio y estados vacíos.
+* [ ] **Despliegue web:** Ejecutar `flutter build web` y publicar la app en una URL accesible (por ejemplo, GitHub Pages, Firebase Hosting, Netlify o Vercel). Verificar desde la URL el inicio de juego, carga de JSON, navegación y assets como comprobación complementaria.
 * [ ] **`README.md` completo del proyecto:** Debe incluir:
   1. Integrantes, propósito, público/contexto, modo de juego y reglas de seguridad/inclusión.
   2. Enlaces al prototipo Figma, repositorio GitHub y deploy funcional.
@@ -79,6 +111,7 @@ La aplicación debe crearse desde cero (`flutter create`), reflejar el flujo dis
   4. Esquema JSON, diagrama de proveedores, componentes reutilizables y decisiones de estado.
   5. Instrucciones de ejecución y resultados de `flutter analyze`, `flutter test` y pruebas manuales.
   6. Resumen del historial de commits de implementación, pruebas y correcciones.
+  7. Versión del APK, dispositivo o emulador utilizado, pasos de instalación y resultado de una partida completa en release.
 
 ---
 
@@ -90,7 +123,7 @@ La aplicación debe crearse desde cero (`flutter create`), reflejar el flujo dis
 | **2. Gamificación y gestión del estado** | Puntos/progreso aportan al juego; estado local y compartido tienen límites claros y se sincronizan entre vistas. | Mecánicas presentes con alguna inconsistencia o estado redundante. | Marcador desincronizado, puntuación arbitraria o no existe progreso de juego. | No implementa estado jugable. |
 | **3. Datos, listas y componentes** | 30+ cartas propias desde JSON validado, búsqueda/filtros y listas `.builder`; componentes reutilizables con pruebas. | La mayoría funciona, pero falta una validación, filtro, prueba o reutilización clara. | Datos estáticos incrustados en widgets, errores al cargar o listas no funcionales. | No presenta catálogo jugable. |
 | **4. Evaluación, equipo, Git y pruebas** | Prueba documentada con jugadores, responsabilidades visibles, al menos 8 commits semánticos que incluyen implementación/pruebas/correcciones y pruebas automatizadas ejecutadas. | Prueba o historial aceptable, pero faltan commits de pruebas/correcciones o no se distingue el aporte del equipo. | Sin prueba de juego, sin pruebas automatizadas o historial insuficiente/desordenado. | No presenta repositorio ni pruebas. |
-| **5. UX/UI, Figma, deploy y documentación** | Prototipo Figma navegable, interfaz legible/adaptable, deploy accesible verificado y README completo con enlaces y evidencias. | Figma, deploy o documentación presentes con fallos menores o evidencia incompleta. | No hay prototipo navegable, deploy funcional ni instrucciones suficientes. | No presenta documentación ni despliegue. |
+| **5. UX/UI, accesibilidad, Android y documentación** | Prototipo y flujo probados, contraste/etiquetas/controles accesibles, ajustes registrados, APK instalado y probado y README completo. | Evidencias menores faltantes de APK, Figma, pruebas de usuarios o accesibilidad. | No hay instalación Android verificable, prueba útil o prototipo navegable. | No presenta documentación, Android ni flujo probado. |
 
 ---
 

@@ -23,6 +23,14 @@ Construir interfaces que **se adaptan al tamaño y a la orientación de la panta
 
 Al finalizar, la pantalla de inicio del catálogo se ve bien en teléfono y en tableta, en vertical y en horizontal, sin desbordamientos.
 
+### Cambio pedagógico
+
+Aplica un enfoque mobile-first y evalúa comportamiento, no solo dimensiones. Debe revisar orientación vertical y horizontal, texto ampliado, contenido largo y reorganización de acciones. Una adaptación correcta conserva comprensión y acceso, además de evitar desbordamientos.
+
+### Ejercicio asignado: Catálogo de cursos y talleres
+
+Esta clase empieza desde cero con `flutter create catalogo_cursos`. Construye una interfaz adaptable para cursos o talleres creativos usando 4, 8 y 12 columnas. No continúes el directorio de cafeterías.
+
 > **Requisito de versión:** Flutter 3.35 o superior, igual que en las clases anteriores.
 
 ---
@@ -31,7 +39,7 @@ Al finalizar, la pantalla de inicio del catálogo se ve bien en teléfono y en t
 
 ### Pantalla de Inicio Adaptable
 
-Partirás del **proyecto de la Clase 03** (tu catálogo con tema propio) y harás que la pantalla de inicio se reorganice según el ancho disponible, sin perder el tema claro y oscuro.
+Crea desde cero un proyecto llamado `catalogo_cursos`. Diseña la pantalla de inicio para que se reorganice según el ancho disponible, con tema claro y oscuro propio.
 
 ### Requisitos obligatorios del entregable
 
@@ -217,7 +225,7 @@ Row(
 
 ### Paso 1: Preparar el proyecto
 
-Copia el proyecto de la Clase 03 como `clase04_flutter`, sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`. Cambia en `pubspec.yaml` la línea `name:` por `name: clase04_flutter`.
+Crea desde cero el proyecto asignado. No copies ni continúes el proyecto de la Clase 03.
 
 ```bash
 cd clase04_flutter

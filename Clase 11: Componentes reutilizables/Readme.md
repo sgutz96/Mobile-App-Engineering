@@ -23,13 +23,21 @@ Consolidar una arquitectura de interfaz modular y mantenible mediante **componen
 
 Desde los cuatro ejes del curso, la sesión articula **Clean Code** (extraer widgets cohesivos, evitar duplicación y separar presentación de lógica/estado), **UX/UI** (consistencia visual entre vistas, jerarquía tipográfica, estados de interacción y accesibilidad uniforme), **Desarrollo con Flutter** (composición con parámetros tipados, callbacks y `Theme.of(context)`) y **Evaluación de app** (detección de *code smells* de UI, pruebas de componentes y auditoría de reutilización).
 
+### Cambio pedagógico
+
+Relaciona los componentes Flutter con variantes y propiedades documentadas en Figma. Además de tarjetas de películas, puede construirse una biblioteca pequeña para el juego social: tarjeta de actividad, indicador de ronda, marcador y estado vacío. Cada componente debe incluir propósito, variantes, parámetros, uso y prueba.
+
+### Ejercicio asignado: Biblioteca de componentes para finanzas personales
+
+Esta clase empieza desde cero con `flutter create componentes_finanzas`. Crea componentes para movimiento, saldo, categoría y estado vacío; documenta variantes, parámetros y pruebas. No continúes el explorador de recetas.
+
 > **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x) y paquete `provider` configurado desde la Clase 09.
 
 ## Tarea
 
 ### De la Lista al Detalle
 
-Partirás del **proyecto de la Clase 10**. Refactorizarás la interfaz para que las vistas de catálogo, búsqueda, favoritas y detalle se construyan a partir de **componentes reutilizables bien definidos** en `lib/widgets/`, eliminando código repetido y garantizando que navegar de la lista al detalle mantenga coherencia visual, de estado y de interacción.
+Crea desde cero un proyecto llamado `componentes_finanzas`. Construye una biblioteca independiente de componentes reutilizables para movimientos, saldo, categorías y estados vacíos.
 
 ### Requisitos obligatorios del entregable
 
@@ -196,10 +204,11 @@ La reutilización mal aplicada también degrada el código. Evaluar cada extracc
 
 ### Paso 1: Preparar el proyecto base
 
-Duplica el proyecto de la Clase 10 en una carpeta llamada `clase11_flutter` (excluyendo `build/`, `.dart_tool/` y `.git`, pero conservando `.gitignore`). Actualiza `name:` en `pubspec.yaml` a `clase11_flutter` y verifica dependencias:
+Crea desde cero el proyecto asignado. No copies carpetas ni código de clases anteriores.
 
 ```
-cd clase11_flutter
+flutter create componentes_finanzas
+cd componentes_finanzas
 flutter pub get
 git init
 git add .

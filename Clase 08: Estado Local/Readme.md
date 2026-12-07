@@ -25,13 +25,21 @@ Con ello se incorporan al catálogo tres interacciones principales: **botón de 
 
 Desde los ejes del curso, la sesión conecta **Clean Code** (separar el estado mutable de los datos inmutables y mantener funciones de construcción pequeñas), **UX/UI** (retroalimentación inmediata, redundante y accesible ante cada acción) y **Evaluación de app** (verificación de casos borde, límites y pruebas de usabilidad).
 
+### Cambio pedagógico
+
+Además del catálogo, diseña tres microinteracciones y explica qué comunica cada una. Para el laboratorio del juego social pueden usarse completar, pasar y avanzar un turno. Cada acción debe tener respuesta visible, límite protegido, reversibilidad cuando aplique y prueba de comprensión con al menos dos personas.
+
+### Ejercicio asignado: Seguimiento de hábitos
+
+Esta clase empieza desde cero con `flutter create seguimiento_habitos`. Implementa tres microinteracciones distintas: completar hoy, ajustar una racha y cambiar una vista. Usa `StatefulWidget` y `setState`; no continúes el ejercicio del torneo ni introduzcas Provider.
+
 > **Requisito de versión:** Flutter 3.35 o superior.
 
 ## Tarea
 
 ### De la Lista al Detalle
 
-Partirás del **proyecto de la Clase 07**. La pantalla de inicio (`HomeScreen`) evoluciona de `StatelessWidget` a `StatefulWidget` para gestionar interacciones locales, manteniendo intacta la navegación hacia la pantalla de detalle y evidenciando los alcances y límites del estado efímero entre pantallas.
+Crea desde cero un proyecto llamado `seguimiento_habitos`. Construye una app independiente con `StatefulWidget` para gestionar el estado local del seguimiento diario, sin continuar ni copiar el ejercicio de la Clase 07.
 
 ### Requisitos obligatorios del entregable
 
@@ -192,10 +200,11 @@ Para quien usa la aplicación no existe el concepto técnico de "variable de est
 
 ### Paso 1: Preparar el proyecto base
 
-Duplica el proyecto de la Clase 07 en una carpeta llamada `clase08_flutter` (sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`). Actualiza `name:` en `pubspec.yaml` a `clase08_flutter` y ajusta los imports correspondientes si conservas `ejercicios_dart/`.
+Crea desde cero el proyecto asignado. No copies carpetas ni código de clases anteriores.
 
 ```bash
-cd clase08_flutter
+flutter create seguimiento_habitos
+cd seguimiento_habitos
 flutter pub get
 flutter run
 git init

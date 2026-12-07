@@ -23,6 +23,14 @@ Aprender a **definir la apariencia de toda la app en un solo lugar** mediante `T
 
 La clase incorpora además la base de diseño que sostiene un buen tema: las **reglas del color en apps**, el **contraste** y su verificación, cómo **guiar la mirada del usuario con el color** y la **psicología del color** para elegir una paleta con intención.
 
+### Cambio pedagógico
+
+Construye el tema desde un pequeño Design System: tokens de color y espaciado, escala tipográfica, estados semánticos y variantes de componentes. Documenta el sistema en Figma y traduce esos contratos a `ThemeData`, `ColorScheme`, `TextTheme` y temas de componentes.
+
+### Ejercicio asignado: Directorio de cafeterías locales
+
+Esta clase empieza desde cero con `flutter create directorio_cafeterias`. Crea una paleta y tema propios para cafeterías o restaurantes locales, con modo claro y oscuro. No continúes la cartelera cultural.
+
 > **Requisito de versión:** esta clase usa las clases `AppBarThemeData`, `CardThemeData` y `FilledButtonThemeData`, que exige **Flutter 3.35 o superior**. Verifica con `flutter --version` y, si hace falta, actualiza con `flutter upgrade`.
 
 ---
@@ -31,7 +39,7 @@ La clase incorpora además la base de diseño que sostiene un buen tema: las **r
 
 ### Tema Propio para el Catálogo de Películas
 
-Para esta entrega semanal, partirás del **proyecto de la Clase 02** (la pantalla de inicio de tu catálogo) y lo reorganizarás para que **toda su apariencia salga de un tema propio**, con versión clara y oscura. La paleta no se elige por gusto: se **justifica con teoría del color, contraste verificado y psicología del color**.
+Crea desde cero un proyecto nuevo llamado `directorio_cafeterias`. Diseña **toda su apariencia desde un tema propio**, con versión clara y oscura. La paleta no se elige por gusto: se **justifica con teoría del color, contraste verificado y psicología del color**.
 
 ### Requisitos obligatorios del entregable
 
@@ -340,7 +348,7 @@ Los colores generan **asociaciones emocionales** que influyen en cómo se percib
 
 ### Paso 1: Preparar el proyecto a partir de la Clase 02
 
-Crea una copia del proyecto de la Clase 02 con el nombre `clase03_flutter`, **sin** las carpetas `build/`, `.dart_tool/` ni `.git`, pero **conservando el archivo oculto `.gitignore`**.
+Crea desde cero el proyecto asignado. No copies ni continúes el proyecto de la Clase 02.
 
 ```bash
 cd clase03_flutter

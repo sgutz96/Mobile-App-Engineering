@@ -21,7 +21,15 @@ Preparar una aplicación Flutter para distribución: revisar identificador, nomb
 
 La sesión cierra el ciclo del curso y articula **Flutter** (builds de producción), **Clean Code** (configuración y repositorio ordenados), **UX/UI** (identidad y revisión final) y **Evaluación de app** (pruebas y sustentación).
 
-> **Requisito técnico:** proyecto funcional de la Clase 15, Flutter 3.35 o superior, Android SDK y herramientas configuradas. Compilar iOS requiere macOS y Xcode. Publicar puede requerir cuentas, pagos y revisión externa.
+### Cambio pedagógico
+
+La entrega debe ser un producto probado y justificable, no solamente un archivo compilado. Además de generar APK/AAB firmado, se ejecuta un checklist de calidad, permisos y seguridad, se prueba en dispositivo físico o emulador y se realiza una prueba final de usabilidad y sustentación.
+
+### Ejercicio asignado: Agenda cultural local
+
+Esta clase empieza desde cero con `flutter create agenda_cultural`. Construye una versión mínima funcional con inicio, detalle y filtro local, configura identidad y compila el release. No entregues el APK de una app anterior sin realizar un build propio del ejercicio.
+
+> **Requisito técnico:** Proyecto nuevo con Flutter 3.35 o superior, Android SDK y herramientas configuradas. Compilar iOS requiere macOS y Xcode. Publicar puede requerir cuentas, pagos y revisión externa.
 
 ## Tarea
 

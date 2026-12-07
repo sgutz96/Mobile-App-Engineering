@@ -23,6 +23,14 @@ Superar la frontera arquitectónica de la Clase 08: el favorito marcado en la li
 
 Se trabajan `ChangeNotifier`, `notifyListeners`, `ChangeNotifierProvider`, `MultiProvider`, `Consumer`, `context.watch`, `context.read` y `context.select`, estableciendo criterios claros de **Clean Code** (separar el estado de dominio de la interfaz y encapsular colecciones mutables), **UX/UI** (coherencia total entre lista, detalle, búsqueda y pantalla de favoritas) y **Evaluación de app** (medición de reconstrucciones innecesarias y pruebas unitarias sobre proveedores).
 
+### Cambio pedagógico
+
+La práctica debe resolver una sincronización observable. Además del catálogo, se puede usar el juego social para mantener el turno actual, el marcador y los participantes iguales en configuración, ronda activa y resultado. El estado compartido existe solo cuando varias pantallas necesitan la misma fuente de verdad.
+
+### Ejercicio asignado: Panel compartido de equipo
+
+Esta clase empieza desde cero con `flutter create panel_equipo`. Gestiona tareas o puntos compartidos entre un panel, el detalle de una tarea y el resumen del equipo. Usa `Provider` y una única fuente de verdad; no reutilices el proyecto de hábitos.
+
 > **Requisito técnico:** Flutter 3.35 o superior y el paquete `provider` (`flutter pub add provider` instala la versión compatible más reciente de la serie 6.1+).
 
 ---
@@ -31,7 +39,7 @@ Se trabajan `ChangeNotifier`, `notifyListeners`, `ChangeNotifierProvider`, `Mult
 
 ### De la Lista al Detalle
 
-Partirás del **proyecto de la Clase 08**. El estado de favoritos y votos deja de residir en `HomeScreen` y pasa a proveedores centrales que mantienen sincronizadas todas las vistas del flujo **lista $\rightarrow$ detalle $\rightarrow$ búsqueda $\rightarrow$ favoritas**.
+Crea desde cero un proyecto llamado `panel_equipo`. El estado de tareas o puntos debe residir en proveedores centrales y mantenerse sincronizado entre el panel, el detalle y el resumen, sin continuar el proyecto de hábitos.
 
 ### Requisitos obligatorios del entregable
 
@@ -207,10 +215,11 @@ void main() {
 
 ### Paso 1: Preparar el proyecto e instalar `provider`
 
-Duplica el proyecto de la Clase 08 en una carpeta llamada `clase09_flutter` (sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`). Actualiza `name:` en `pubspec.yaml` a `clase09_flutter` y añade la dependencia:
+Crea desde cero el proyecto asignado. No copies carpetas ni código de clases anteriores.
 
 ```bash
-cd clase09_flutter
+flutter create panel_equipo
+cd panel_equipo
 flutter pub add provider
 flutter pub get
 git init
