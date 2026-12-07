@@ -2,96 +2,88 @@
 
 ## Objetivo
 
-Lograr que la interfaz **reaccione a lo que hace el usuario**. Se trabajan `StatefulWidget`, `setState`, el **ciclo de vida** de un widget con estado y el principio central de Flutter: **la interfaz es una función del estado** (`UI = f(estado)`).
+Lograr que la interfaz **reaccione de forma predecible, accesible y limpia a las acciones del usuario**. Se trabajan `StatefulWidget`, `setState`, el **ciclo de vida** de un widget con estado y el principio declarativo central de Flutter: **la interfaz es una función del estado** ($UI = f(\text{estado})$).
 
-Con ello se agregan al catálogo tres interacciones: **botón de favorito**, **contador de votos** y **cambio de vista** (detallada o compacta), además de un filtro "Solo favoritas".
+Con ello se incorporan al catálogo tres interacciones principales: **botón de favorito**, **contador de votos** y **cambio de vista** (detallada o compacta), junto con un filtro *"Solo favoritas"* y su correspondiente **estado vacío**, preparando la experiencia que acompaña al usuario desde la lista hasta el detalle de cada película.
 
-La clase aborda también **por qué el estado importa para el UX/UI**: cada vez que el estado cambia, el usuario espera una respuesta inmediata, visible, comprensible y accesible. Un estado mal gestionado se percibe como una app rota.
+Desde los ejes del curso, la sesión conecta **Clean Code** (separar el estado mutable de los datos inmutables y mantener funciones de construcción pequeñas), **UX/UI** (retroalimentación inmediata, redundante y accesible ante cada acción) y **Evaluación de app** (verificación de casos borde, límites y pruebas de usabilidad).
 
 > **Requisito de versión:** Flutter 3.35 o superior.
 
----
+## Tarea: De la Lista al Detalle
 
-## Tarea: Catálogo Interactivo
-
-Partirás del **proyecto de la Clase 07**. La pantalla de inicio pasa de `StatelessWidget` a `StatefulWidget`.
+Partirás del **proyecto de la Clase 07**. La pantalla de inicio (`HomeScreen`) evoluciona de `StatelessWidget` a `StatefulWidget` para gestionar interacciones locales, manteniendo intacta la navegación hacia la pantalla de detalle y evidenciando los alcances y límites del estado efímero entre pantallas.
 
 ### Requisitos obligatorios del entregable
 
-1. **Favorito:** Cada película tiene un botón de corazón que alterna entre favorita y no favorita. El estado se ve **sin depender solo del color** (ícono relleno o vacío), tiene texto de ayuda (`tooltip`) y confirma con un `SnackBar` con la acción **"Deshacer"**.
-2. **Contador de votos:** Cada tarjeta detallada tiene un contador con botones de sumar y restar. El valor **no baja de 0**, y el botón de restar aparece **deshabilitado** en 0.
-3. **Cambio de vista:** Un `SegmentedButton` alterna entre vista **detallada** (tarjetas) y **compacta** (pósters). Ambas muestran el favorito y abren el detalle.
-4. **Filtro y estado vacío:** Un `FilterChip` "Favoritas" muestra solo las favoritas; si no hay ninguna, aparece un **estado vacío** que explica qué hacer y ofrece un botón para volver a ver todas.
-5. **Análisis UX/UI en el README:** Una tabla con **mínimo 4 interacciones** (acción, respuesta del sistema, tipo de retroalimentación, qué pasaría si faltara) y una **prueba de usabilidad con 2 personas** (qué hicieron, qué no entendieron, qué cambiarías).
-6. **Git y evidencias:** Mínimo **3 commits descriptivos**, sin `build/` ni `.dart_tool/`. En `docs/`: `favoritos.png`, `vista-compacta.png` y `estado-vacio.png`.
+1. **Favorito accesible con deshacer:** Cada película tiene un botón de corazón que alterna entre favorita y no favorita. El estado se comunica **sin depender solo del color** (ícono relleno o vacío mediante `isSelected` y `selectedIcon`), incluye `tooltip` dinámico, retroalimentación háptica y confirma con un `SnackBar` que ofrece la acción **"Deshacer"**.
+2. **Contador de votos con límites:** Cada tarjeta detallada incorpora un contador con botones de sumar y restar. El valor **no baja de 0**, el botón de restar aparece **deshabilitado** (`onPressed: null`) en 0, el área táctil cumple al menos $48 \times 48\text{ dp}$ y el cambio se anuncia a lectores de pantalla (`Semantics(liveRegion: true)`).
+3. **Cambio de vista:** Un `SegmentedButton` alterna entre vista **detallada** (tarjetas horizontales con acciones completas) y **compacta** (pósters en cuadrícula). Ambas muestran el estado de favorito y permiten navegar al detalle.
+4. **Filtro y estado vacío accionable:** Un `FilterChip` *"Favoritas"* filtra el catálogo en vivo; cuando no existen coincidencias, se renderiza un **estado vacío** claro que explica qué hacer y ofrece un botón para restaurar la vista completa.
+5. **Análisis UX/UI, evaluación y Clean Code en el README:** Incluir una tabla con **mínimo 4 interacciones** (acción, respuesta del sistema, retroalimentación y consecuencia si faltara), una **prueba de usabilidad con 2 personas** (qué hicieron, dónde dudaron, qué mejorarías) y una sección documentando los **límites del estado local**.
+6. **Git y evidencias:** Mínimo **3 commits semánticos**, repositorio limpio (sin `build/` ni `.dart_tool/`, `flutter analyze` sin errores) y capturas en `docs/`: `favoritos.png`, `vista-compacta.png` y `estado-vacio.png`.
 
-> **Alcance:** el estado vive **dentro de la pantalla de inicio** y se pierde al cerrar la app. Compartirlo con otras pantallas es la Clase 09 (`Provider`) y guardarlo en el dispositivo la Clase 13. Dejar documentada esa limitación es parte de la entrega.
-
----
+> **Alcance arquitectónico:** El estado vive **dentro de `HomeScreen`** y se pierde al cerrar la aplicación o al navegar a pantallas hermanas que no reciban el dato. Compartir estado global entre pantallas corresponde a la **Clase 09 (`Provider`)** y persistirlo en almacenamiento local a la **Clase 13**. Documentar explícitamente esta frontera forma parte de la evaluación.
 
 ## Rúbrica de Evaluación (nota máxima: 5.0)
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Estado y `setState`** | `StatefulWidget` correcto; el estado cambia solo dentro de `setState`; `build` sin efectos secundarios; sin errores de ciclo de vida. | Funciona, pero cambia variables fuera de `setState` o reconstruye con más lógica de la necesaria. | Algunas interacciones no actualizan la pantalla. | No hay estado. | **/ 1.0** |
-| **2. Favorito (UX)** | Cambio inmediato, ícono relleno o vacío, `tooltip`, `SnackBar` con "Deshacer" que funciona, retroalimentación háptica. | Cambia, pero solo por color o sin posibilidad de deshacer. | El estado visual no coincide con el real. | No hay favorito. | **/ 1.0** |
-| **3. Contador y límites** | Suma y resta, límite en 0 con botón deshabilitado, valor anunciado a lectores de pantalla, área táctil de 48 dp. | Funciona, pero permite negativos o el área táctil es pequeña. | El contador se reinicia o se comparte entre tarjetas. | No hay contador. | **/ 1.0** |
-| **4. Vista, filtro y estado vacío** | Ambas vistas con la rejilla, filtro correcto, estado vacío con explicación y acción. | Falta una vista, o el estado vacío no ofrece salida. | Pantalla en blanco cuando no hay favoritas. | No hay cambio de vista. | **/ 1.0** |
-| **5. Análisis UX/UI, Git y evidencias** | Tabla de 4 interacciones bien razonada, prueba con 2 personas, 3 capturas, mínimo 3 commits semánticos. | Análisis superficial, o falta una evidencia. | Archivos subidos desde la web, incluye `build/` o es privado. | No entrega enlace. | **/ 1.0** |
+| **1. Estado y Clean Code (`setState`)** | `StatefulWidget` bien estructurado; el estado muta únicamente dentro de `setState`; `build` libre de efectos secundarios; métodos de UI desacoplados y legibles. | Funciona, pero muta variables fuera de `setState` o concentra demasiada lógica dentro de `build`. | Algunas interacciones no actualizan la interfaz o causan errores de ciclo de vida. | No implementa estado. | **/ 1.0** |
+| **2. Favorito (UX/UI y accesibilidad)** | Respuesta inmediata, ícono relleno/vacío (`isSelected`), `tooltip` dinámico, `SnackBar` con "Deshacer" idempotente y vibración leve. | Alterna el estado, pero depende solo del color o carece de la opción "Deshacer". | El estado visual no coincide con el conjunto real de favoritas. | No implementa favorito. | **/ 1.0** |
+| **3. Contador y prevención de errores** | Suma y resta protegidas ante valores negativos, botón deshabilitado en 0, área táctil de $48\text{ dp}$ y `Semantics` activo. | Funciona, pero permite valores negativos, tiene área táctil reducida o no anuncia cambios. | El contador se reinicia o se comparte erróneamente entre tarjetas. | No implementa contador. | **/ 1.0** |
+| **4. Cambio de vista, filtro y estado vacío** | Ambas vistas respetan la rejilla responsiva, el filtro opera sin mutar datos base y el estado vacío ofrece mensaje claro y salida. | Falta una de las vistas o el estado vacío no incluye acción de recuperación. | Muestra pantalla en blanco cuando no hay favoritas. | No implementa cambio de vista. | **/ 1.0** |
+| **5. Evaluación UX/UI, Git y evidencias** | Tabla de 4 interacciones bien argumentada, prueba con 2 personas, límites documentados, 3 capturas y $\ge 3$ commits semánticos. | Análisis superficial o falta una evidencia documental/captura. | Archivos subidos manualmente sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** |
 
----
-
-## Dinámica de clase: "La Pantalla que Responde"
+## Dinámica de clase: "El Mapa de tu App"
 
 * **Duración sugerida:** 120 minutos
-* **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
+* **Modalidad:** Demostración guiada + laboratorio incremental + evaluación entre pares en aula
 
 ### Cronograma de la sesión
 
-1. **Bloque 1: Calentamiento, la app que no responde (15 min)**
-   * Se muestra una pantalla con un botón de "me gusta" sin retroalimentación. En parejas, cada estudiante dice qué sintió y cuántas veces tocó.
+1. **Bloque 1: Calentamiento — La app que no responde (15 min)**
+   * Se proyecta una pantalla con un botón de "Me gusta" sin cambio visual ni confirmación. En parejas, los estudiantes registran cuántos toques hicieron y qué percepción de calidad genera.
 2. **Bloque 2: Estado, `StatefulWidget` y ciclo de vida (25 min)**
-   * Contador en DartPad: quitar `setState` y observar.
-3. **Bloque 3: Laboratorio guiado, favorito y contador (30 min)**
-4. **Bloque 4: Estado, UX y accesibilidad (15 min)**
-   * Tiempos de respuesta, estados de un componente, "Deshacer", estado vacío.
-5. **Bloque 5: Reto práctico, vista, filtro y prueba con un compañero (25 min)**
-   * *Checkpoint en aula:* un compañero usa la app sin explicación y se anota dónde duda.
-6. **Bloque 6: Git y cierre (10 min)**
-
----
+   * Laboratorio breve en DartPad: experimentar qué ocurre al omitir `setState`, observar cuándo se disparan `initState`, `build` y `dispose`, y trazar en el **mapa de la app** dónde vive cada dato.
+3. **Bloque 3: Implementación guiada — Favoritos y contador de votos (30 min)**
+   * Migración de `HomeScreen` a `StatefulWidget` y creación de acciones limpias y desacopladas (`_fijarFavorita`, `_alternarFavorita`, `_cambiarVotos`).
+4. **Bloque 4: Estado, heurísticas UX/UI y accesibilidad (15 min)**
+   * Relación entre tiempos de respuesta, retroalimentación redundante, estados de componente (habilitado/deshabilitado/seleccionado) y prevención de errores.
+5. **Bloque 5: Reto práctico — Cambio de vista, filtro y prueba de usabilidad (25 min)**
+   * *Checkpoint en aula:* un compañero prueba la app sin instrucciones previas mientras el autor observa y registra puntos de fricción.
+6. **Bloque 6: Análisis estático, Git y cierre (10 min)**
+   * Ejecución de `flutter analyze`, commits semánticos y revisión del checklist.
 
 ## Fundamentos teóricos de la semana
 
-### ¿Qué es el estado?
+### 1. ¿Qué es el estado y cómo piensa Flutter?
 
-El **estado** es la información que **cambia mientras la app se usa** y que determina lo que se ve: qué películas son favoritas, cuántos votos lleva cada una, qué vista está activa. Los datos que no cambian (título, año) no son estado.
+El **estado** es toda información que **cambia durante la ejecución de la app** y determina lo que se renderiza en pantalla: qué películas están marcadas como favoritas, cuántos votos tiene cada una o qué modo de visualización está activo. Los datos inmutables del dominio (título, año, sinopsis) no son estado.
 
-Flutter es **declarativo**: no se le dice "cambia el ícono del corazón"; se describe **cómo se ve la pantalla para un estado dado** y, cuando el estado cambia, Flutter vuelve a dibujarla.
+Flutter sigue un paradigma **declarativo**: en lugar de modificar manualmente propiedades de un widget existente, se describe **cómo debe verse la interfaz para un estado dado** y, cada vez que dicho estado cambia, el framework vuelve a ejecutar `build()`.
 
 ```text
 estado ──► build() ──► interfaz
    ▲                      │
-   └───── acción del usuario (toque) ◄───┘
+   └─── acción del usuario (toque) ◄───┘
 ```
 
-| Tipo | Dónde vive | Ejemplo | Clase |
+| Alcance del estado | Dónde vive | Ejemplo en el catálogo | Clase del curso |
 | :--- | :--- | :--- | :--- |
-| **Efímero (local)** | Dentro de un widget | Vista activa, filtro "Favoritas" | **08** |
-| **Compartido (de la app)** | Fuera de los widgets, accesible por varios | Favoritos que ven lista, detalle y búsqueda | 09 |
-| **Persistente** | En el dispositivo | Favoritos que sobreviven al cierre | 13 |
+| **Efímero (local)** | Encapsulado dentro de un `State` | Vista activa, filtro *"Favoritas"*, votos locales | **Clase 08** |
+| **Compartido (de app)** | Fuera del árbol local, accesible por varias rutas | Favoritas sincronizadas entre lista, detalle y búsqueda | Clase 09 |
+| **Persistente** | Almacenamiento local o remoto | Favoritas que sobreviven al cerrar la aplicación | Clase 13 |
 
----
+### 2. `StatelessWidget` frente a `StatefulWidget`
 
-### `StatelessWidget` frente a `StatefulWidget`
-
-| | `StatelessWidget` | `StatefulWidget` |
+| Característica | `StatelessWidget` | `StatefulWidget` |
 | :--- | :--- | :--- |
-| **Estado interno** | No tiene | Sí, en una clase `State` |
-| **Se redibuja cuando…** | Cambian los datos que recibe del padre | Además, cuando llama a `setState` |
-| **Ejemplo** | Un texto fijo, una tarjeta | Un contador, un formulario |
+| **Estado interno mutable** | No posee | Sí, gestionado en una clase `State<T>` asociada |
+| **Cuándo se reconstruye** | Cuando cambian los parámetros recibidos del padre o un `InheritedWidget` | Además de lo anterior, cada vez que invoca `setState` |
+| **Ejemplo típico** | Una insignia estática, un separador, una tarjeta de solo lectura | Un contador interactivo, un selector de vista, un formulario |
 
-Se escribe en **dos clases**: el widget (inmutable, con la configuración) y su `State` (mutable, con los datos).
+Un `StatefulWidget` se divide en **dos clases** por Clean Code y rendimiento: el widget público (inmutable, conserva su configuración) y su clase privada `_NombreState` (preserva los datos mutables entre reconstrucciones).
 
 ```dart
 class Contador extends StatefulWidget {
@@ -102,111 +94,74 @@ class Contador extends StatefulWidget {
 }
 
 class _ContadorState extends State<Contador> {
-  int _cuenta = 0;                       // el estado
+  int _cuenta = 0; // Estado privado del widget
 
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: () => setState(() => _cuenta++),   // cambia y avisa
+      onPressed: () => setState(() => _cuenta++), // Muta el estado y solicita redibujo
       child: Text('Votos: $_cuenta'),
     );
   }
 }
 ```
 
-### `setState`: reglas
+### 3. Reglas de oro de `setState` (Clean Code y rendimiento)
 
-* **Avisa a Flutter** que el estado cambió y que debe volver a ejecutar `build`.
-* **El cambio va dentro:** `setState(() { _cuenta++; })`. Cambiar la variable fuera no redibuja.
-* **Solo para cambios síncronos.** Si hay un `await`, haz primero el trabajo y luego llama a `setState` con el resultado.
-* **Nunca se llama dentro de `build`:** provoca un ciclo infinito.
-* **Después de un `await`, comprueba `mounted`:** la pantalla pudo haber desaparecido.
-* **Reconstruye todo el `build` de ese `State`**, no solo la línea que cambió. Por eso conviene que el estado viva **lo más abajo posible** y que `build` sea liviano (Clase 11).
+* **Notifica la reconstrucción:** `setState` marca el widget como *dirty* para que Flutter ejecute `build()` en el siguiente fotograma.
+* **La mutación ocurre dentro del callback:** `setState(() { _cuenta++; });`. Modificar variables fuera de `setState` altera el dato en memoria pero deja la pantalla desactualizada.
+* **Solo operaciones síncronas:** El callback pasado a `setState` nunca debe ser `async`. Si existe un `await`, resuelve primero la operación asíncrona y luego llama a `setState` con el resultado.
+* **Prohibido dentro de `build`:** Llamar a `setState` durante `build()` desencadena un bucle infinito de reconstrucción.
+* **Verifica `mounted` tras un `await`:** Antes de llamar a `setState` después de una espera asíncrona, comprueba `if (!mounted) return;` para evitar excepciones si el usuario abandonó la pantalla.
+* **Mantén `build` liviano:** `setState` reconstruye todo el subárbol del `State` actual. Extraer subwidgets limpios (profundizado en la **Clase 11**) mejora la legibilidad y evita trabajo innecesario.
 
----
+### 4. Ciclo de vida de un `State`
 
-### Ciclo de vida de un `State`
-
-| Método | Cuándo se ejecuta | Para qué se usa |
+| Método | Momento de ejecución | Responsabilidad principal |
 | :--- | :--- | :--- |
-| `createState` | Una vez, al crear el widget | Crea el objeto `State` |
-| `initState` | Una vez, al insertarse | Valores iniciales, crear controladores |
-| `didChangeDependencies` | Tras `initState` y si cambia algo heredado (tema, `MediaQuery`) | Leer `Theme.of(context)` por primera vez |
-| `build` | Muchas veces | Describir la interfaz |
-| `didUpdateWidget` | Si el padre entrega una configuración nueva | Reaccionar a cambios de parámetros |
-| `dispose` | Una vez, al salir | **Liberar** controladores, suscripciones y temporizadores |
+| `createState()` | Una vez al instanciar el widget | Crea la instancia de `State` vinculada |
+| `initState()` | Una vez al insertarse en el árbol | Inicializar estado dependiente de parámetros o controladores |
+| `didChangeDependencies()` | Tras `initState` y ante cambios en dependencias heredadas (`Theme`, `MediaQuery`) | Consultar recursos del `BuildContext` cuando aún no estaban listos |
+| `build()` | Múltiples veces durante la vida del widget | Construir de forma pura el árbol de widgets según el estado actual |
+| `didUpdateWidget()` | Cuando el padre reconstruye el widget con nuevos argumentos | Sincronizar estado interno si cambiaron las propiedades recibidas |
+| `dispose()` | Una vez al desmontarse definitivamente | **Liberar** controladores, suscripciones (`StreamSubscription`) y temporizadores |
 
-Ya lo usaste en la Clase 06: los controladores del formulario se crean en el `State` y se liberan en `dispose()`.
+> **Nota sobre desarrollo:** *Hot reload* (`r`) conserva el estado actual en memoria y **no vuelve a ejecutar `initState()`**. Si modificas valores iniciales, ejecuta un *hot restart* (`R`).
 
-> **Hot reload conserva el estado y no vuelve a ejecutar `initState`.** Si cambias un valor inicial, haz *hot restart* (`R`).
+### 5. Levantar el estado (*Lifting State Up*)
 
----
-
-### Levantar el estado
-
-Si dos widgets necesitan el mismo dato, el estado vive en su **ancestro común** y baja como parámetro, y las acciones suben como funciones (`callbacks`):
+Cuando dos widgets hermanos necesitan leer o modificar el mismo dato, el estado se eleva a su **ancestro común**: los valores descienden por parámetros y los eventos ascienden mediante funciones (*callbacks*).
 
 ```text
-HomeScreen (guarda favoritas) 
- ├─ Tarjeta(esFavorita: true,  onAlternar: _alternar)
- └─ Tarjeta(esFavorita: false, onAlternar: _alternar)
+HomeScreen (posee _favoritas y _alternarFavorita)
+ ├── TarjetaDetalle(esFavorita: true,  onAlternar: () => ...)
+ └── VistaCompacta(esFavorita: false, onAlternar: () => ...)
 ```
 
-Es la técnica de esta clase. Funciona con pocos niveles, pero pasar datos por muchos widgets se vuelve engorroso; ahí aparece `Provider` (Clase 09).
+Esta estrategia funciona muy bien dentro de una misma pantalla, pero pasar propiedades a través de múltiples niveles (*prop drilling*) o compartirlas entre rutas distintas vuelve rígido el código; ese problema motiva el uso de `Provider` en la **Clase 09**.
 
----
+### 6. Estado y experiencia de usuario (UX/UI)
 
-## Estado y experiencia de usuario (UX/UI)
+Para quien usa la aplicación no existe el concepto técnico de "variable de estado": existe **lo que percibe y siente al interactuar**. Un fallo de sincronización entre el modelo interno y la interfaz se percibe como una **mentira visual** (tocar un ícono que no responde o ver un contador inconsistente), erosionando la confianza del usuario.
 
-### ¿Por qué importa?
-
-Para el usuario no existe "el estado": existe **lo que ve y lo que siente**. Cada toque abre una pregunta silenciosa: *¿mi acción funcionó?* El estado es lo que responde. Si la respuesta es tardía, ambigua o incorrecta, la persona pierde confianza, repite acciones o abandona.
-
-Un fallo de estado casi siempre se nota como **una mentira de la interfaz**: el corazón no cambió, la cifra no coincide con lo que acabas de tocar, la lista muestra algo que ya borraste.
-
-### Los principios
-
-| Principio | Qué implica para el estado | En el catálogo |
+| Principio UX/UI | Implicación técnica en Flutter | Aplicación en el catálogo |
 | :--- | :--- | :--- |
-| **Visibilidad del estado del sistema** (primera heurística de Nielsen) | Todo estado relevante debe poder verse | El corazón relleno indica "es favorita"; el contador muestra el valor |
-| **Respuesta inmediata** | Por debajo de ~0,1 s se percibe como instantáneo; hasta ~1 s el usuario mantiene su hilo; hacia 10 s pierde la atención | `setState` responde en un fotograma; las cargas largas (Clase 12) necesitan indicador |
-| **Retroalimentación redundante** | Combinar canales: visual, texto, háptico, sonido | Ícono + `tooltip` + `SnackBar` + vibración leve |
-| **Estados de un componente** | Un control tiene varios estados que deben distinguirse | Normal, presionado, enfocado, seleccionado y **deshabilitado** (restar en 0) |
-| **Control y libertad del usuario** | Poder deshacer | "Deshacer" al quitar o agregar una favorita |
-| **Prevención de errores** | Impedir lo inválido en lugar de avisar después | El contador no baja de 0; el botón se deshabilita |
-| **Coherencia** | Lo mismo debe verse igual en todas partes | Si el detalle no muestra el corazón que acabas de marcar, se rompe la coherencia (se resuelve en la Clase 09) |
-| **Estados vacíos útiles** | Cuando no hay datos, explicar y ofrecer una salida | "Aún no tienes favoritas" + botón "Ver todas" |
-| **Carga cognitiva** | Mostrar lo necesario, ordenado | Vista compacta para explorar, detallada para leer |
-| **Accesibilidad** | El estado debe poder percibirse sin ver ni distinguir colores | Ícono distinto, `isSelected`, valor anunciado, área de 48 dp |
+| **Visibilidad del estado del sistema** | Todo estado relevante debe reflejarse visualmente de inmediato | Corazón relleno cuando es favorita; cifra actualizada en el contador |
+| **Tiempos de respuesta** | $< 0.1\text{ s}$ se siente instantáneo; $> 1\text{ s}$ requiere indicador | `setState` actualiza en un fotograma ($\approx 16\text{ ms}$ a $60\text{ fps}$) |
+| **Retroalimentación redundante** | Combinar canales visuales, textuales y hápticos | Cambio de ícono + `tooltip` + `SnackBar` + `HapticFeedback` |
+| **Estados de un componente** | Distinguir normal, seleccionado y deshabilitado | Botón de restar con `onPressed: null` cuando votos $= 0$ |
+| **Control y libertad del usuario** | Permitir revertir acciones accidentales sin fricción | `SnackBarAction(label: 'Deshacer', ...)` al marcar/desmarcar |
+| **Prevención de errores** | Bloquear estados inválidos antes de que ocurran | Validación `if (nuevo < 0) return;` más botón deshabilitado |
+| **Estados vacíos útiles** | Explicar la ausencia de datos y ofrecer una salida clara | Mensaje guía + botón *"Ver todas"* cuando no hay favoritas |
+| **Accesibilidad inclusiva** | No depender solo del color y soportar lectores de pantalla | `isSelected` + `selectedIcon` + áreas táctiles de $48\text{ dp}$ + `Semantics` |
 
-> Referencias para ampliar: [Diez heurísticas de usabilidad (NN/g)](https://www.nngroup.com/articles/ten-usability-heuristics/) y [Tiempos de respuesta: tres límites importantes (NN/g)](https://www.nngroup.com/articles/response-times-3-important-limits/).
-
-### Decisiones de diseño que condicionan el código
-
-1. **No solo color.** Un corazón que cambia de gris a azul no lo percibe quien no distingue colores. Se cambia también la **forma** (vacío o relleno), como pide la regla 7 de la Clase 03.
-2. **El acento marca lo activo.** Según la Clase 03, el color de acento señala lo seleccionado. El corazón activo usa `primary` y **no** el rojo, que en tu paleta significa error.
-3. **Área táctil de 48 × 48 dp** (Clase 04): un ícono de 24 px dentro de un `IconButton` ya la cumple.
-4. **Texto antes que adivinar:** el `tooltip` cambia según el estado ("Agregar a favoritas" o "Quitar de favoritas") y sirve de etiqueta para los lectores de pantalla.
-5. **Deshacer en lugar de confirmar.** Pedir "¿Seguro?" por cada corazón frena a todos. Aplicar el cambio y ofrecer deshacerlo es más ágil y seguro.
-6. **Anunciar el cambio.** El número del contador no cambia nada para un lector de pantalla salvo que se marque como zona viva (`Semantics(liveRegion: true)`).
-7. **El estado vacío no es un error.** Es una oportunidad de orientar, con un mensaje y una acción.
-8. **Una acción, una consecuencia.** El contador de votos resta y suma de 1 en 1; un toque no debe producir saltos inesperados.
-
-### Lo que el estado local **no** resuelve (y se vuelve un problema de UX)
-
-* **Incoherencia entre pantallas:** marcas una favorita y, al abrir el detalle o la búsqueda, el corazón no aparece. Para el usuario es un error; para el código, cada pantalla tiene su propia copia.
-* **Pérdida al cerrar la app:** el usuario espera que sus favoritas **permanezcan**. No cumplirlo daña la confianza.
-* **Rendimiento:** un `build` pesado reconstruido en cada toque se traduce en tirones (a 60 cuadros por segundo hay unos 16 ms por fotograma).
-
-Documentar estos límites en el README es parte de la entrega: sabes qué falla y por qué la Clase 09 y la 13 existen.
-
----
+> **Fronteras conocidas del estado local:** (1) Al abrir la pantalla de detalle o el buscador, el corazón marcado en `HomeScreen` aún no se refleja allí; (2) al cerrar completamente la app, las favoritas y votos se reinician. Documentar ambas limitaciones demuestra criterio arquitectónico y de evaluación de producto.
 
 ## Guía paso a paso
 
-### Paso 1: Preparar el proyecto
+### Paso 1: Preparar el proyecto base
 
-Copia el proyecto de la Clase 07 como `clase08_flutter`, sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`. Cambia `name:` en `pubspec.yaml` a `clase08_flutter` (y los imports `package:clase07_flutter/...` de `ejercicios_dart/`).
+Duplica el proyecto de la Clase 07 en una carpeta llamada `clase08_flutter` (sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`). Actualiza `name:` en `pubspec.yaml` a `clase08_flutter` y ajusta los imports correspondientes si conservas `ejercicios_dart/`.
 
 ```bash
 cd clase08_flutter
@@ -214,15 +169,21 @@ flutter pub get
 flutter run
 git init
 git add .
-git commit -m "chore: copiar base de la clase 07"
+git commit -m "chore: iniciar proyecto desde base de la clase 07"
 ```
 
-### Paso 2: Calentamiento en DartPad
+### Paso 2: Calentamiento en DartPad (experimentar `setState`)
+
+Prueba este fragmento mínimo en [DartPad](https://dartpad.dev/) antes de modificar el proyecto:
 
 ```dart
 import 'package:flutter/material.dart';
 
-void main() => runApp(const MaterialApp(home: Scaffold(body: Center(child: Contador()))));
+void main() => runApp(
+      const MaterialApp(
+        home: Scaffold(body: Center(child: Contador())),
+      ),
+    );
 
 class Contador extends StatefulWidget {
   const Contador({super.key});
@@ -237,7 +198,7 @@ class _ContadorState extends State<Contador> {
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: () => _cuenta++,          // 1) ¿qué falta?
+      onPressed: () => _cuenta++, // Falta envolver en setState
       child: Text('Votos: $_cuenta'),
     );
   }
@@ -245,19 +206,18 @@ class _ContadorState extends State<Contador> {
 ```
 
 **Tu turno:**
-1. Toca el botón. No pasa nada: arréglalo con `setState`.
-2. Agrega un `print` en `build`, otro en `initState` y otro en `dispose`; observa cuántas veces se ejecuta cada uno.
-3. Pon dos `Contador` en una `Column`: cada uno tiene **su propio** estado.
-4. Pon un `Contador` en un `Row` y cambia de `Row` a `Column` en *hot reload*. ¿Se conserva el valor?
+1. Presiona el botón y observa que el texto no cambia; corrígelo envolviendo `_cuenta++` dentro de `setState`.
+2. Añade `print` en `initState`, `build` y `dispose` para comprobar el ciclo de vida.
+3. Coloca dos instancias de `Contador` dentro de una `Column` y verifica que cada una administra su propio estado independiente.
 
-### Paso 3: Convertir la pantalla de inicio
+### Paso 3: Convertir `HomeScreen` en `StatefulWidget`
 
-En `lib/screens/home_screen.dart`, la clase pasa a dos clases. Mantén `ruta` en el widget y mueve el resto al `State`.
+En `lib/screens/home_screen.dart`, separa la definición inmutable del widget de su clase `State` mutable:
 
 ```dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-// ... los imports que ya tenías
+// Conserva los imports existentes de modelos, datos, tema y pantallas
 
 enum VistaCatalogo { detallada, compacta }
 
@@ -271,32 +231,31 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Constantes que antes estaban en HomeScreen
   static const bool _mostrarRejilla = false;
   static const double _anchoMaximo = 1200;
 
-  // ---- ESTADO ----
-  final Set<int> _favoritas = {};          // ids de las películas favoritas
-  final Map<int, int> _votos = {};         // id -> cantidad de votos
+  // ---- ESTADO LOCAL DE LA PANTALLA ----
+  final Set<int> _favoritas = {}; // IDs de películas favoritas
+  final Map<int, int> _votos = {}; // Mapa idPelicula -> cantidad de votos
   VistaCatalogo _vista = VistaCatalogo.detallada;
   bool _soloFavoritas = false;
 
-  // ... aquí siguen build y los métodos _construir... que ya tenías
+  // Traslada aquí build() y los métodos privados _construir... de la clase anterior
 }
 ```
 
-> Los métodos `build`, `_construirContenido`, `_construirCabecera`, `_construirDestacada`, `_construirFicha`, `_construirTarjeta` y `_abrirDetalle` pasan **tal cual** al `State`. Dentro del `State`, `context` está disponible como propiedad, así que lo que ya recibe `BuildContext` sigue funcionando.
+> **Nota:** Dentro de `_HomeScreenState`, `context` es una propiedad heredada de `State`, por lo que todos tus métodos auxiliares que reciban `BuildContext` seguirán funcionando sin cambios.
 
-Comprueba que la app corre igual que antes y registra:
+Verifica que la aplicación compile igual que antes y registra el avance:
 
 ```bash
 git add .
-git commit -m "refactor: convertir pantalla de inicio a StatefulWidget"
+git commit -m "refactor: convertir HomeScreen a StatefulWidget"
 ```
 
-### Paso 4: Acciones que cambian el estado
+### Paso 4: Implementar las mutaciones de estado
 
-Agrega al `State`:
+Añade dentro de `_HomeScreenState` los métodos encargados de modificar `_favoritas` y `_votos` de forma controlada:
 
 ```dart
 void _fijarFavorita(int id, bool valor) {
@@ -312,7 +271,7 @@ void _fijarFavorita(int id, bool valor) {
 void _alternarFavorita(Pelicula pelicula) {
   final eraFavorita = _favoritas.contains(pelicula.id);
   _fijarFavorita(pelicula.id, !eraFavorita);
-  HapticFeedback.selectionClick();         // vibración leve
+  HapticFeedback.selectionClick(); // Retroalimentación háptica sutil
 
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -331,22 +290,20 @@ void _alternarFavorita(Pelicula pelicula) {
     );
 }
 
-void _cambiarVotos(Pelicula pelicula, int cambio) {
+void _cambiarVotos(Pelicula pelicula, int delta) {
   final actual = _votos[pelicula.id] ?? 0;
-  final nuevo = actual + cambio;
-  if (nuevo < 0) return;                    // el límite se protege aquí también
+  final nuevo = actual + delta;
+  if (nuevo < 0) return; // Protección defensiva contra valores negativos
 
   setState(() => _votos[pelicula.id] = nuevo);
 }
 ```
 
-**Puntos para observar:**
+**Puntos clave de Clean Code:**
+* `_fijarFavorita` centraliza la mutación del `Set`: tanto el toque directo como el botón *"Deshacer"* usan la misma fuente de verdad sin duplicar lógica ni disparar otro `SnackBar`.
+* `_votos[pelicula.id] ?? 0` maneja de forma segura las claves aún no registradas en el mapa.
 
-* `_fijarFavorita` es el **único** lugar que cambia el conjunto: "Deshacer" lo reutiliza sin crear otro `SnackBar`.
-* `_votos[id] ?? 0` es el `?? 0` de la Clase 01: leer un mapa devuelve `int?`.
-* `_alternarFavorita` no es `async`, por lo que no necesita `mounted`.
-
-### Paso 5: Botón de favorito accesible
+### Paso 5: Construir el botón de favorito accesible
 
 ```dart
 Widget _construirBotonFavorito(BuildContext context, Pelicula pelicula) {
@@ -363,9 +320,9 @@ Widget _construirBotonFavorito(BuildContext context, Pelicula pelicula) {
 }
 ```
 
-`isSelected` y `selectedIcon` hacen que Flutter informe el estado seleccionado a los lectores de pantalla, y la **forma** del ícono cambia además del color.
+> Usar `isSelected` junto con `selectedIcon` comunica el estado tanto visualmente (cambio de forma + color de acento `primary`) como semánticamente a TalkBack/VoiceOver.
 
-### Paso 6: Contador de votos
+### Paso 6: Construir el contador de votos con límites
 
 ```dart
 Widget _construirVotos(BuildContext context, Pelicula pelicula) {
@@ -381,8 +338,12 @@ Widget _construirVotos(BuildContext context, Pelicula pelicula) {
         onPressed: votos == 0 ? null : () => _cambiarVotos(pelicula, -1),
       ),
       Semantics(
-        liveRegion: true,                    // el cambio se anuncia
-        child: Text('$votos', style: textos.titleMedium, semanticsLabel: '$votos votos'),
+        liveRegion: true, // Anuncia cambios dinámicos a lectores de pantalla
+        child: Text(
+          '$votos',
+          style: textos.titleMedium,
+          semanticsLabel: '$votos votos',
+        ),
       ),
       IconButton(
         tooltip: 'Agregar un voto',
@@ -394,11 +355,9 @@ Widget _construirVotos(BuildContext context, Pelicula pelicula) {
 }
 ```
 
-`onPressed: null` **deshabilita** el botón y Flutter lo dibuja atenuado: ese es el estado "deshabilitado".
+### Paso 7: Actualizar la tarjeta detallada con la barra de acciones
 
-### Paso 7: Tarjeta detallada con acciones
-
-Reemplaza `_construirTarjeta`. Se conserva la información de la Clase 04 y se agrega una fila de acciones:
+Integra `_construirBotonFavorito` y `_construirVotos` dentro de `_construirTarjeta`:
 
 ```dart
 Widget _construirTarjeta(BuildContext context, Pelicula pelicula) {
@@ -481,9 +440,9 @@ Widget _construirTarjeta(BuildContext context, Pelicula pelicula) {
 }
 ```
 
-> Las dos acciones suman 4 botones de 48 dp (192 dp): caben en la tarjeta más estrecha (328 dp). Si algún día no caben, `Wrap` en lugar de `Row`.
+### Paso 8: Implementar la vista compacta, los controles y el estado vacío
 
-### Paso 8: Vista compacta, controles y estado vacío
+Añade los constructores de la vista alternativa, la barra de filtros y el estado vacío:
 
 ```dart
 Widget _construirCompacta(BuildContext context, Pelicula pelicula) {
@@ -528,7 +487,7 @@ Widget _construirCompacta(BuildContext context, Pelicula pelicula) {
               ),
             ),
           ),
-          // El botón lleva un fondo propio: debe verse sobre cualquier póster
+          // Fondo propio para garantizar contraste del botón sobre cualquier póster
           Positioned(
             top: Espacio.xs,
             right: Espacio.xs,
@@ -599,7 +558,13 @@ Widget _construirVacio(BuildContext context) {
 }
 ```
 
-En `_construirContenido`, reemplaza el `Wrap` de "Populares" por esto (conserva `Text('Populares')` y los espacios que ya tenías):
+En `_construirContenido`, calcula la lista visible derivada del estado y renderiza la sección *"Populares"*:
+
+```dart
+final visibles = _soloFavoritas
+    ? peliculas.where((p) => _favoritas.contains(p.id)).toList()
+    : peliculas;
+```
 
 ```dart
 Text('Populares', style: textos.titleLarge),
@@ -615,7 +580,6 @@ else
     children: [
       for (final pelicula in visibles)
         SizedBox(
-          // detallada: 4 columnas; compacta: 2 (2, 4 o 6 pósters por fila)
           width: rejilla.ancho(_vista == VistaCatalogo.detallada ? 4 : 2),
           child: _vista == VistaCatalogo.detallada
               ? _construirTarjeta(context, pelicula)
@@ -625,128 +589,105 @@ else
   ),
 ```
 
-Y define `visibles` al inicio de `_construirContenido`:
-
-```dart
-final visibles = _soloFavoritas
-    ? peliculas.where((p) => _favoritas.contains(p.id)).toList()
-    : peliculas;
-```
-
-Prueba, haz *hot restart* y registra:
+Registra la funcionalidad completa en Git:
 
 ```bash
 git add .
 git commit -m "feat: agregar favoritos, votos, cambio de vista y estado vacio"
 ```
 
-### Paso 9: Probar el estado
+### Paso 9: Protocolo de evaluación funcional y UX
 
-| Prueba | Resultado esperado |
-| :--- | :--- |
-| Tocar el corazón | Cambia al instante, vibra, aparece el `SnackBar` |
-| Tocar "Deshacer" | Vuelve al estado anterior sin otro `SnackBar` |
-| Restar con 0 votos | El botón está deshabilitado |
-| Votar y cambiar de vista | Los votos siguen en la tarjeta detallada |
-| Marcar favorita y cambiar de vista | El corazón se conserva |
-| Activar "Favoritas" sin ninguna | Estado vacío con botón "Ver todas" |
-| Rotar el teléfono | El estado se conserva |
-| Abrir el detalle y volver | El estado se conserva (la pantalla sigue en la pila) |
-| Cerrar la app y abrirla | **Todo se pierde** (límite del estado local) |
-| Abrir el detalle o los resultados de búsqueda | No muestran los corazones (límite que resuelve la Clase 09) |
-| Activar TalkBack | El corazón se anuncia como seleccionado y los votos se leen |
+Ejecuta esta matriz de verificación sobre tu aplicación antes de capturar evidencias:
 
-### Paso 10: Documentar el análisis UX/UI y subir
+| Caso de prueba | Resultado esperado | Eje evaluado |
+| :--- | :--- | :--- |
+| Tocar el botón de favorito | Cambia forma y color al instante, vibra y muestra `SnackBar` | UX/UI (visibilidad y feedback) |
+| Tocar *"Deshacer"* en el `SnackBar` | Revierte el estado exacto anterior sin apilar otro mensaje | UX/UI (control del usuario) |
+| Presionar restar cuando votos $= 0$ | El botón permanece deshabilitado y el contador no baja de 0 | Evaluación (prevención de error) |
+| Alternar entre vista detallada y compacta | Se conservan tanto favoritos como votos acumulados | Clean Code (estado único) |
+| Activar *"Favoritas"* sin elementos marcados | Muestra el estado vacío con mensaje claro y botón *"Ver todas"* | UX/UI (estados vacíos) |
+| Rotar el dispositivo / navegar al detalle y volver | El estado de `HomeScreen` persiste mientras permanezca en la pila | Flutter (ciclo de vida `State`) |
+| Abrir el detalle o buscar una película favorita | No se refleja el corazón marcado (frontera del estado local) | Evaluación (límites de arquitectura) |
+| Cerrar completamente la app y volver a abrir | El estado se reinicia (sin persistencia aún) | Evaluación (límites de arquitectura) |
 
-Agrega al `README.md` del proyecto las capturas, la tabla de interacciones y la prueba de usabilidad:
+### Paso 10: Documentar evidencias y subir a GitHub
+
+Guarda las capturas `docs/favoritos.png`, `docs/vista-compacta.png` y `docs/estado-vacio.png`, ejecuta `flutter analyze` y añade estas secciones al `README.md` de tu repositorio:
 
 ```markdown
 ## Análisis UX/UI de las interacciones
-| Acción | Respuesta del sistema | Retroalimentación | Si faltara |
+| Acción | Respuesta del sistema | Retroalimentación | Qué pasaría si faltara |
 | :--- | :--- | :--- | :--- |
-| Tocar el corazón | Alterna favorita | Ícono relleno, vibración, SnackBar | El usuario repetiría el toque sin saber si funcionó |
-| Restar con 0 votos | Botón deshabilitado | Ícono atenuado | Votos negativos sin sentido |
+| Tocar el corazón | Alterna favorita en `_favoritas` | Ícono relleno, vibración leve y `SnackBar` | El usuario repetiría el toque pensando que el botón no funciona |
+| Restar con 0 votos | Acción bloqueada (`onPressed: null`) | Ícono atenuado sin respuesta táctil | Aparecerían votos negativos inconsistentes |
 | ... | ... | ... | ... |
 
 ## Prueba de usabilidad (2 personas)
-| Persona | Tarea | Qué pasó | Qué cambiaría |
+| Participante | Tarea asignada | Qué ocurrió | Qué cambiaría en la UI |
 | :--- | :--- | :--- | :--- |
-| 1 | Marcar y quitar una favorita | ... | ... |
-| 2 | Ver solo las favoritas | ... | ... |
+| Persona 1 | Marcar dos favoritas y deshacer una | ... | ... |
+| Persona 2 | Filtrar por favoritas y volver al catálogo | ... | ... |
 
 ## Límites del estado local
-- Qué se pierde al cerrar la app.
-- Qué pantallas no ven el estado y por qué.
+- **Pérdida al reiniciar:** Al cerrar la app se pierden favoritas y votos (se resuelve en Clase 13).
+- **Desincronización entre pantallas:** La pantalla de detalle y búsqueda no comparten `_favoritas` (se resuelve en Clase 09 con `Provider`).
 ```
 
 ```bash
+flutter analyze
 git add .
-git commit -m "docs: agregar analisis ux, prueba de usabilidad y limites del estado"
+git commit -m "docs: agregar analisis ux, prueba de usabilidad y evidencias"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
 ```
 
----
-
 ## Ejemplo y otras alternativas
 
-### Ejemplo de referencia (CineMóvil)
+### Ejemplo de referencia
 
-* **Favorito:** corazón vacío a corazón relleno en color `primary`; `SnackBar` con "Deshacer".
-* **Votos:** contador con límite en 0 y valor anunciado.
-* **Vista:** detallada (1, 2 o 3 tarjetas por fila) o compacta (2, 4 o 6 pósters por fila).
-* **Estado vacío:** ícono, explicación y botón "Ver todas".
+En **CineMóvil**, el estado local convierte una vitrina estática en una interfaz responsiva y confiable:
+* **Favoritos:** transición entre `Icons.favorite_border` y `Icons.favorite` en color `primary`, acompañada de `SnackBar` con acción *"Deshacer"*.
+* **Votos:** control compacto con límite inferior en `0`, botón deshabilitado y etiqueta accesible anunciada por lectores de pantalla.
+* **Modos de exploración:** vista detallada (1, 2 o 3 tarjetas según ancho de pantalla) y vista compacta (2, 4 o 6 pósters por fila) compartiendo exactamente los mismos conjuntos `_favoritas` y `_votos`.
 
 ### Otras alternativas técnicas
 
-1. **`ValueNotifier` y `ValueListenableBuilder`:** estado de un solo valor que reconstruye solo la parte que lo escucha. Útil para el contador.
-2. **`Key` (`ValueKey(pelicula.id)`):** cuando una lista cambia de orden o se filtra y los hijos tienen su propio `State`, la llave permite que cada estado siga a su película.
-3. **`AnimatedSwitcher`:** anima el cambio entre el corazón vacío y el relleno (se estudia en la Clase 15).
-4. **`ChoiceChip` o `NavigationBar`:** otras formas de cambiar de vista.
-5. **`Dismissible`:** deslizar para quitar una favorita, con deshacer.
-6. **`RestorationMixin`:** restaurar el estado si el sistema cierra la app en segundo plano.
+1. **`ValueNotifier<T>` y `ValueListenableBuilder`:** Permite encapsular un valor reactivo puntual (como los votos de una tarjeta) y reconstruir únicamente ese subárbol sin redibujar toda la pantalla.
+2. **`ValueKey(pelicula.id)`:** Indispensable cuando los elementos de una lista dinámica tienen estado propio y cambian de orden o se filtran, evitando que Flutter reutilice el `State` de otra película.
+3. **`AnimatedSwitcher`:** Suaviza visualmente la transición entre el ícono vacío y el relleno (se profundiza en la Clase 15).
+4. **`Dismissible`:** Permite deslizar una tarjeta en la vista de favoritas para quitarla con opción de deshacer.
+5. **`RestorationMixin`:** Mecanismo nativo de Flutter para restaurar estado efímero si el sistema operativo destruye la actividad en segundo plano por falta de memoria.
 
 ### Retos opcionales
 
-1. Muestra el total de votos de todo el catálogo en el `AppBar` y comprueba que se actualiza.
-2. Agrega un `Badge` con el número de favoritas sobre un ícono en la barra superior.
-3. Anima el cambio del corazón con `AnimatedSwitcher` y respeta la configuración de **reducir animaciones** del sistema (`MediaQuery.disableAnimationsOf`).
-4. Pasa `esFavorita` y `onAlternar` por parámetro a la pantalla de detalle (levantar el estado) y comprueba qué se complica al hacerlo en la búsqueda.
-5. Pide a una persona que use la app con TalkBack y anota qué se entiende y qué no.
-
----
+1. **Indicador global en el `AppBar`:** Muestra un `Badge` con el total de películas favoritas o la suma total de votos del catálogo en la barra superior.
+2. **Transición animada accesible:** Envuelve el ícono del corazón en un `AnimatedSwitcher` respetando la preferencia del sistema `MediaQuery.disableAnimationsOf(context)`.
+3. **Experimento de *Prop Drilling*:** Pasa `esFavorita` y `onAlternar` por constructor hasta `DetalleScreen` para comprobar por qué escalar esto hacia búsqueda y filtros requiere `Provider` (Clase 09).
+4. **Auditoría con lector de pantalla:** Navega toda la pantalla con TalkBack o VoiceOver activo y documenta qué elementos se anuncian bien y cuáles requieren mejoras semánticas.
 
 ## Checklist de verificación y solución rápida de errores
 
 ### Checklist antes de entregar
 
-- [ ] La pantalla de inicio es `StatefulWidget` y el estado cambia solo dentro de `setState`.
-- [ ] Favorito con ícono relleno o vacío, `tooltip`, `SnackBar` y "Deshacer" funcional.
-- [ ] Contador con límite en 0 y botón deshabilitado.
-- [ ] Vista detallada y compacta, con la rejilla.
-- [ ] Filtro "Favoritas" con estado vacío útil.
-- [ ] Sin desbordamientos; ambos temas legibles.
-- [ ] Tabla de interacciones, prueba con 2 personas y límites documentados.
-- [ ] Tres capturas y mínimo 3 commits.
+- [ ] `HomeScreen` es `StatefulWidget` y todas las mutaciones de estado ocurren dentro de `setState`.
+- [ ] El botón de favorito cambia forma y color (`isSelected` / `selectedIcon`), tiene `tooltip` y `SnackBar` con *"Deshacer"* funcional.
+- [ ] El contador de votos no baja de `0`, deshabilita el botón de restar en `0` y cumple el área táctil mínima de $48\text{ dp}$.
+- [ ] Existen las vistas detallada y compacta funcionando sobre la rejilla responsiva.
+- [ ] El filtro *"Favoritas"* muestra un estado vacío con explicación y botón *"Ver todas"* cuando no hay resultados.
+- [ ] `flutter analyze` finaliza sin errores ni desbordamientos visuales en tema claro y oscuro.
+- [ ] El `README.md` incluye la tabla de 4 interacciones UX/UI, la prueba de usabilidad con 2 personas y los límites del estado local.
+- [ ] El repositorio contiene las 3 capturas en `docs/` y al menos 3 commits semánticos.
 
-### Errores frecuentes: estado
+### Errores frecuentes
 
-* **Toco y no cambia nada:** falta `setState`, o el valor se cambia fuera de él.
-* **`setState() called after dispose()`:** hubo un `await` o un temporizador y la pantalla ya no existe. Comprueba `mounted` o cancela en `dispose`.
-* **`setState() or markNeedsBuild() called during build`:** se llamó a `setState` dentro de `build` (por ejemplo, `onPressed: _funcion()` con paréntesis). Usa `onPressed: _funcion` o `() => _funcion()`.
-* **El valor inicial no cambia con *hot reload*:** haz *hot restart* (`R`).
-* **El estado se reinicia solo:** el widget se recrea (cambia su posición o tipo en el árbol, o se crea dentro de `build`). El estado debe vivir en un widget que permanezca.
-* **`Unsupported operation: Cannot modify an unmodifiable list`:** intentas cambiar `peliculas` (es `const`). El estado va en `_favoritas` y `_votos`, no en los datos.
-* **`Instance members can't be accessed from a static context`:** moviste un `static const` al lugar equivocado o usas una variable de instancia en un campo `static`.
-* **`A non-null String must be provided to a Text widget`:** un valor de un mapa llegó nulo; usa `?? 0` o `?? ''`.
-
-### Errores frecuentes: UX y accesibilidad
-
-* **El corazón solo cambia de color:** agrega `isSelected` y `selectedIcon`, para que cambie también la forma.
-* **El botón sobre el póster no se ve:** necesita un fondo propio (`Material` con `surface` semitransparente).
-* **El `SnackBar` se acumula:** llama a `hideCurrentSnackBar()` antes de mostrar otro.
-* **"Deshacer" repite el cambio en vez de revertirlo:** debe fijar el valor **anterior**, no alternar.
-* **Dos toques seguidos desordenan el contador:** protege el límite también dentro de la función, no solo en el botón.
-* **TalkBack no dice nada del contador:** falta `Semantics(liveRegion: true)` o `semanticsLabel`.
-* **El área táctil se siente pequeña:** no reduzcas el tamaño del `IconButton`; usa íconos de 24 dp o más.
+* **Toco un botón y la pantalla no se actualiza:** Falta envolver el cambio dentro de `setState(() { ... })`, o se está modificando una variable local dentro de `build` en lugar de un campo del `State`.
+* **`setState() called after dispose()`:** Se llamó a `setState` tras un `await` o temporizador cuando el usuario ya salió de la pantalla. Verifica `if (!mounted) return;` antes de actualizar.
+* **`setState() or markNeedsBuild() called during build`:** Invocaste una función con paréntesis dentro de `build` (por ejemplo, `onPressed: _alternarFavorita(p)` en lugar de `onPressed: () => _alternarFavorita(p)`).
+* **El valor inicial no cambia al guardar (`r`):** *Hot reload* preserva el `State` vivo en memoria. Ejecuta *hot restart* (`R`) para reiniciar `initState()` y los campos iniciales.
+* **`Unsupported operation: Cannot modify an unmodifiable list`:** Intentaste modificar directamente la lista `const peliculas`. El estado mutable debe residir en `_favoritas` y `_votos`, nunca sobre los datos estáticos.
+* **El botón de favorito sobre el póster no se distingue:** Falta un contenedor con fondo propio (`Material` con `colorScheme.surface` semitransparente) para garantizar contraste sobre imágenes claras u oscuras.
+* **Los `SnackBar` se acumulan uno tras otro:** Llama a `ScaffoldMessenger.of(context)..hideCurrentSnackBar()..showSnackBar(...)` antes de mostrar la nueva notificación.
+* **"Deshacer" vuelve a alternar en lugar de restaurar:** El callback de `SnackBarAction` debe fijar explícitamente el estado previo (`_fijarFavorita(id, eraFavorita)`), no volver a invertirlo.
+* **TalkBack no anuncia los cambios del contador:** Asegúrate de envolver el `Text` del contador en `Semantics(liveRegion: true)` con su `semanticsLabel`.

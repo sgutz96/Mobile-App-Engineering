@@ -2,28 +2,28 @@
 
 ## Objetivo
 
-Profundizar en Dart para que la lógica del catálogo viva en **funciones propias y probables**, no dentro de los widgets. Se trabajan **funciones de orden superior y closures**, los métodos de colecciones (`where`, `map`, `reduce`, `fold`, `sort`, `any`, `every`), **clases con constructores con nombre**, `copyWith` y `extension`, y la **asincronía**: `Future`, `async/await`, manejo de errores y `Stream`.
+Profundizar en Dart para que la lógica del negocio viva en **funciones puras, desacopladas y fáciles de probar**, separadas de los widgets de interfaz. Se aplican **funciones de orden superior y closures**, métodos de colecciones (`where`, `map`, `reduce`, `fold`, `sort`, `any`, `every`), **constructores con nombre**, `copyWith`, `extension` y **programación asíncrona** (`Future`, `async/await`, manejo de excepciones y `Stream`), preparando la arquitectura de datos para conectar la vista de lista con el detalle de cada elemento.
 
-Al finalizar, el catálogo tiene funciones de filtrado y ordenamiento y una **simulación de carga con retardo y fallo**, todo ejecutable desde la terminal con `dart run`.
+Al finalizar la sesión, el catálogo contará con filtros componibles, ordenamiento inmutable y una **simulación de carga con retardo y fallo controlado**, todo ejecutable desde consola mediante `dart run`.
 
-> **Requisito de versión:** Flutter 3.35 o superior (Dart 3.x: se usan `switch` como expresión y enums con campos).
+> **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x: se emplean `switch` como expresión y `enum` con campos).
 
 ---
 
-## Tarea: Lógica del Catálogo y Carga Simulada
+## Tarea: De la Lista al Detalle
 
-Partirás del **proyecto de la Clase 06**. No se modifica ninguna pantalla: todo el trabajo está en `lib/logica/`, en `lib/models/pelicula.dart` y en la carpeta `ejercicios_dart/`.
+Partirás del **proyecto base de la Clase 06**. En esta sesión no se modifican pantallas ni widgets: todo el trabajo se concentra en la capa de dominio y datos (`lib/models/pelicula.dart`, `lib/logica/`) y en la batería de pruebas en `ejercicios_dart/`, dejando lista la lógica que alimentará el flujo de navegación entre lista y detalle.
 
 ### Requisitos obligatorios del entregable
 
-1. **Modelo ampliado:** `Pelicula` con al menos **un constructor con nombre** (por ejemplo `Pelicula.estreno`), `Pelicula.fromMap`, `toMap` y `copyWith`.
-2. **Filtrado:** `lib/logica/catalogo.dart` con criterios como funciones que devuelven funciones (closures) y una función que **combina varios criterios**. Mínimo 3 criterios.
-3. **Ordenamiento y cálculos:** ordenar por título, año y calificación (ascendente y descendente) **sin modificar la lista original**; promedio con `fold`; agrupación por género.
-4. **Carga asíncrona:** `lib/logica/carga.dart` con una función `Future` que simula una espera, un **fallo controlado** con excepción propia y un `Stream` que emite las películas de a una.
-5. **Scripts de prueba:** 5 archivos en `ejercicios_dart/` que se ejecutan con `dart run`, sin errores, y completan la sección **"Tu turno"**.
-6. **Git y evidencias:** Mínimo **3 commits descriptivos**, sin `build/` ni `.dart_tool/`. En `docs/`: `salida-dart.png` (la terminal con la salida de los scripts 03 y 04). En el `README.md` del proyecto, una tabla con la **firma de cada función** y qué hace.
+1. **Modelo ampliado (`lib/models/pelicula.dart`):** Implementar al menos **un constructor con nombre** (por ejemplo, `Pelicula.estreno`), `Pelicula.fromMap`, `toMap` y `copyWith`, garantizando valores por defecto seguros ante datos incompletos.
+2. **Filtrado componible (`lib/logica/catalogo.dart`):** Definir al menos 3 criterios de búsqueda como **closures** (funciones que devuelven funciones) y una función combinadora (`todos`) que evalúe múltiples criterios simultáneamente sin alterar la lista original.
+3. **Ordenamiento inmutable y agregaciones:** Implementar ordenamiento ascendente y descendente por título, año y calificación **sobre una copia de la lista**, cálculo de promedio con `fold` (controlando listas vacías) y agrupación por género.
+4. **Carga asíncrona y flujo de datos (`lib/logica/carga.dart`):** Implementar una función `Future` con retardo simulado y **excepción personalizada** (`ErrorDeCarga`), además de un `Stream` (`async*` / `yield`) que emita elementos progresivamente.
+5. **Scripts de verificación (`ejercicios_dart/`):** Crear y ejecutar los 5 scripts con `dart run` sin errores, resolviendo cada sección **"Tu turno"**.
+6. **Control de versiones y documentación:** Registrar mínimo **3 commits semánticos**, excluir `build/` y `.dart_tool/`, guardar `docs/salida-dart.png` con la ejecución de los scripts 03 y 04, e incluir en el `README.md` del proyecto una tabla con la **firma y responsabilidad** de cada función creada.
 
-> **Alcance:** la app no cambia. Mostrar estos datos en pantalla con `FutureBuilder` y manejar los estados de carga y error es la Clase 12; los filtros en vivo con `setState`, la Clase 08.
+> **Alcance de la sesión:** En esta clase se construye y valida la lógica pura en Dart. La reactividad en pantalla con `setState` corresponde a la **Clase 08**, y el consumo asíncrono en widgets con `FutureBuilder` / `StreamBuilder` a la **Clase 12**.
 
 ---
 
@@ -31,141 +31,148 @@ Partirás del **proyecto de la Clase 06**. No se modifica ninguna pantalla: todo
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Modelo y constructores** | `fromMap`, `toMap`, `copyWith` y un constructor con nombre; `fromMap` tolera datos faltantes con `??`. | Faltan uno o dos métodos, o `fromMap` falla con datos incompletos. | Solo el constructor original. | No modifica el modelo. | **/ 1.0** |
-| **2. Filtrado** | 3 o más criterios como closures, combinación con `every`, lista original intacta. | Filtros con `if` repetidos, sin closures, o menos de 3 criterios. | Filtros que modifican la lista original. | No hay filtros. | **/ 1.0** |
-| **3. Orden y cálculos** | Orden en ambos sentidos sobre una copia, `fold` con lista vacía controlada, agrupación correcta. | Ordena la lista original o falla con lista vacía. | Una sola ordenación o resultados incorrectos. | No hay funciones. | **/ 1.0** |
-| **4. Asincronía** | `Future` con retardo, error propio capturado con `try/catch/finally`, `Stream` consumido con `await for`; `await` donde corresponde. | Funciona, pero sin manejo de errores o sin `Stream`. | Usa `then` sin esperar, o el resultado se imprime antes de llegar. | No hay carga simulada. | **/ 1.0** |
-| **5. Git y evidencias** | Repositorio limpio, 3 commits semánticos, captura y tabla de funciones en el README. | Commits genéricos o falta una evidencia. | Archivos subidos desde la web, incluye `build/` o es privado. | No entrega enlace. | **/ 1.0** |
+| **1. Modelo y constructores** | Incluye `fromMap`, `toMap`, `copyWith` y un constructor con nombre; `fromMap` tolera datos faltantes con `??` y conversión segura de tipos. | Falta uno de los métodos o `fromMap` falla ante claves ausentes. | Conserva únicamente el constructor posicional/nombrado original. | No modifica el modelo. | **/ 1.0** |
+| **2. Filtrado (Clean Code)** | Implementa $\ge 3$ criterios como closures, los combina con `every` y mantiene intacta la colección original. | Usa condicionales `if` repetitivos sin closures o implementa menos de 3 criterios. | Muta la lista original al filtrar o mezcla lógica con UI. | No implementa filtros. | **/ 1.0** |
+| **3. Orden y cálculos** | Ordena en ambos sentidos sobre una copia, usa `fold` controlando listas vacías y agrupa correctamente por género. | Ordena la lista original o lanza excepción con listas vacías. | Solo ordena en un sentido o presenta errores de cálculo. | No implementa orden ni cálculos. | **/ 1.0** |
+| **4. Asincronía (`Future` / `Stream`)** | `Future` con retardo y excepción propia capturada con `try/catch/finally`; `Stream` consumido con `await for` y uso correcto de `await`. | Implementa `Future`, pero omite manejo de errores o el `Stream`. | Usa `then` sin sincronizar o imprime resultados antes de completarse el `Future`. | No hay simulación asíncrona. | **/ 1.0** |
+| **5. Git, análisis y evidencias** | Repositorio limpio (`flutter analyze` sin errores), $\ge 3$ commits semánticos, captura en `docs/` y tabla de firmas en `README.md`. | Commits poco descriptivos o falta una evidencia documental. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega repositorio. | **/ 1.0** |
 
 ---
 
-## Dinámica de clase: "La Lógica Fuera de la Pantalla"
+## Dinámica de clase: "El Mapa de tu App"
 
-* **Duración sugerida:** 120 minutos
-* **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
+- **Duración sugerida:** 120 minutos
+- **Modalidad:** Demostración guiada + laboratorio incremental + reto de cierre en aula
 
 ### Cronograma de la sesión
 
-1. **Bloque 1: Calentamiento, ¿qué pasa mientras esperas? (15 min)**
-   * Analogía del restaurante: pedir, recibir un número, seguir conversando y recoger el pedido. Cada estudiante predice el orden de impresión de un fragmento con `await`.
+1. **Bloque 1: Arquitectura de datos y ejecución asíncrona (15 min)**
+   - Trazado del "mapa" de responsabilidades de la app: separación entre **Modelo**, **Lógica de dominio**, **Fuente de datos** y **UI**.
+   - Ejercicio de predicción: análisis del orden de ejecución en consola frente a operaciones con `await` y sin `await`.
 2. **Bloque 2: Colecciones y funciones de orden superior (25 min)**
-3. **Bloque 3: Clases, constructores con nombre y `extension` (20 min)**
-4. **Bloque 4: Asincronía, `Future`, errores y `Stream` (30 min)**
-   * *Checkpoint en aula:* explicar con sus palabras por qué `main` es `async`.
-5. **Bloque 5: Reto práctico, filtros y carga simulada (25 min)**
-6. **Bloque 6: Git y cierre (5 min)**
+   - Transformación y filtrado declarativo (`where`, `map`, `fold`, `reduce`, `every`, `any`) e inmutabilidad al ordenar.
+3. **Bloque 3: Modelado robusto en Dart 3 (20 min)**
+   - Constructores con nombre, `factory`, `copyWith`, `extension` y `enum` con propiedades.
+4. **Bloque 4: Asincronía, excepciones y `Stream` (30 min)**
+   - Implementación de `Future.delayed`, excepciones personalizadas y flujos con `async*` / `yield`.
+   - *Checkpoint en aula:* explicar con palabras propias por qué `main` retorna `Future<void>` al usar `await` y qué ocurre si una excepción asíncrona no se captura.
+5. **Bloque 5: Práctica guiada y sección "Tu turno" (25 min)**
+   - Ejecución y extensión de los 5 scripts de prueba en `ejercicios_dart/`.
+6. **Bloque 6: Análisis estático, Git y cierre (5 min)**
+   - Validación con `flutter analyze`, registro de commits semánticos y revisión del checklist.
 
 ---
 
 ## Fundamentos teóricos de la semana
 
-### Funciones como valores
+### 1. Funciones como ciudadanos de primera clase y closures
 
-En Dart una función es un objeto: se guarda en una variable, se pasa como argumento y se devuelve. Una función que **recibe o devuelve otra función** es de **orden superior**.
+En Dart, toda función es un objeto: puede asignarse a variables, pasarse como parámetro o retornarse como resultado. Una función que **recibe o devuelve otra función** se denomina **función de orden superior**.
 
 ```dart
-typedef Criterio = bool Function(Pelicula p);   // alias de tipo
+typedef Criterio = bool Function(Pelicula p); // Alias de firma para mayor legibilidad
 
-Criterio desdeAnio(int anio) => (p) => p.anio >= anio;   // devuelve una función
+Criterio desdeAnio(int anio) => (p) => p.anio >= anio; // Retorna una closure
 ```
 
-Una **closure** es una función que "recuerda" las variables de donde fue creada: `desdeAnio(2010)` devuelve una función que ya lleva el 2010 dentro.
+Una **closure** es una función que captura y conserva el acceso a las variables del ámbito léxico donde fue creada: al invocar `desdeAnio(2010)`, la función devuelta "recuerda" el umbral `2010` para evaluarlo posteriormente sobre cada película.
 
 ---
 
-### Métodos de colecciones
+### 2. Métodos esenciales de colecciones
 
-| Método | Qué hace | Devuelve |
+| Método | Propósito | Tipo de retorno |
 | :--- | :--- | :--- |
-| `where(f)` | Deja los elementos que cumplen | `Iterable` |
-| `map(f)` | Transforma cada elemento | `Iterable` |
-| `any(f)` / `every(f)` | ¿Alguno / todos cumplen? | `bool` |
-| `firstWhere(f, orElse: ...)` | Primero que cumple | elemento |
-| `reduce(f)` | Combina todos en uno del mismo tipo | elemento |
-| `fold(inicial, f)` | Como `reduce`, con valor inicial y tipo libre | cualquier tipo |
-| `sort(f)` | Ordena **la propia lista** | `void` |
-| `take(n)` / `skip(n)` | Primeros n / saltar n | `Iterable` |
-| `expand(f)` | Aplana listas de listas | `Iterable` |
-| `toList()` / `toSet()` | Materializa el resultado | `List` / `Set` |
+| `where(f)` | Filtra los elementos que satisfacen el predicado | `Iterable<T>` |
+| `map(f)` | Proyecta o transforma cada elemento | `Iterable<R>` |
+| `any(f)` / `every(f)` | Verifica si alguno o todos cumplen la condición | `bool` |
+| `firstWhere(f, orElse: ...)` | Obtiene el primer elemento que coincide | `T` |
+| `reduce(f)` | Combina elementos en un único valor del mismo tipo | `T` |
+| `fold(inicial, f)` | Acumula elementos partiendo de un valor inicial y tipo libre | `R` |
+| `sort(f)` | Ordena **in-place** (muta la lista receptora) | `void` |
+| `take(n)` / `skip(n)` | Toma los primeros $n$ o omite los primeros $n$ elementos | `Iterable<T>` |
+| `expand(f)` | Aplana colecciones anidadas en una sola secuencia | `Iterable<R>` |
+| `toList()` / `toSet()` | Materializa el `Iterable` en memoria | `List<T>` / `Set<T>` |
 
-Cuatro cosas que producen errores:
+#### Cuatro fuentes frecuentes de errores con colecciones
 
-* **`where` y `map` son perezosos:** no hacen nada hasta que los recorres. Añade `.toList()` si necesitas una lista.
-* **`sort` modifica la lista** y no devuelve nada. Para conservar el original: `final copia = [...lista]; copia.sort(...)`.
-* **`reduce` falla con una lista vacía** (`StateError`). Con `fold` el valor inicial cubre ese caso.
-* **`sort` no garantiza estabilidad:** dos elementos iguales pueden cambiar de orden. Si importa, desempata con un segundo criterio.
+- **Evaluación perezosa (*lazy*):** `where` y `map` devuelven un `Iterable` que no se ejecuta hasta que se recorre o materializa con `.toList()`.
+- **Mutabilidad de `sort`:** `sort` altera la lista original y retorna `void`. Para preservar la inmutabilidad: `final copia = [...lista]..sort(...);`.
+- **Lista vacía en `reduce`:** `reduce` lanza `StateError` si la colección está vacía. Usa `fold` con un valor inicial seguro cuando el resultado pueda ser cero.
+- **Estabilidad del ordenamiento:** `sort` no garantiza conservar el orden relativo entre elementos empatados; si se requiere determinismo, define un segundo criterio de desempate.
 
 ```dart
-final titulos = peliculas.where((p) => p.anio >= 2010).map((p) => p.titulo).toList();
+final titulos = peliculas
+    .where((p) => p.anio >= 2010)
+    .map((p) => p.titulo)
+    .toList();
+
 final suma = peliculas.fold<double>(0, (acc, p) => acc + p.calificacion);
 ```
 
-**Atajos de colección:** el operador de propagación `[...a, ...b]`, `if` y `for` dentro de literales (`[ if (activo) 'x', for (final p in lista) p.titulo ]`) y `Set` para eliminar repetidos (`lista.toSet().toList()`).
+**Operadores útiles de colección:** propagación (`[...a, ...b]`), `if` y `for` dentro de literales (`[if (activo) 'Estreno', for (final p in lista) p.titulo]`) y conversión a `Set` para deduplicar (`lista.toSet().toList()`).
 
 ---
 
-### Clases: constructores y utilidades
+### 3. Modelado de clases y utilidades en Dart 3
 
-| Recurso | Para qué sirve | Ejemplo |
+| Recurso | Propósito | Ejemplo |
 | :--- | :--- | :--- |
-| **Constructor con nombre** | Varias formas de crear el mismo objeto | `Pelicula.estreno(...)` |
-| **Lista de inicialización** | Asignar antes de entrar al cuerpo | `: calificacion = 0` |
-| **`factory`** | Puede validar o devolver un objeto existente | `factory Pelicula.fromMap(...)` |
-| **`copyWith`** | Crear una copia cambiando solo algunos campos (los objetos son inmutables) | `p.copyWith(calificacion: 9)` |
-| **`extension`** | Agregar métodos a un tipo existente | `lista.titulos` |
-| **Enum con campos** | Opciones cerradas con datos | `Orden.anio.etiqueta` |
-
-Dart 3 trae además **records** (`(String, int)`, valores compuestos livianos) y **patrones** (`switch` como expresión), que usamos en el ordenamiento.
+| **Constructor con nombre** | Expresar intenciones claras al instanciar | `Pelicula.estreno(...)` |
+| **Lista de inicialización** | Inicializar campos `final` antes del cuerpo | `: calificacion = 0` |
+| **`factory`** | Controlar la construcción, validar o mapear datos externos | `factory Pelicula.fromMap(...)` |
+| **`copyWith`** | Simular inmutabilidad generando copias modificadas | `p.copyWith(calificacion: 9.0)` |
+| **`extension`** | Añadir getters o métodos a tipos existentes sin herencia | `lista.titulos` |
+| **Enum con campos** | Representar opciones finitas asociadas a metadatos | `Orden.anio.etiqueta` |
 
 ---
 
-### Asincronía: `Future`, `async` y `await`
+### 4. Programación asíncrona: `Future`, `async` y `await`
 
-Esperar a una red o a un disco **no debe congelar la app**. Un `Future<T>` es un valor que **llegará después**.
+Las operaciones de red o almacenamiento no deben bloquear el hilo principal de la interfaz. Un `Future<T>` representa un valor (o un error) que estará disponible en un instante posterior.
 
-| Concepto | Significado |
+| Concepto | Descripción |
 | :--- | :--- |
-| `Future<T>` | Resultado futuro, que puede terminar en valor o en error |
-| `async` | Marca una función que usa `await` y que devuelve un `Future` |
-| `await` | Pausa **esa función** hasta que el `Future` termine; el resto del programa sigue |
-| `Future.delayed(d)` | `Future` que se completa tras una espera: para simular cargas |
-| `Future.wait([...])` | Espera varios `Future` a la vez |
-| `timeout(d)` | Falla con `TimeoutException` si tarda demasiado |
+| `Future<T>` | Promesa de un resultado futuro de tipo `T` |
+| `async` | Habilita el uso de `await` dentro de la función y envuelve su retorno en un `Future` |
+| `await` | Suspende la ejecución de la función actual hasta que el `Future` se resuelva |
+| `Future.delayed(d)` | Crea un `Future` que se completa tras la duración `d` |
+| `Future.wait([...])` | Ejecuta múltiples `Future` en paralelo y espera a que todos terminen |
+| `timeout(d)` | Lanza `TimeoutException` si el `Future` excede el tiempo límite |
 
 ```dart
 Future<void> main() async {
-  print('Pidiendo...');
-  final lista = await cargarPeliculas();   // aquí espera
-  print('Llegaron ${lista.length}');       // se imprime después
+  print('1. Solicitando catálogo...');
+  final lista = await cargarPeliculas(); // Espera sin bloquear el entorno
+  print('2. Recibidas ${lista.length} películas');
 }
 ```
 
-> **No olvides el `await`:** sin él, obtienes el `Future` y no el dato, y el código siguiente se ejecuta antes de que llegue.
-
-**Errores:** se atrapan con `try/catch/finally`, igual que en código síncrono.
+#### Manejo de excepciones asíncronas
 
 ```dart
 try {
   final lista = await cargarPeliculas(fallar: true);
+  print(lista.length);
 } on ErrorDeCarga catch (e) {
-  print('No se pudo: ${e.mensaje}');
+  print('Fallo controlado: ${e.mensaje}');
 } finally {
-  print('Fin de la carga');     // siempre se ejecuta
+  print('Operación finalizada');
 }
 ```
 
-> Una excepción que se lanza dentro de un `Future` y nadie atrapa **no aparece donde la esperas**: se pierde o rompe más tarde. Atrapa siempre donde haces el `await`.
+> **Regla crítica:** Si llamas a una función `async` sin `await`, obtienes una instancia de `Future` sin resolver y cualquier excepción interna quedará sin capturar en ese punto.
 
 ---
 
-### `Stream`: varios valores a lo largo del tiempo
+### 5. Flujos continuos de datos: `Stream`
 
-| | `Future<T>` | `Stream<T>` |
+| Característica | `Future<T>` | `Stream<T>` |
 | :--- | :--- | :--- |
-| **Entrega** | Un valor | Cero, uno o muchos |
-| **Ejemplo** | Descargar el catálogo | Mensajes de un chat, ubicación, temporizador |
-| **Se consume con** | `await` | `await for` o `listen` |
-| **Se produce con** | `async` | `async*` y `yield` |
+| **Cantidad de eventos** | Un único valor o error | Cero, uno o múltiples valores en el tiempo |
+| **Caso de uso típico** | Consultar un catálogo o detalle | Mensajes en tiempo real, sensores, progreso |
+| **Consumo** | `await` | `await for` o `.listen(...)` |
+| **Producción** | `async` / `return` | `async*` / `yield` |
 
 ```dart
 Stream<int> contar() async* {
@@ -175,35 +182,39 @@ Stream<int> contar() async* {
   }
 }
 
-await for (final n in contar()) { print(n); }
+await for (final n in contar()) {
+  print(n);
+}
 ```
 
-Con `listen` se recibe una `StreamSubscription` que **hay que cancelar** (`cancel()`) cuando ya no se necesita. Con `await for` el ciclo termina solo cuando el `Stream` se cierra.
+> Si utilizas `.listen(...)`, almacena la `StreamSubscription` y llama a `await suscripcion.cancel()` al terminar para evitar fugas de memoria.
 
 ---
 
 ## Guía paso a paso
 
-### Paso 1: Preparar el proyecto
+### Paso 1: Preparar el proyecto base
 
-Copia el proyecto de la Clase 06 como `clase07_flutter`, sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`. Cambia `name:` en `pubspec.yaml` a `clase07_flutter`.
+Duplica el proyecto de la Clase 06 en una carpeta llamada `clase07_flutter` (excluyendo `build/`, `.dart_tool/` y `.git`, pero conservando `.gitignore`). Actualiza la propiedad `name:` en `pubspec.yaml` a `clase07_flutter`.
 
 ```bash
 cd clase07_flutter
 flutter pub get
 git init
 git add .
-git commit -m "chore: copiar base de la clase 06"
+git commit -m "chore: iniciar proyecto desde base de clase 06"
 ```
 
-> Los scripts importan tus archivos con `package:clase07_flutter/...`. Ese nombre debe coincidir con `name:` de `pubspec.yaml`. Solo funcionan con archivos que **no importen Flutter** (`models`, `data`, `logica`): `dart run` no carga `material.dart`.
+> **Nota de ejecución:** Los scripts en `ejercicios_dart/` importan tus archivos con `package:clase07_flutter/...`. Para que funcionen con `dart run`, los archivos importados (`models`, `data`, `logica`) **no deben importar `package:flutter/material.dart`**.
 
-### Paso 2: Ampliar el modelo
+---
 
-En `lib/models/pelicula.dart`, **conserva** los campos y el constructor original y agrega:
+### Paso 2: Ampliar el modelo (`lib/models/pelicula.dart`)
+
+Conserva los atributos y el constructor principal de `Pelicula`, y añade el constructor con nombre, serialización y `copyWith`:
 
 ```dart
-  // Constructor con nombre: un estreno aún no tiene calificación
+  // Constructor con nombre para estrenos sin calificación registrada
   const Pelicula.estreno({
     required this.id,
     required this.titulo,
@@ -213,7 +224,7 @@ En `lib/models/pelicula.dart`, **conserva** los campos y el constructor original
     required this.sinopsis,
   }) : calificacion = 0;
 
-  // Fábrica: construye desde un Map (por ejemplo, un JSON ya convertido)
+  // Constructor factory desde un mapa (ej. respuesta JSON decodificada)
   factory Pelicula.fromMap(Map<String, dynamic> mapa) {
     return Pelicula(
       id: mapa['id'] as int,
@@ -259,30 +270,30 @@ En `lib/models/pelicula.dart`, **conserva** los campos y el constructor original
   String toString() => '$titulo ($anio) ★ $calificacion';
 ```
 
-**Puntos para observar:**
+**Claves de diseño:**
+- `(mapa['calificacion'] as num?)?.toDouble() ?? 0` evita fallos cuando un origen JSON entrega enteros (`8`) en lugar de decimales (`8.0`).
+- `copyWith` omite `id` para preservar la identidad inmutable de la entidad.
 
-* `as int` falla si llega otro tipo; `as num?` acepta `8` y `8.5` y se convierte con `toDouble()`. Es el error clásico al leer números de un JSON.
-* `copyWith` no recibe `id`: la identidad no cambia.
-* `toString` hace que `print(pelicula)` sea legible.
+---
 
-### Paso 3: Lógica de catálogo
+### Paso 3: Implementar la lógica del catálogo (`lib/logica/catalogo.dart`)
 
-**`lib/logica/catalogo.dart`**
+Crea la carpeta `lib/logica/` y dentro el archivo `catalogo.dart`:
 
 ```dart
 import '../models/pelicula.dart';
 
 typedef Criterio = bool Function(Pelicula p);
 
-// Cada función devuelve un criterio (closure)
+// Criterios construidos como closures
 Criterio porGenero(String genero) => (p) => p.genero == genero;
 Criterio desdeAnio(int anio) => (p) => p.anio >= anio;
 Criterio conCalificacionMinima(double minima) =>
     (p) => p.calificacion >= minima;
 Criterio conTexto(String texto) =>
-    (p) => p.titulo.toLowerCase().contains(texto.toLowerCase());
+    (p) => p.titulo.toLowerCase().contains(texto.trim().toLowerCase());
 
-/// Combina criterios: la película debe cumplirlos todos.
+/// Combina múltiples criterios (AND lógico).
 Criterio todos(List<Criterio> criterios) =>
     (p) => criterios.every((criterio) => criterio(p));
 
@@ -298,7 +309,7 @@ enum Orden {
   const Orden(this.etiqueta);
 }
 
-/// Devuelve una copia ordenada; la lista original no cambia.
+/// Retorna una nueva lista ordenada sin mutar la colección original.
 List<Pelicula> ordenar(
   List<Pelicula> lista,
   Orden orden, {
@@ -318,12 +329,13 @@ List<Pelicula> ordenar(
 
 double promedioCalificacion(List<Pelicula> lista) {
   if (lista.isEmpty) return 0;
-  final suma = lista.fold<double>(0, (acumulado, p) => acumulado + p.calificacion);
+  final suma =
+      lista.fold<double>(0, (acumulado, p) => acumulado + p.calificacion);
   return suma / lista.length;
 }
 
 Pelicula? mejorCalificada(List<Pelicula> lista) {
-  if (lista.isEmpty) return null;   // reduce fallaría con una lista vacía
+  if (lista.isEmpty) return null;
   return lista.reduce((a, b) => a.calificacion >= b.calificacion ? a : b);
 }
 
@@ -340,14 +352,18 @@ extension ListaDePeliculas on List<Pelicula> {
 }
 ```
 
+Registra el avance en Git:
+
 ```bash
 git add .
-git commit -m "feat: ampliar modelo pelicula y agregar logica de filtros y orden"
+git commit -m "feat: ampliar modelo Pelicula y agregar logica de filtrado y orden"
 ```
 
-### Paso 4: Carga simulada
+---
 
-**`lib/logica/carga.dart`**
+### Paso 4: Implementar la carga asíncrona (`lib/logica/carga.dart`)
+
+Crea `lib/logica/carga.dart` para simular peticiones remotas y emisión por flujo:
 
 ```dart
 import '../data/peliculas.dart';
@@ -361,17 +377,17 @@ class ErrorDeCarga implements Exception {
   String toString() => 'ErrorDeCarga: $mensaje';
 }
 
-/// Simula pedir el catálogo a un servidor.
+/// Simula la descarga del catálogo completo con retardo y fallo opcional.
 Future<List<Pelicula>> cargarPeliculas({
   Duration espera = const Duration(seconds: 2),
   bool fallar = false,
 }) async {
   await Future.delayed(espera);
-  if (fallar) throw const ErrorDeCarga('Sin conexión (simulado)');
-  return List.of(peliculas);   // copia modificable
+  if (fallar) throw const ErrorDeCarga('No se pudo conectar con el servidor');
+  return List.of(peliculas);
 }
 
-/// Emite una película cada cierto tiempo.
+/// Emite las películas de forma progresiva cada cierto intervalo.
 Stream<Pelicula> emitirPeliculas({
   Duration cada = const Duration(milliseconds: 500),
 }) async* {
@@ -382,11 +398,13 @@ Stream<Pelicula> emitirPeliculas({
 }
 ```
 
-### Paso 5: Scripts de ejercicio
+---
 
-Crea `ejercicios_dart/` en la raíz. Se ejecutan con `dart run ejercicios_dart/NOMBRE.dart`.
+### Paso 5: Crear y ejecutar los scripts de práctica (`ejercicios_dart/`)
 
-#### Ejercicio 1: Colecciones (`01_colecciones.dart`)
+Crea la carpeta `ejercicios_dart/` en la raíz del proyecto y ejecuta cada archivo con `dart run ejercicios_dart/<archivo>.dart`.
+
+#### 1. `ejercicios_dart/01_colecciones.dart`
 
 ```dart
 import 'package:clase07_flutter/data/peliculas.dart';
@@ -400,27 +418,30 @@ void main() {
 
   final hayClasica = peliculas.any((p) => p.anio < 1990);
   final todasBuenas = peliculas.every((p) => p.calificacion >= 7);
-  print('¿Alguna clásica? $hayClasica · ¿Todas buenas? $todasBuenas');
+  print('¿Alguna clásica? $hayClasica · ¿Todas >= 7? $todasBuenas');
 
   final suma = peliculas.fold<double>(0, (acc, p) => acc + p.calificacion);
-  print('Promedio: ${(suma / peliculas.length).toStringAsFixed(2)}');
+  final promedio = peliculas.isEmpty ? 0.0 : suma / peliculas.length;
+  print('Promedio: ${promedio.toStringAsFixed(2)}');
 
-  // sort modifica la lista: se hace sobre una copia
-  final copia = [...peliculas]..sort((a, b) => b.calificacion.compareTo(a.calificacion));
+  final copia = [...peliculas]
+    ..sort((a, b) => b.calificacion.compareTo(a.calificacion));
   print('Mejor: ${copia.first}');
   print('Original intacta: ${peliculas.first}');
 
-  final primerasTres = copia.take(3).map((p) => p.titulo).toList();
-  print('Top 3: $primerasTres');
+  final top3 = copia.take(3).map((p) => p.titulo).toList();
+  print('Top 3: $top3');
 }
 ```
 
 **Tu turno:**
-* Imprime los títulos en mayúsculas, ordenados alfabéticamente.
-* Calcula con `reduce` la película más antigua y explica qué pasaría con una lista vacía.
-* Con `expand`, obtén una sola lista con todas las palabras de todos los títulos.
+- Imprime los títulos en mayúsculas ordenados alfabéticamente sin alterar `peliculas`.
+- Obtén con `reduce` la película más antigua y documenta en un comentario qué ocurre si la lista está vacía.
+- Usa `expand` para construir una sola lista con todas las palabras de todos los títulos.
 
-#### Ejercicio 2: Clases (`02_clases.dart`)
+---
+
+#### 2. `ejercicios_dart/02_clases.dart`
 
 ```dart
 import 'package:clase07_flutter/models/pelicula.dart';
@@ -432,27 +453,31 @@ void main() {
     genero: 'Drama',
     anio: 2026,
     imagen: 'assets/img/pelicula_1.jpg',
-    sinopsis: 'Una historia por contar.',
+    sinopsis: 'Una historia por descubrir.',
   );
   print(estreno);
 
-  // Datos incompletos: fromMap completa con valores por defecto
-  final desdeMapa = Pelicula.fromMap({'id': 7, 'titulo': 'Sin datos', 'anio': 2001});
+  final desdeMapa = Pelicula.fromMap({
+    'id': 7,
+    'titulo': 'Sin datos completos',
+    'anio': 2001,
+  });
   print('${desdeMapa.genero} / ${desdeMapa.calificacion}');
 
   final valorada = estreno.copyWith(calificacion: 9.1);
   print('Original: ${estreno.calificacion} · Copia: ${valorada.calificacion}');
-
   print(valorada.toMap());
 }
 ```
 
 **Tu turno:**
-* Pasa un `Map` con `'anio': '2001'` (texto) y lee el error de tipo. ¿Dónde conviene validarlo?
-* Agrega a la clase un getter `bool get esEstreno => calificacion == 0`.
-* Crea una `extension` sobre `Pelicula` con el método `String ficha()` que devuelva una línea resumida.
+- Prueba pasar `'anio': '2001'` (como `String`) a `Pelicula.fromMap`, observa el error en tiempo de ejecución y explica cómo lo prevendrías con `int.tryParse`.
+- Añade al modelo el getter `bool get esEstreno => calificacion == 0;`.
+- Crea una `extension` sobre `Pelicula` con un método `String ficha()` que retorne un resumen formateado.
 
-#### Ejercicio 3: Filtros y orden (`03_filtros.dart`)
+---
+
+#### 3. `ejercicios_dart/03_filtros.dart`
 
 ```dart
 import 'package:clase07_flutter/data/peliculas.dart';
@@ -464,7 +489,7 @@ void main() {
     conCalificacionMinima(8.0),
   ]);
   final seleccion = filtrar(peliculas, criterio);
-  print('Cumplen: ${seleccion.titulos}');
+  print('Cumplen criterios: ${seleccion.titulos}');
 
   for (final orden in Orden.values) {
     final lista = ordenar(peliculas, orden, descendente: true);
@@ -473,7 +498,7 @@ void main() {
 
   print('Promedio: ${promedioCalificacion(peliculas).toStringAsFixed(2)}');
   print('Mejor: ${mejorCalificada(peliculas)}');
-  print('Vacía -> ${mejorCalificada([])}');
+  print('Lista vacía -> ${mejorCalificada([])}');
 
   agruparPorGenero(peliculas).forEach((genero, lista) {
     print('$genero: ${lista.length}');
@@ -482,24 +507,26 @@ void main() {
 ```
 
 **Tu turno:**
-* Crea el criterio `delGenero(List<String> generos)` que acepte varios géneros.
-* Agrega la función `List<Pelicula> topN(List<Pelicula> lista, int n)`.
-* Verifica que `peliculas` no cambió de orden después de `ordenar`.
+- Implementa la closure `Criterio enGeneros(List<String> generos)` para filtrar películas que pertenezcan a cualquiera de los géneros indicados.
+- Crea la función `List<Pelicula> topN(List<Pelicula> lista, int n)` ordenada por calificación descendente.
+- Comprueba en consola que el primer elemento de `peliculas` sigue siendo el mismo después de ejecutar `ordenar`.
 
-#### Ejercicio 4: `Future` y errores (`04_future.dart`)
+---
+
+#### 4. `ejercicios_dart/04_future.dart`
 
 ```dart
 import 'package:clase07_flutter/logica/carga.dart';
 
 Future<void> main() async {
   final reloj = Stopwatch()..start();
-  print('1. Pidiendo el catálogo...');
+  print('1. Solicitando catálogo...');
 
   try {
     final lista = await cargarPeliculas();
     print('2. Llegaron ${lista.length} películas (${reloj.elapsedMilliseconds} ms)');
   } on ErrorDeCarga catch (e) {
-    print('Error: ${e.mensaje}');
+    print('Error controlado: ${e.mensaje}');
   } finally {
     print('3. Fin del primer intento');
   }
@@ -507,62 +534,71 @@ Future<void> main() async {
   try {
     await cargarPeliculas(fallar: true);
   } on ErrorDeCarga catch (e) {
-    print('Falló como se esperaba: ${e.mensaje}');
+    print('Fallo esperado: ${e.mensaje}');
   }
 
-  // Dos cargas a la vez: tardan lo de una, no lo de dos
+  // Ejecución concurrente: tarda aproximadamente lo de una sola petición
   reloj.reset();
   final resultados = await Future.wait([
     cargarPeliculas(espera: const Duration(seconds: 1)),
     cargarPeliculas(espera: const Duration(seconds: 1)),
   ]);
-  print('Dos cargas en ${reloj.elapsedMilliseconds} ms: '
-      '${resultados.map((r) => r.length).toList()}');
+  print(
+    'Dos cargas concurrentes en ${reloj.elapsedMilliseconds} ms: '
+    '${resultados.map((r) => r.length).toList()}',
+  );
 }
 ```
 
 **Tu turno:**
-* Quita el `await` de la primera llamada y observa qué se imprime. Explica por qué.
-* Agrega `.timeout(const Duration(seconds: 1))` a una carga de 3 segundos y atrapa `TimeoutException` (`import 'dart:async';`).
-* Escribe `Future<List<Pelicula>> cargarConReintentos(int intentos)` que repita la carga si falla.
+- Elimina temporalmente el primer `await`, observa la salida en consola y explica por qué cambia el orden de los mensajes.
+- Encadena `.timeout(const Duration(seconds: 1))` a una carga de 3 segundos y captura `TimeoutException` (`import 'dart:async';`).
+- Implementa `Future<List<Pelicula>> cargarConReintentos(int maxIntentos)` que reintente la descarga ante un `ErrorDeCarga`.
 
-#### Ejercicio 5: `Stream` (`05_stream.dart`)
+---
+
+#### 5. `ejercicios_dart/05_stream.dart`
 
 ```dart
 import 'package:clase07_flutter/logica/carga.dart';
 
 Future<void> main() async {
-  print('Recibiendo películas una a una...');
+  print('Recibiendo películas progresivamente...');
   var total = 0;
 
   await for (final pelicula in emitirPeliculas()) {
     total++;
     print('  #$total: $pelicula');
   }
-  print('Stream cerrado. Total: $total');
+  print('Stream cerrado. Total recibido: $total');
 
-  // Con listen hay que guardar y cancelar la suscripción
+  // Uso de listen con cancelación explícita
   final suscripcion = emitirPeliculas(cada: const Duration(milliseconds: 200))
       .listen((p) => print('listen -> ${p.titulo}'));
+
   await Future.delayed(const Duration(milliseconds: 500));
   await suscripcion.cancel();
-  print('Suscripción cancelada');
+  print('Suscripción cancelada correctamente');
 }
 ```
 
 **Tu turno:**
-* Usa `.where` y `.map` sobre el `Stream` para emitir solo los títulos con calificación mayor a 8.
-* Crea un `Stream<int> cuentaRegresiva(int desde)` con `async*` que emita de `desde` a `0` cada segundo.
-* Usa `.take(2)` y comprueba que el `Stream` se cierra solo.
+- Transforma el `Stream` usando `.where` y `.map` para emitir únicamente los títulos de películas con calificación mayor a `8.0`.
+- Implementa `Stream<int> cuentaRegresiva(int desde)` con `async*` que emita desde `desde` hasta `0` con intervalos de 1 segundo.
+- Limita la emisión con `.take(2)` y verifica que el ciclo `await for` finaliza automáticamente.
 
-Cuando tengas los cinco scripts funcionando:
+Registra los scripts completados en Git:
 
 ```bash
 git add .
-git commit -m "feat: agregar carga simulada y ejercicios de dart avanzado"
+git commit -m "feat: agregar carga asincrona y scripts de practica en Dart"
 ```
 
-### Paso 6: Analizar y documentar
+---
+
+### Paso 6: Análisis estático, evidencias y cierre
+
+Ejecuta el analizador de Dart/Flutter y corre los scripts requeridos para capturar la evidencia:
 
 ```bash
 flutter analyze
@@ -570,20 +606,28 @@ dart run ejercicios_dart/03_filtros.dart
 dart run ejercicios_dart/04_future.dart
 ```
 
-Toma `docs/salida-dart.png` con la salida de los dos últimos. En el `README.md` del proyecto agrega la tabla de funciones:
+1. Guarda la captura de la terminal en `docs/salida-dart.png`.
+2. Añade al `README.md` de tu repositorio la tabla con las firmas implementadas:
 
 ```markdown
 ## Funciones de la lógica
-| Función | Firma | Qué hace |
+
+| Función | Firma | Descripción |
 | :--- | :--- | :--- |
-| `filtrar` | `List<Pelicula> Function(List<Pelicula>, Criterio)` | Devuelve las que cumplen el criterio |
-| `ordenar` | ... | Copia ordenada, la original no cambia |
-| ... | ... | ... |
+| `filtrar` | `List<Pelicula> Function(List<Pelicula>, Criterio)` | Filtra la lista según un predicado sin mutarla |
+| `ordenar` | `List<Pelicula> Function(List<Pelicula>, Orden, {bool descendente})` | Devuelve una copia ordenada por el campo indicado |
+| `promedioCalificacion` | `double Function(List<Pelicula>)` | Calcula el promedio usando `fold` con control de lista vacía |
+| `mejorCalificada` | `Pelicula? Function(List<Pelicula>)` | Retorna la película con mayor puntaje o `null` si está vacía |
+| `agruparPorGenero` | `Map<String, List<Pelicula>> Function(List<Pelicula>)` | Agrupa las películas en un mapa indexado por género |
+| `cargarPeliculas` | `Future<List<Pelicula>> Function({Duration espera, bool fallar})` | Simula una consulta asíncrona con retardo y fallo opcional |
+| `emitirPeliculas` | `Stream<Pelicula> Function({Duration cada})` | Emite las películas de forma secuencial en un `Stream` |
 ```
+
+3. Sube los cambios finales a GitHub:
 
 ```bash
 git add .
-git commit -m "docs: agregar tabla de funciones y salida de los scripts"
+git commit -m "docs: agregar tabla de firmas y captura de ejecucion"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
@@ -593,26 +637,26 @@ git push -u origin main
 
 ## Ejemplo y otras alternativas
 
-### Ejemplo de referencia (CineMóvil)
+### Ejemplo de referencia
 
-* **Criterios:** género, año mínimo, calificación mínima y texto, combinables con `todos`.
-* **Carga:** 2 segundos de espera, fallo opcional y un `Stream` que va entregando películas.
-* **Salida esperada del script 04:** un primer mensaje inmediato, el segundo tras unos 2000 ms, y las dos cargas simultáneas en cerca de 1000 ms.
+En una aplicación de catálogo como **CineMóvil**, esta arquitectura permite que toda la lógica de negocio sea independiente del framework visual:
+- **Criterios componibles:** `todos([porGenero('Ciencia Ficción'), desdeAnio(2015), conCalificacionMinima(8.0)])` produce un filtro reutilizable tanto en consola como en futuros controladores de estado.
+- **Tiempos esperados en `04_future.dart`:** el primer mensaje aparece en `0 ms`, la carga individual responde alrededor de `2000 ms`, y las dos cargas concurrentes con `Future.wait` finalizan cerca de `1000 ms` (no `2000 ms`).
 
 ### Otras alternativas técnicas
 
-1. **`Completer`:** crea un `Future` que se completa manualmente; útil para envolver código con callbacks.
-2. **`StreamController`:** un `Stream` donde tú decides cuándo emitir (base de varias soluciones de estado).
-3. **Records:** `(String, int) resumen(Pelicula p) => (p.titulo, p.anio);` devuelve varios valores sin crear una clase.
-4. **`Iterable` perezoso:** al encadenar `where` y `map` sobre listas enormes no se crean listas intermedias hasta `toList()`.
-5. **`compute` / `Isolate`:** mover cálculos pesados fuera del hilo de la interfaz. Se explica aparte, pues requiere Flutter.
+1. **Records y desestructuración (Dart 3):** `(String titulo, double nota) resumen(Pelicula p) => (p.titulo, p.calificacion);` permite devolver múltiples valores tipados sin declarar clases auxiliares.
+2. **`Completer<T>`:** Útil para convertir APIs basadas en callbacks antiguos en un `Future<T>` moderno.
+3. **`StreamController<T>`:** Permite emitir eventos imperativamente hacia uno o varios oyentes (fundamento de arquitecturas reactivas).
+4. **Evaluación perezosa (`Iterable`):** Encadenar `.where(...).map(...).take(5)` evita crear listas intermedias en colecciones extensas hasta el `.toList()` final.
+5. **`Isolate.run` / `compute`:** Para parsear archivos JSON masivos o ejecutar cálculos intensivos en segundo plano sin afectar los 60/120 FPS de la interfaz en Flutter.
 
 ### Retos opcionales
 
-1. Haz `ordenar` con un **segundo criterio de desempate** (por título si la calificación es igual).
-2. Implementa `Map<int, Pelicula> indexarPorId(List<Pelicula>)` y usa `??` al consultar un id inexistente.
-3. Escribe pruebas en `test/logica_test.dart` con `package:flutter_test` y ejecútalas con `flutter test`.
-4. Simula una carga que falle las dos primeras veces y funcione a la tercera, y usa `cargarConReintentos`.
+1. **Desempate determinista en `ordenar`:** Si dos películas tienen la misma calificación o año, desempata alfabéticamente por `titulo`.
+2. **Índice en tiempo constante ($O(1)$):** Implementa `Map<int, Pelicula> indexarPorId(List<Pelicula> lista)` para preparar búsquedas rápidas al navegar al detalle de una película.
+3. **Pruebas unitarias reales:** Crea `test/catalogo_test.dart` usando `package:flutter_test` y verifica filtros, inmutabilidad y excepciones con `flutter test`.
+4. **Resiliencia ante fallos:** Implementa `cargarConReintentos` y pruébalo con una función que falle las dos primeras llamadas y responda en la tercera.
 
 ---
 
@@ -620,24 +664,23 @@ git push -u origin main
 
 ### Checklist antes de entregar
 
-- [ ] `Pelicula` con constructor con nombre, `fromMap`, `toMap` y `copyWith`.
-- [ ] 3 criterios o más como closures y combinación con `todos`.
-- [ ] `ordenar` no modifica la lista original; `promedioCalificacion` y `mejorCalificada` toleran listas vacías.
-- [ ] `cargarPeliculas` con retardo y fallo, `Stream` consumido con `await for`.
-- [ ] Los 5 scripts corren con `dart run` y tienen "Tu turno" completo.
-- [ ] `flutter analyze` sin errores.
-- [ ] `docs/salida-dart.png`, tabla de funciones y mínimo 3 commits.
+- [ ] `Pelicula` implementa constructor con nombre, `fromMap`, `toMap` y `copyWith`.
+- [ ] Existen al menos 3 criterios como closures y la función combinadora `todos`.
+- [ ] `ordenar` devuelve una copia sin mutar `peliculas`; `promedioCalificacion` y `mejorCalificada` manejan listas vacías.
+- [ ] `cargarPeliculas` incluye retardo y excepción propia; `emitirPeliculas` se consume con `await for`.
+- [ ] Los 5 archivos de `ejercicios_dart/` ejecutan con `dart run` y resuelven la sección **"Tu turno"**.
+- [ ] `flutter analyze` finaliza sin errores ni advertencias críticas.
+- [ ] El repositorio contiene `docs/salida-dart.png`, la tabla de funciones en `README.md` y al menos 3 commits semánticos.
 
 ### Errores frecuentes
 
-* **`Instance of 'MappedListIterable<...>'` al imprimir:** falta `.toList()` después de `map` o `where`.
-* **`Bad state: No element`:** usaste `reduce`, `first` o `last` con una lista vacía. Comprueba `isEmpty` o usa `fold`.
-* **`Unsupported operation: Cannot modify an unmodifiable list`:** intentaste ordenar o agregar a una lista `const` (como `peliculas`). Trabaja sobre una copia: `[...peliculas]` o `List.of(peliculas)`.
-* **Los resultados llegan en un orden raro:** falta un `await`, o lo usaste dentro de un `forEach`. Con `await` dentro de un ciclo usa `for`.
-* **`The 'await' expression can only be used in an 'async' function`:** marca la función con `async` (y su tipo de retorno como `Future`).
-* **Aviso `unawaited_futures`:** llamaste a una función asíncrona sin esperarla. Agrega `await` o, si es intencional, `unawaited(...)` de `dart:async`.
-* **`type 'String' is not a subtype of type 'int' in type cast`:** el `Map` trae otro tipo del que declaraste con `as`.
-* **`Bad state: Stream has already been listened to`:** un `Stream` de una sola suscripción se escuchó dos veces. Vuelve a llamar la funciClase 09: Estado Compartido con Providerón que lo crea.
-* **El script no termina:** hay un `Stream` abierto o una suscripción sin cancelar.
-* **`Target of URI doesn't exist: 'package:clase07_flutter/...'`:** el nombre del paquete no coincide con `name:` en `pubspec.yaml`, o falta `flutter pub get`.
-* **`dart run` falla con `dart:ui` o `material.dart`:** el archivo importado depende de Flutter. Importa solo `models`, `data` y `logica`.
+- **`Instance of 'MappedListIterable<...>'` al imprimir:** Olvidaste materializar el resultado con `.toList()` después de `map` o `where`.
+- **`Bad state: No element`:** Invocaste `reduce`, `first` o `last` sobre una lista vacía. Valida `lista.isEmpty` antes o usa `fold`.
+- **`Unsupported operation: Cannot modify an unmodifiable list`:** Intentaste llamar `.sort()` o `.add()` sobre una lista `const`. Clónala primero con `[...lista]` o `List.of(lista)`.
+- **Mensajes desordenados en consola:** Falta `await` delante de una función que retorna `Future`, o usaste `async` dentro de `.forEach(...)` (usa `for (final x in lista)` en su lugar).
+- **`The 'await' expression can only be used in an 'async' function`:** Agrega `async` a la firma de la función y cambia su retorno a `Future<...>`.
+- **`type 'String' is not a subtype of type 'int' in type cast`:** El `Map` de entrada contiene un tipo distinto al esperado en `as int`. Valida el origen de datos o usa `int.tryParse`.
+- **`Bad state: Stream has already been listened to`:** Un `Stream` de suscripción única se escuchó dos veces. Vuelve a invocar la función generadora para obtener un nuevo flujo.
+- **El script no finaliza en terminal:** Quedó una `StreamSubscription` abierta sin llamar a `await suscripcion.cancel()`.
+- **`Target of URI doesn't exist: 'package:clase07_flutter/...'`:** El nombre del paquete en el `import` no coincide con `name:` en `pubspec.yaml`, o falta ejecutar `flutter pub get`.
+- **`dart run` falla indicando error en `dart:ui` o `material.dart`:** El script importa directa o indirectamente un archivo con dependencias de Flutter. Asegúrate de importar solo `models`, `data` y `logica`.

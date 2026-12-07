@@ -1,871 +1,509 @@
-# Clase 09: Estado Compartido con Provider, `ChangeNotifier`, `watch`, `read` y `select`
+# Clase 10: Listas Eficientes (`ListView.builder` / `GridView.builder`), Búsqueda y Datos desde JSON
 
 ## Objetivo
 
-Resolver el límite que dejó la Clase 08: el favorito marcado en la lista **no se veía** en el detalle ni en los resultados de búsqueda, porque cada pantalla tenía su propia copia del estado. En esta clase el estado de favoritos y votos se traslada a **un proveedor central** que todas las pantallas consultan y modifican.
+Escalar el catálogo para que maneje **colecciones extensas y datos externos estructurados en JSON** sin sacrificar fluidez visual ni claridad arquitectónica. Se trabajan `ListView.builder`, `ListView.separated`, `GridView.builder`, `SliverList` / `SliverGrid` (vía `CustomScrollView`), **búsqueda reactiva con filtros combinables** y **decodificación segura de JSON** (`jsonDecode` + `Pelicula.fromMap`) conectada con el flujo desde la lista hasta el detalle de cada elemento.
 
-Se trabajan `ChangeNotifier`, `notifyListeners`, `ChangeNotifierProvider`, `MultiProvider`, `Consumer`, `context.watch`, `context.read` y `context.select`, y la decisión de **qué estado va en un proveedor y qué estado se queda local**. Se menciona **Riverpod** como siguiente paso.
+Desde los pilares del curso, la sesión enfatiza **Clean Code** (separar el parseo de JSON y la lógica de filtrado de los widgets), **UX/UI** (scroll fluido a $60\text{–}120\text{ FPS}$, retroalimentación de búsqueda, estados vacío y de error de datos), **Desarrollo con Flutter** (construcción perezosa bajo demanda) y **Evaluación de app** (medición de elementos construidos en pantalla, resiliencia ante JSON malformado o vacío y pruebas sobre búsqueda/parseo).
 
-> **Requisito de versión:** Flutter 3.35 o superior y el paquete `provider` (la guía se escribió con la serie 6.1; `flutter pub add provider` instala la última compatible).
+> **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x) y paquete `provider` heredado de la Clase 09.
 
----
+## Tarea: De la Lista al Detalle
 
-## Tarea: Favoritos Compartidos en Todo el Catálogo
-
-Partirás del **proyecto de la Clase 08**. Los favoritos y los votos dejan de vivir en `HomeScreen`.
+Partirás del **proyecto de la Clase 09**. El catálogo migra de colecciones estáticas en memoria y `Wrap` completos hacia **constructores `.builder` / `.separated`** alimentados por un **archivo JSON local (`assets/data/peliculas.json`)** y equipados con **búsqueda en tiempo real** que conduce limpiamente a la pantalla de detalle.
 
 ### Requisitos obligatorios del entregable
 
-1. **Proveedores:** `lib/providers/favoritos_provider.dart` y `lib/providers/votos_provider.dart`, ambos con `ChangeNotifier`. Solo llaman a `notifyListeners()` cuando el estado **realmente cambió**.
-2. **Ubicación correcta:** Registrados con `MultiProvider` **por encima de `MaterialApp`**, para que todas las rutas los vean.
-3. **Coherencia entre pantallas:** El mismo favorito y los mismos votos se ven y se modifican desde **inicio, detalle, resultados de búsqueda y una nueva pantalla de favoritas**. La barra superior del inicio muestra un **contador (`Badge`)** con el total.
-4. **Uso correcto del contexto:** `watch` solo dentro de `build`; `read` dentro de acciones (`onPressed`); al menos **un `select` o `Consumer`** justificado por escrito para limitar las reconstrucciones.
-5. **Widgets reutilizables:** `BotonFavorito` y `ControlVotos` en `lib/widgets/`, usados en todas las pantallas (se elimina el código duplicado de la Clase 08).
-6. **Pantalla de favoritas:** Con estado vacío útil, y un botón "Quitar todas" que se puede **deshacer**.
-7. **Git y evidencias:** Mínimo **3 commits descriptivos**, sin `build/` ni `.dart_tool/`. En `docs/`: `favorito-inicio.png`, `favorito-detalle.png` y `pantalla-favoritas.png`. En el `README.md` del proyecto: el **árbol de proveedores y quién escucha a quién**, la tabla de decisiones (qué es estado compartido y qué es local) y los límites que quedan (la persistencia es de la Clase 13).
+1. **Fuente de datos JSON (`assets/data/peliculas.json`):** Crear un archivo JSON válido con al menos 10 películas, declararlo en `pubspec.yaml` dentro de `flutter.assets` y cargar/decodificarlo con `dart:convert` (`jsonDecode`) y `Pelicula.fromMap`, manejando campos faltantes o tipos inesperados sin romper la aplicación.
 
-> **Alcance:** los datos siguen siendo estáticos y no se guardan al cerrar la app. El cambio de vista y el filtro "Favoritas" **permanecen locales** en `HomeScreen`: son estado de pantalla, no de la app.
+2. **Listas y cuadrículas perezosas (`.builder` / `.separated`):** Reemplazar el renderizado ansioso de listas/cuadrículas por `ListView.builder` / `ListView.separated` en la vista detallada y `GridView.builder` en la vista compacta (o `CustomScrollView` con slivers), garantizando scroll fluido y navegación al detalle de cada ítem.
 
----
+3. **Búsqueda y filtrado en el catálogo:** Incorporar un campo de búsqueda (por título, género o año) con botón para limpiar el texto, combinable con el filtro *"Favoritas"* y el ordenamiento de la Clase 07, mostrando un **estado vacío específico** cuando la consulta no arroje coincidencias.
+
+4. **Separación de responsabilidades (Clean Code):** Ubicar la carga y decodificación de JSON en una clase o servicio dedicado (por ejemplo, `lib/data/repositorio_peliculas.dart`) y mantener la lógica de búsqueda/filtrado fuera de `build()`.
+
+5. **Evaluación de rendimiento y resiliencia:** Incluir en el `README.md` del proyecto una tabla con los **tiempos/comportamiento de scroll**, **casos de prueba de búsqueda y JSON corrupto/vacío** y el **análisis UX/UI** de la búsqueda.
+
+6. **Git y evidencias:** Mínimo **3 commits semánticos**, repositorio limpio (sin `build/` ni `.dart_tool/`, `flutter analyze` sin errores) y capturas en `docs/`: `lista-builder.png`, `busqueda-activa.png` y `json-sin-resultados.png`.
+
+> **Alcance de la sesión:** En esta clase se carga el catálogo desde JSON local y se habilita la búsqueda en el flujo de lista a detalle. La integración con servicios remotos asincrónicos (`FutureBuilder` / `StreamBuilder`) y estados de carga en red se profundiza en la **Clase 12**, y la persistencia de favoritos/votos en **Clase 13**.
 
 ## Rúbrica de Evaluación (nota máxima: 5.0)
 
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Proveedores** | Dos `ChangeNotifier` con API clara, notifican solo ante cambios reales y no exponen colecciones mutables. | Funcionan, pero notifican siempre o exponen el `Set` o `Map` interno. | Un solo proveedor con toda la lógica mezclada con la interfaz. | No usa `Provider`. | **/ 1.0** |
-| **2. Integración** | `MultiProvider` sobre `MaterialApp`; 4 pantallas leen el mismo estado y el `Badge` se actualiza. | Funciona en 2 o 3 pantallas, o el proveedor está en un lugar que no cubre todas las rutas. | Sigue habiendo copias del estado en las pantallas. | La app falla. | **/ 1.0** |
-| **3. `watch`, `read`, `select`** | Cada llamada se usa donde corresponde y se justifica en el README; las reconstrucciones se limitan. | Funciona, pero usa `watch` en callbacks o reconstruye pantallas completas sin necesidad. | Excepciones en ejecución por mal uso. | No hay justificación. | **/ 1.0** |
-| **4. UX y componentes** | `BotonFavorito` y `ControlVotos` reutilizables, favoritas con vacío y "Deshacer", coherencia total. | Falta alguno de los componentes, o el deshacer no cubre "Quitar todas". | Elementos duplicados, estados que no coinciden entre pantallas. | No hay pantalla de favoritas. | **/ 1.0** |
-| **5. Git, evidencias y documentación** | 3 commits semánticos, 3 capturas, árbol de proveedores, tabla de decisiones y límites. | Commits genéricos o falta una evidencia. | Archivos subidos desde la web, incluye `build/` o es privado. | No entrega enlace. | **/ 1.0** |
+| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje | 
+| ----- | ----- | ----- | ----- | ----- | ----- | 
+| **1. Carga y decodificación JSON** | `assets/data/peliculas.json` registrado en `pubspec.yaml`, decodificado con `jsonDecode` y `Pelicula.fromMap` con manejo seguro de nulos/tipos y errores. | Carga el JSON, pero falla ante campos faltantes o mezcla el parseo directamente dentro de widgets. | Mantiene la lista hardcodeada o lanza excepciones no controladas al leer el JSON. | No implementa carga desde JSON. | **/ 1.0** | 
+| **2. Uso de `.builder` / `.separated`** | `ListView.separated` / `ListView.builder` y `GridView.builder` (o slivers) implementados correctamente; navegación al detalle funcional en todas las vistas. | Usa `.builder` en una vista y deja `Wrap`/lista completa en otra, o presenta problemas de scroll/restricciones. | Renderiza colecciones grandes con `Column` o `ListView(children: ...)` sin construcción bajo demanda. | No implementa listas dinámicas. | **/ 1.0** | 
+| **3. Búsqueda y UX/UI** | Búsqueda reactiva con botón de limpiar, combinación con filtros existentes, estado vacío informativo y sin desbordamientos en tema claro/oscuro. | Busca solo por título sin limpiar rápido o carece de estado vacío específico al no haber resultados. | La búsqueda rompe el layout o no filtra correctamente. | No implementa búsqueda. | **/ 1.0** | 
+| **4. Clean Code y modularidad** | Servicio de datos separado, lógica de búsqueda limpia, `TextEditingController` liberado en `dispose()` y `flutter analyze` sin errores. | Código funcional pero con lógica de búsqueda/JSON mezclada en `build` o sin `dispose()` del controlador. | Código duplicado o desordenado que dificulta su lectura y prueba. | No cumple criterios básicos de Clean Code. | **/ 1.0** | 
+| **5. Evaluación, Git y evidencias** | $\ge 3$ commits semánticos, 3 capturas en `docs/`, pruebas de búsqueda/JSON documentadas y análisis UX/UI completo en el README. | Commits genéricos o falta una captura/prueba documentada. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** | 
 
----
-
-## Dinámica de clase: "Una Sola Fuente de Verdad"
+## Dinámica de clase: "El Mapa de tu App"
 
 * **Duración sugerida:** 120 minutos
-* **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
+
+* **Modalidad:** Demostración guiada + laboratorio práctico + auditoría de rendimiento y datos en aula
 
 ### Cronograma de la sesión
 
-1. **Bloque 1: Calentamiento, reproducir el problema (15 min)**
-   * Se marca una favorita en la lista y se abre el detalle: ¿qué ve el usuario? Se intenta arreglarlo pasando parámetros y se cuentan los widgets por los que hay que pasarlos.
-2. **Bloque 2: `ChangeNotifier` y Provider (25 min)**
-   * Del patrón observador a `InheritedWidget` y a `Provider`.
-3. **Bloque 3: Laboratorio guiado, `FavoritosProvider` y `BotonFavorito` (30 min)**
-4. **Bloque 4: Reto práctico, votos, detalle, resultados y pantalla de favoritas (30 min)**
-   * *Checkpoint en aula:* marcar una favorita en una pantalla y comprobar que aparece en las otras tres.
-5. **Bloque 5: `watch`, `read`, `select` y errores comunes (15 min)**
-6. **Bloque 6: Git, documentación y cierre del segundo corte a medio camino (5 min)**
+1. **Bloque 1: Calentamiento — ¿Qué pasa con 500 tarjetas en un `ListView(children: ...)`? (15 min)**
 
----
+   * Comparación en **el mapa de la app** entre construir todos los widgets de golpe frente a construir solo los visibles en el viewport (`itemBuilder`).
+
+2. **Bloque 2: Constructores `builder`, `separated` y `GridView.builder` (25 min)**
+
+   * Anatomía de `itemCount` e `itemBuilder`, separadores con `ListView.separated`, cuadrículas adaptativas con `SliverGridDelegateWithMaxCrossAxisExtent` o `FixedCrossAxisCount` y cuidados de *layout* (`shrinkWrap`, `Expanded`, `SliverFillRemaining`).
+
+3. **Bloque 3: Laboratorio guiado — JSON local y repositorio de datos (30 min)**
+
+   * Estructura de `assets/data/peliculas.json`, registro en `pubspec.yaml`, uso de `jsonDecode` + `Pelicula.fromMap` y validación defensiva ante datos incompletos.
+
+4. **Bloque 4: Reto práctico — Barra de búsqueda, filtros combinados y estado vacío (30 min)**
+
+   * *Checkpoint en aula:* escribir un término en el buscador, verificar coincidencias parciales insensibles a mayúsculas, limpiar la búsqueda y comprobar el estado vacío cuando no hay coincidencias.
+
+5. **Bloque 5: Evaluación de casos borde y rendimiento (15 min)**
+
+   * Simulación de JSON vacío o con campos corruptos, prueba de desplazamiento rápido y revisión de *warnings* en consola.
+
+6. **Bloque 6: Análisis estático, Git y cierre (5 min)**
+
+   * Ejecución de `flutter analyze`, registro de commits semánticos y revisión del checklist.
 
 ## Fundamentos teóricos de la semana
 
-### El problema: estado que dos pantallas necesitan
+### 1. Construcción perezosa (*Lazy*) vs. construcción ansiosa (*Eager*)
 
-En la Clase 08 levantamos el estado al ancestro común (`HomeScreen`). Funciona mientras los widgets que lo usan sean sus **descendientes directos**. Pero el detalle y los resultados son **otras rutas**: no son hijos de `HomeScreen`, y pasar los datos de pantalla en pantalla por constructor tiene tres costos:
+Cuando renderizas una colección con `Column(children: [...])` o `ListView(children: [...])`, Flutter instancia **todos** los widgets hijos de inmediato, incluso los que están fuera de la pantalla. Si el catálogo crece a cientos de elementos, el tiempo de inicio y el consumo de memoria aumentan antes de que el usuario desplace un solo píxel.
 
-* **Ruido:** parámetros que atraviesan widgets que no los usan (*prop drilling*).
-* **Fragilidad:** cada nueva pantalla obliga a modificar a todas las anteriores.
-* **Inconsistencias:** si dos pantallas guardan su propia copia, se desincronizan.
+Los constructores **`.builder`** y **`.separated`** invocan `itemBuilder` **bajo demanda**, únicamente para los elementos cercanos al área visible (*viewport*) y reciclando o destruyendo los que quedan lejos al hacer scroll.
 
-La solución es una **fuente única de verdad**: el estado vive **fuera** de las pantallas, en un objeto que ellas consultan y que avisa cuando cambia.
+| Constructor | Cuándo conviene usarlo | Ventaja principal | 
+| ----- | ----- | ----- | 
+| `ListView.builder` | Listas extensas o de longitud dinámica en un eje | Crea ítems solo bajo demanda conforme avanza el scroll | 
+| `ListView.separated` | Listas con divisores o separadores entre elementos | Inserta `separatorBuilder` solo entre ítems adyacentes (no tras el último) | 
+| `GridView.builder` | Catálogos en cuadrícula (pósters, tarjetas compactas) | Combina construcción perezosa con distribución en columnas mediante `gridDelegate` | 
+| `CustomScrollView` + `Sliver*` | Pantallas con cabecera colapsable, bloques mixtos o scroll unificado | Coordina múltiples secciones desplazables dentro de un único *viewport* | 
 
-```text
-Antes (Clase 08)                      Ahora (Clase 09)
+### 2. Anatomía de `ListView.builder` y `GridView.builder`
 
-HomeScreen  ← estado propio           FavoritosProvider  ← un solo estado
-Detalle     ✗ no lo ve                  ▲   ▲   ▲   ▲
-Resultados  ✗ no lo ve               Inicio Detalle Resultados Favoritas
 ```
-
----
-
-### Cómo funciona Provider
-
-`provider` es una envoltura sobre `InheritedWidget`, el mecanismo de Flutter para que un widget ancestro ofrezca datos a todos sus descendientes (así funciona `Theme.of(context)`). Provider lo hace más simple y se encarga de crear y destruir el objeto.
-
-Tres piezas:
-
-| Pieza | Papel | Ejemplo |
-| :--- | :--- | :--- |
-| **Modelo observable** | Guarda el estado y avisa cuando cambia | `class FavoritosProvider extends ChangeNotifier` |
-| **Proveedor** | Crea el modelo y lo ofrece al árbol | `ChangeNotifierProvider(create: (_) => FavoritosProvider())` |
-| **Consumidor** | Lee el modelo y se reconstruye al cambiar | `context.watch<FavoritosProvider>()` |
-
-```text
-acción del usuario ─► método del modelo ─► cambia el estado ─► notifyListeners()
-        ▲                                                            │
-        └────── se redibujan SOLO los widgets que escuchan ◄─────────┘
-```
-
----
-
-### `ChangeNotifier`
-
-```dart
-class ContadorProvider extends ChangeNotifier {
-  int _valor = 0;
-
-  int get valor => _valor;       // lectura pública
-
-  void sumar() {
-    _valor++;
-    notifyListeners();           // avisa: "algo cambió"
-  }
-}
-```
-
-Reglas:
-
-* **El estado es privado** (`_valor`) y solo se cambia con métodos del modelo. Así hay un único lugar donde puede ocurrir un cambio.
-* **Cada cambio termina en `notifyListeners()`.** Sin él, nada se redibuja (el equivalente a olvidar `setState`).
-* **No notifiques si nada cambió.** Cada aviso reconstruye widgets.
-* **No expongas la colección interna.** Si un widget recibe el `Set` mutable, puede modificarlo sin pasar por tu método ni avisar.
-* **La lógica va en el modelo, no en el widget:** el modelo se puede probar sin pantallas.
-
----
-
-### Registrar el proveedor
-
-```dart
-void main() {
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => FavoritosProvider()),
-        ChangeNotifierProvider(create: (_) => VotosProvider()),
-      ],
-      child: const MyApp(),
-    ),
-  );
-}
-```
-
-* **Va por encima de `MaterialApp`.** Cada ruta que abre `Navigator` es hija de `MaterialApp`, no de `HomeScreen`: un proveedor colocado dentro del inicio **no llega** al detalle.
-* **`create` se ejecuta una vez**, la primera vez que alguien lo lee (carga perezosa), y el proveedor **llama a `dispose()` del modelo** al destruirse.
-* **`ChangeNotifierProvider.value`** ofrece un objeto ya creado y **no** lo destruye: úsalo solo si el objeto vive en otro lado.
-* **Nunca** crees el modelo dentro de `build`: se crearía otra vez en cada reconstrucción.
-
----
-
-### Leer el estado: `watch`, `read`, `select` y `Consumer`
-
-| Forma | ¿Escucha cambios? | Dónde usarla | Ejemplo |
-| :--- | :---: | :--- | :--- |
-| `context.watch<T>()` | **Sí**, todo el modelo | Dentro de `build` | Pantalla que lista todas las favoritas |
-| `context.read<T>()` | No | En acciones (`onPressed`), `initState` | `context.read<FavoritosProvider>().alternar(id)` |
-| `context.select<T, R>(f)` | **Sí**, solo si cambia lo que devuelve `f` | Dentro de `build` | "¿Esta película es favorita?" (un `bool`) |
-| `Consumer<T>` | Sí | Para limitar la reconstrucción a una parte del árbol | El `Badge` del `AppBar` |
-
-**Regla práctica:** `watch` para pintar, `read` para actuar, `select` cuando solo importa un dato.
-
-```dart
-// Se reconstruye cuando CUALQUIER favorita cambia
-final favoritos = context.watch<FavoritosProvider>();
-
-// Se reconstruye solo si CAMBIA ESTE bool
-final esFavorita = context.select<FavoritosProvider, bool>(
-  (f) => f.esFavorita(pelicula.id),
-);
-
-// En una acción: no escucha, solo ejecuta
-onPressed: () => context.read<FavoritosProvider>().alternar(pelicula.id),
-```
-
-> **Con 6 películas la diferencia no se nota; con 600, sí.** Si cada corazón usara `watch`, marcar una favorita reconstruiría los 600. Con `select`, solo cambian los dos corazones afectados.
-
-`Consumer` hace lo mismo que `watch` pero entrega un `builder`; su parámetro `child` permite no reconstruir las partes que no dependen del modelo.
-
-```dart
-Consumer<FavoritosProvider>(
-  builder: (context, favoritos, child) => Badge.count(
-    count: favoritos.cantidad,
-    isLabelVisible: favoritos.cantidad > 0,
-    child: child,                    // este Icon no se reconstruye
-  ),
-  child: const Icon(Icons.favorite_border),
+ListView.separated(
+  padding: const EdgeInsets.all(16),
+  itemCount: elementos.length,
+  separatorBuilder: (context, index) => const SizedBox(height: 12),
+  itemBuilder: (context, index) {
+    final pelicula = elementos[index];
+    return TarjetaPelicula(
+      pelicula: pelicula,
+      onTap: () => abrirDetalle(context, pelicula),
+    );
+  },
 )
+
 ```
 
----
+Para cuadrículas en `GridView.builder`, `gridDelegate` define cómo se reparten las columnas:
 
-### ¿Qué estado va en el proveedor y cuál se queda local?
+* **`SliverGridDelegateWithMaxCrossAxisExtent`:** Calcula automáticamente cuántas columnas caben según `maxCrossAxisExtent` y el ancho disponible, adaptándose de forma natural a teléfonos y tabletas.
 
-| Pregunta | Si la respuesta es **sí** |
-| :--- | :--- |
-| ¿Lo necesitan **dos o más pantallas**? | Proveedor |
-| ¿Debe **sobrevivir** al cerrar la pantalla? | Proveedor |
-| ¿Es parte de los **datos de la app** (favoritos, votos, sesión)? | Proveedor |
-| ¿Solo afecta **cómo se ve esta pantalla** (vista, filtro, pestaña, texto de un campo)? | Local (`setState`) |
+* **`SliverGridDelegateWithFixedCrossAxisCount`:** Fija el número exacto de columnas (`crossAxisCount`) y controla proporciones con `childAspectRatio` o `mainAxisExtent`.
 
-En CineMóvil:
+> **Regla de layout en Flutter:** Un `ListView` o `GridView` necesita **restricciones de tamaño acotadas** en su eje principal. Si va dentro de una `Column`, envuélvelo en `Expanded` (o usa `shrinkWrap: true` solo cuando la lista sea corta y esté dentro de un contenedor desplazable, evitando anidar listas grandes).
 
-| Estado | Dónde | Por qué |
-| :--- | :--- | :--- |
-| Favoritos | `FavoritosProvider` | Lo ven 4 pantallas |
-| Votos | `VotosProvider` | Lo ven inicio y detalle |
-| Vista (detallada o compacta) | `HomeScreen` | Solo afecta al inicio |
-| Filtro "Favoritas" | `HomeScreen` | Preferencia temporal de la pantalla |
-| Controladores del formulario | `BusquedaScreen` | Ciclo de vida de esa pantalla |
+### 3. Lectura y decodificación segura de JSON en Dart
 
-> Subir **todo** a un proveedor es un error común: convierte cada detalle de interfaz en estado global y complica la lectura.
+Un archivo `.json` en `assets/` es texto plano hasta que se decodifica. El flujo estándar en Dart combina `rootBundle.loadString` (o carga previa/servicio), `jsonDecode` de `dart:convert` y el constructor `factory Pelicula.fromMap(...)`:
 
----
+```
+import 'dart:convert';
+import 'package:flutter/services.dart' show rootBundle;
+import '../models/pelicula.dart';
 
-### Más allá de Provider
+Future<List<Pelicula>> cargarCatalogoDesdeAsset(String rutaAsset) async {
+  final textoJson = await rootBundle.loadString(rutaAsset);
+  final decodificado = jsonDecode(textoJson);
 
-| Opción | Idea | Cuándo mirarla |
-| :--- | :--- | :--- |
-| **Riverpod** | Del mismo autor de Provider; los proveedores son globales y **no dependen del `BuildContext`**; mejor manejo de datos asíncronos y pruebas | Cuando quieras dar el siguiente paso o tu app crezca |
-| **Bloc / Cubit** | Eventos y estados explícitos, muy ordenado | Equipos grandes y flujos complejos |
-| **`ValueNotifier`** | Un solo valor observable, sin paquetes | Estado muy pequeño |
+  if (decodificado is! List) {
+    throw const FormatException('El JSON raíz debe ser una lista de películas');
+  }
 
-Los conceptos de esta clase (una fuente única de verdad, estado inmutable hacia afuera, acciones como métodos) se trasladan a todas.
+  final resultado = <Pelicula>[];
+  for (final item in decodificado) {
+    if (item is Map<String, dynamic>) {
+      resultado.add(Pelicula.fromMap(item));
+    }
+  }
+  return resultado;
+}
 
----
+```
 
-## Estado compartido y experiencia de usuario (UX/UI)
+#### Buenas prácticas al trabajar con JSON (Clean Code y Evaluación)
 
-| Principio | Qué logra el estado compartido | En el catálogo |
-| :--- | :--- | :--- |
-| **Coherencia** | Lo mismo se ve igual en todas partes | El corazón del inicio es el del detalle |
-| **Confianza** | El usuario no duda de lo que hizo | Marcar y encontrar la favorita en otra pantalla |
-| **Visibilidad del estado** | El resumen está a la vista | El `Badge` con el total en la barra superior |
-| **Reconocer antes que recordar** | El usuario no tiene que acordarse | Una pantalla con todas sus favoritas |
-| **Control y libertad** | Deshacer vale en todas partes | El `SnackBar` de `BotonFavorito` funciona en cualquier pantalla |
-| **Rendimiento percibido** | Menos reconstrucciones, menos tirones | `select` en cada corazón |
-| **Expectativa de permanencia** | Aún **no se cumple**: al cerrar la app se pierde | Se resuelve en la Clase 13 |
+* **Validación de estructura:** Comprueba el tipo devuelto por `jsonDecode` antes de castear (`is! List`, `is Map<String, dynamic>`).
 
----
+* **Valores por defecto (`??`):** Un JSON real puede omitir sinopsis, calificación o imagen; `fromMap` debe asignar valores seguros en lugar de lanzar errores nulos.
+
+* **Separación de capas:** Mantén el acceso a `rootBundle` y `jsonDecode` fuera de los widgets para poder probar y auditar el parseo con facilidad.
+
+### 4. Diseño de búsqueda y experiencia de usuario (UX/UI)
+
+Una búsqueda efectiva en aplicaciones móviles no solo filtra texto: **guía y responde al usuario** en cada instante:
+
+| Principio UX/UI | Qué exige en la búsqueda del catálogo | Beneficio percibido | 
+| ----- | ----- | ----- | 
+| **Visibilidad inmediata** | Mostrar el conteo de resultados o el filtro activo mientras se escribe | El usuario sabe si la búsqueda está restringiendo el catálogo | 
+| **Prevención y recuperación rápida** | Incluir un botón de limpiar (`Icons.clear`) cuando el campo tiene texto | Evita borrar carácter por carácter con el teclado | 
+| **Búsqueda tolerante** | Comparar en minúsculas (`.toLowerCase()`) y recortar espacios (`.trim()`) | Coincide aunque el usuario escriba con mayúsculas o espacios extra | 
+| **Estado vacío útil** | Si no hay coincidencias, mostrar mensaje claro + botón *"Limpiar búsqueda"* | Evita pantallas vacías confusas o callejones sin salida | 
 
 ## Guía paso a paso
 
-### Paso 1: Preparar el proyecto
+### Paso 1: Preparar el proyecto base
 
-Copia el proyecto de la Clase 08 como `clase09_flutter`, sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`. Cambia `name:` en `pubspec.yaml` a `clase09_flutter` (y los imports `package:clase08_flutter/...` de `ejercicios_dart/`).
+Duplica el proyecto de la Clase 09 en una carpeta llamada `clase10_flutter` (excluyendo `build/`, `.dart_tool/` y `.git`, pero conservando `.gitignore`). Actualiza `name:` en `pubspec.yaml` a `clase10_flutter` y verifica dependencias con `flutter pub get`:
 
-```bash
-cd clase09_flutter
-flutter pub add provider
+```
+cd clase10_flutter
 flutter pub get
 git init
 git add .
-git commit -m "chore: copiar base de la clase 08 y agregar provider"
+git commit -m "chore: iniciar proyecto desde base de clase 09"
+
 ```
 
-### Paso 2: Calentamiento, reproducir el problema
+### Paso 2: Crear `assets/data/peliculas.json` y registrarlo en `pubspec.yaml`
 
-Con la app de la Clase 08, marca una favorita en el inicio, abre su detalle y busca el corazón. No está. Escribe en una frase por qué (cada pantalla tiene su copia o ni siquiera conoce el estado).
+Crea la carpeta `assets/data/` y agrega `assets/data/peliculas.json` con al menos 10 películas estructuradas como objetos JSON:
 
-### Paso 3: Los proveedores
-
-**`lib/providers/favoritos_provider.dart`**
-
-```dart
-import 'package:flutter/foundation.dart';
-import '../data/peliculas.dart';
-import '../models/pelicula.dart';
-
-class FavoritosProvider extends ChangeNotifier {
-  final Set<int> _ids = {};
-
-  bool esFavorita(int id) => _ids.contains(id);
-
-  int get cantidad => _ids.length;
-
-  /// Las favoritas, en el orden del catálogo.
-  List<Pelicula> get favoritas =>
-      peliculas.where((p) => _ids.contains(p.id)).toList();
-
-  /// Fija el valor. Solo avisa si hubo un cambio real.
-  void fijar(int id, bool valor) {
-    final cambio = valor ? _ids.add(id) : _ids.remove(id);
-    if (cambio) notifyListeners();
+```
+[
+  {
+    "id": 1,
+    "titulo": "El Viaje de Chihiro",
+    "genero": "Animación",
+    "anio": 2001,
+    "calificacion": 8.6,
+    "imagen": "assets/img/pelicula_1.jpg",
+    "sinopsis": "Una niña queda atrapada en un mundo de espíritus y debe encontrar la forma de liberar a sus padres."
+  },
+  {
+    "id": 2,
+    "titulo": "Interestelar",
+    "genero": "Ciencia Ficción",
+    "anio": 2014,
+    "calificacion": 8.7,
+    "imagen": "assets/img/pelicula_2.jpg",
+    "sinopsis": "Un grupo de exploradores viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad."
   }
+]
 
-  void alternar(int id) => fijar(id, !_ids.contains(id));
-
-  /// Quita todas y devuelve las que había, para poder deshacer.
-  Set<int> limpiar() {
-    final anteriores = {..._ids};
-    if (anteriores.isEmpty) return anteriores;
-    _ids.clear();
-    notifyListeners();
-    return anteriores;
-  }
-
-  void restaurar(Set<int> ids) {
-    _ids.addAll(ids);
-    notifyListeners();
-  }
-}
 ```
 
-`Set.add` y `Set.remove` devuelven `true` solo si el conjunto cambió: así `notifyListeners` no se llama en vano.
+Registra la carpeta de assets en `pubspec.yaml`:
 
-**`lib/providers/votos_provider.dart`**
+```
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/img/
+    - assets/data/peliculas.json
 
-```dart
-import 'package:flutter/foundation.dart';
-
-class VotosProvider extends ChangeNotifier {
-  final Map<int, int> _votos = {};
-
-  int votosDe(int id) => _votos[id] ?? 0;
-
-  int get total => _votos.values.fold(0, (suma, v) => suma + v);
-
-  void sumar(int id) {
-    _votos[id] = votosDe(id) + 1;
-    notifyListeners();
-  }
-
-  void restar(int id) {
-    final actual = votosDe(id);
-    if (actual == 0) return;              // el límite vive en el modelo
-    _votos[id] = actual - 1;
-    notifyListeners();
-  }
-}
 ```
 
-**Puntos para observar:**
+Ejecuta `flutter pub get` y guarda el avance:
 
-* Ninguno importa `package:flutter/material.dart`: es lógica pura (solo `foundation` por `ChangeNotifier`).
-* No hay ningún `Widget`, `BuildContext` ni `SnackBar` aquí: **el modelo no sabe cómo se muestra**.
-* `limpiar` devuelve lo que borró para que la interfaz pueda ofrecer "Deshacer".
-
-```bash
+```
 git add .
-git commit -m "feat: crear proveedores de favoritos y votos"
+git commit -m "feat: agregar archivo peliculas.json y registrar assets"
+
 ```
 
-### Paso 4: Widgets reutilizables
+### Paso 3: Crear el servicio de carga y decodificación (`lib/data/repositorio_peliculas.dart`)
 
-**`lib/widgets/boton_favorito.dart`**
+Crea `lib/data/repositorio_peliculas.dart` para centralizar la lectura del asset, la decodificación JSON y el mapeo seguro hacia `Pelicula`:
 
-```dart
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
+```
+import 'dart:convert';
+import 'package:flutter/services.dart' show rootBundle;
 import '../models/pelicula.dart';
-import '../providers/favoritos_provider.dart';
 
-class BotonFavorito extends StatelessWidget {
-  final Pelicula pelicula;
+class RepositorioPeliculas {
+  final String rutaAsset;
 
-  const BotonFavorito({super.key, required this.pelicula});
+  const RepositorioPeliculas({
+    this.rutaAsset = 'assets/data/peliculas.json',
+  });
 
-  @override
-  Widget build(BuildContext context) {
-    final colores = Theme.of(context).colorScheme;
+  Future<List<Pelicula>> obtenerPeliculas() async {
+    final contenido = await rootBundle.loadString(rutaAsset);
+    final datos = jsonDecode(contenido);
 
-    // Solo se reconstruye si CAMBIA ESTA película
-    final esFavorita = context.select<FavoritosProvider, bool>(
-      (favoritos) => favoritos.esFavorita(pelicula.id),
-    );
+    if (datos is! List) {
+      throw const FormatException('Estructura JSON inválida: se esperaba una lista.');
+    }
 
-    return IconButton(
-      tooltip: esFavorita ? 'Quitar de favoritas' : 'Agregar a favoritas',
-      isSelected: esFavorita,
-      icon: const Icon(Icons.favorite_border),
-      selectedIcon: Icon(Icons.favorite, color: colores.primary),
-      onPressed: () => _alternar(context, esFavorita),
-    );
-  }
-
-  void _alternar(BuildContext context, bool eraFavorita) {
-    // En una acción se usa read: no escucha, solo ejecuta
-    final favoritos = context.read<FavoritosProvider>();
-    favoritos.fijar(pelicula.id, !eraFavorita);
-    HapticFeedback.selectionClick();
-
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            eraFavorita
-                ? 'Quitada de favoritas: ${pelicula.titulo}'
-                : 'Agregada a favoritas: ${pelicula.titulo}',
-          ),
-          action: SnackBarAction(
-            label: 'Deshacer',
-            onPressed: () => favoritos.fijar(pelicula.id, eraFavorita),
-          ),
-        ),
-      );
+    final peliculasCargadas = <Pelicula>[];
+    for (final elemento in datos) {
+      if (elemento is Map<String, dynamic>) {
+        peliculasCargadas.add(Pelicula.fromMap(elemento));
+      }
+    }
+    return peliculasCargadas;
   }
 }
+
 ```
 
-**`lib/widgets/control_votos.dart`**
+> **Consejo de Clean Code:** Si `Pelicula.fromMap` recibe un campo `anio` o `calificacion` con tipos inconsistentes en algún registro de prueba, normaliza esos campos en `Pelicula.fromMap` usando `num` / `int.tryParse` para que un registro defectuoso no tumbe todo el catálogo.
 
-```dart
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+### Paso 4: Implementar la lógica de búsqueda y filtrado (`lib/logica/busqueda_catalogo.dart`)
+
+Crea `lib/logica/busqueda_catalogo.dart` para mantener la regla de búsqueda pura y reutilizable fuera de los widgets:
+
+```
 import '../models/pelicula.dart';
-import '../providers/votos_provider.dart';
 
-class ControlVotos extends StatelessWidget {
-  final Pelicula pelicula;
+/// Filtra películas por consulta de texto (título, género o año)
+/// y opcionalmente restringe al conjunto de IDs favoritos.
+List<Pelicula> buscarPeliculas(
+  List<Pelicula> origen, {
+  required String consulta,
+  required bool soloFavoritas,
+  required Set<int> idsFavoritos,
+}) {
+  final termino = consulta.trim().toLowerCase();
 
-  const ControlVotos({super.key, required this.pelicula});
-
-  @override
-  Widget build(BuildContext context) {
-    final textos = Theme.of(context).textTheme;
-    final votos = context.select<VotosProvider, int>(
-      (v) => v.votosDe(pelicula.id),
-    );
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          tooltip: 'Quitar un voto',
-          icon: const Icon(Icons.remove),
-          onPressed: votos == 0
-              ? null
-              : () => context.read<VotosProvider>().restar(pelicula.id),
-        ),
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            '$votos',
-            style: textos.titleMedium,
-            semanticsLabel: '$votos votos',
-          ),
-        ),
-        IconButton(
-          tooltip: 'Agregar un voto',
-          icon: const Icon(Icons.add),
-          onPressed: () => context.read<VotosProvider>().sumar(pelicula.id),
-        ),
-      ],
-    );
-  }
+  return origen.where((pelicula) {
+    if (soloFavoritas && !idsFavoritos.contains(pelicula.id)) {
+      return false;
+    }
+    if (termino.isEmpty) {
+      return true;
+    }
+    final coincideTitulo = pelicula.titulo.toLowerCase().contains(termino);
+    final coincideGenero = pelicula.genero.toLowerCase().contains(termino);
+    final coincideAnio = pelicula.anio.toString().contains(termino);
+    return coincideTitulo || coincideGenero || coincideAnio;
+  }).toList();
 }
+
 ```
 
-**`lib/utils/navegacion.dart`** (un único `abrirDetalle` para todas las pantallas)
+Registra el repositorio y la lógica de búsqueda en Git:
 
-```dart
-import 'package:flutter/material.dart';
-import '../models/pelicula.dart';
-import '../screens/detalle_screen.dart';
-
-Future<void> abrirDetalle(BuildContext context, Pelicula pelicula) async {
-  final mensaje = await Navigator.pushNamed(
-    context,
-    DetalleScreen.ruta,
-    arguments: pelicula,
-  );
-  if (!context.mounted || mensaje is! String) return;
-
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(mensaje)));
-}
 ```
-
-### Paso 5: Registrar los proveedores
-
-En `lib/main.dart`:
-
-```dart
-import 'package:provider/provider.dart';
-import 'providers/favoritos_provider.dart';
-import 'providers/votos_provider.dart';
-// ... los imports que ya tenías
-
-void main() {
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => FavoritosProvider()),
-        ChangeNotifierProvider(create: (_) => VotosProvider()),
-      ],
-      child: const MyApp(),
-    ),
-  );
-}
-```
-
-También agrega la ruta de la pantalla del Paso 8: `FavoritosScreen.ruta: (context) => const FavoritosScreen(),`.
-
-```bash
 git add .
-git commit -m "feat: registrar proveedores y widgets reutilizables"
+git commit -m "feat: agregar repositorio JSON y logica de busqueda filtrable"
+
 ```
 
-### Paso 6: Adelgazar `HomeScreen`
+### Paso 5: Construir la barra de búsqueda y el estado vacío de búsqueda
 
-`HomeScreen` sigue siendo `StatefulWidget` (conserva `_vista` y `_soloFavoritas`), pero **pierde** todo el estado compartido.
+En la pantalla principal (`lib/screens/home_screen.dart`), declara un `TextEditingController _busquedaController` y una cadena `_consultaBusqueda = ''` dentro de `_HomeScreenState`. Recuerda liberar `_busquedaController.dispose()` en `dispose()`.
 
-**Elimina del `State`:** los campos `_favoritas` y `_votos`, y los métodos `_fijarFavorita`, `_alternarFavorita`, `_cambiarVotos`, `_construirBotonFavorito`, `_construirVotos` y `_abrirDetalle`. Quita el import de `package:flutter/services.dart` si ya no se usa.
-
-**Agrega los imports:**
-
-```dart
-import 'package:provider/provider.dart';
-import '../providers/favoritos_provider.dart';
-import '../utils/navegacion.dart';
-import '../widgets/boton_favorito.dart';
-import '../widgets/control_votos.dart';
-import 'favoritos_screen.dart';
 ```
-
-**Cambios:**
-
-a. **`visibles`**, en `_construirContenido`:
-
-```dart
-final favoritos = context.watch<FavoritosProvider>();
-final visibles = _soloFavoritas ? favoritos.favoritas : peliculas;
-```
-
-b. **`FilterChip`**, en `_construirControles` (el contador viene del proveedor):
-
-```dart
-FilterChip(
-  label: Text(
-    'Favoritas (${context.select<FavoritosProvider, int>((f) => f.cantidad)})',
-  ),
-  selected: _soloFavoritas,
-  onSelected: (valor) => setState(() => _soloFavoritas = valor),
-),
-```
-
-c. **Fila de acciones** al final de `_construirTarjeta`:
-
-```dart
-Row(
-  children: [
-    BotonFavorito(pelicula: pelicula),
-    const Spacer(),
-    ControlVotos(pelicula: pelicula),
-  ],
-),
-```
-
-d. **Vista compacta:** sustituye `_construirBotonFavorito(context, pelicula)` por `BotonFavorito(pelicula: pelicula)`.
-
-e. **Toques que abren el detalle** (tarjeta, compacta y "Ver ahora"): usa `abrirDetalle(context, pelicula)`.
-
-f. **`AppBar`**: acceso a la pantalla de favoritas con contador, usando `Consumer`:
-
-```dart
-actions: [
-  Consumer<FavoritosProvider>(
-    builder: (context, favoritos, child) => IconButton(
-      tooltip: 'Favoritas (${favoritos.cantidad})',
-      icon: Badge.count(
-        count: favoritos.cantidad,
-        isLabelVisible: favoritos.cantidad > 0,
-        child: child!,
-      ),
-      onPressed: () => Navigator.pushNamed(context, FavoritosScreen.ruta),
-    ),
-    child: const Icon(Icons.favorite_border),
-  ),
-  // ... los íconos de buscar y "Acerca de" que ya tenías
-],
-```
-
-### Paso 7: Detalle y resultados
-
-**Detalle** (`detalle_screen.dart`): importa `boton_favorito.dart` y `control_votos.dart`, y
-
-```dart
-appBar: AppBar(
-  title: Text(dato.titulo),
-  actions: [BotonFavorito(pelicula: dato)],
-),
-```
-
-En `_informacion`, después de la fila de la calificación:
-
-```dart
-const SizedBox(height: Espacio.s),
-Row(
-  children: [
-    Text('Votos', style: textos.bodyMedium),
-    const SizedBox(width: Espacio.s),
-    ControlVotos(pelicula: p),
-  ],
-),
-```
-
-**Resultados** (`resultados_screen.dart`): importa `boton_favorito.dart` y `utils/navegacion.dart`, borra su `_abrirDetalle`, y en `_construirFila`:
-
-```dart
-trailing: BotonFavorito(pelicula: p),
-onTap: () => abrirDetalle(context, p),
-```
-
-Haz *hot restart*, marca una favorita en el inicio, abre el detalle: el corazón ya aparece relleno.
-
-```bash
-git add .
-git commit -m "feat: compartir favoritos y votos entre inicio, detalle y resultados"
-```
-
-### Paso 8: Pantalla de favoritas
-
-**`lib/screens/favoritos_screen.dart`**
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../layout/pagina.dart';
-import '../models/pelicula.dart';
-import '../providers/favoritos_provider.dart';
-import '../theme/espaciado.dart';
-import '../utils/navegacion.dart';
-import '../widgets/boton_favorito.dart';
-
-class FavoritosScreen extends StatelessWidget {
-  static const String ruta = '/favoritas';
-
-  const FavoritosScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final lista = context.watch<FavoritosProvider>().favoritas;
-
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Favoritas (${lista.length})'),
-        actions: [
-          if (lista.isNotEmpty)
-            IconButton(
-              tooltip: 'Quitar todas',
-              icon: const Icon(Icons.delete_sweep_outlined),
-              onPressed: () => _quitarTodas(context),
+Widget _construirBuscador(BuildContext context) {
+  return TextField(
+    controller: _busquedaController,
+    textInputAction: TextInputAction.search,
+    decoration: InputDecoration(
+      hintText: 'Buscar por título, género o año...',
+      prefixIcon: const Icon(Icons.search),
+      suffixIcon: _consultaBusqueda.isEmpty
+          ? null
+          : IconButton(
+              tooltip: 'Limpiar búsqueda',
+              icon: const Icon(Icons.clear),
+              onPressed: () {
+                _busquedaController.clear();
+                setState(() => _consultaBusqueda = '');
+              },
             ),
-        ],
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
       ),
-      body: Pagina(
-        builder: (context, rejilla) {
-          if (lista.isEmpty) return _construirVacio(context);
+    ),
+    onChanged: (valor) => setState(() => _consultaBusqueda = valor),
+  );
+}
 
-          return Wrap(
-            spacing: rejilla.medianil,
-            runSpacing: rejilla.medianil,
-            children: [
-              for (final pelicula in lista)
-                SizedBox(
-                  width: rejilla.ancho(4),
-                  child: _construirFila(context, pelicula),
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-
-  void _quitarTodas(BuildContext context) {
-    final favoritos = context.read<FavoritosProvider>();
-    final anteriores = favoritos.limpiar();
-
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('Se quitaron ${anteriores.length} favoritas'),
-          action: SnackBarAction(
-            label: 'Deshacer',
-            onPressed: () => favoritos.restaurar(anteriores),
-          ),
+Widget _construirSinCoincidencias(BuildContext context) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: Espacio.xl),
+    child: Column(
+      children: [
+        const Icon(Icons.search_off, size: 64),
+        const SizedBox(height: Espacio.m),
+        Text(
+          _consultaBusqueda.isEmpty
+              ? 'No hay películas que cumplan con los filtros activos.'
+              : 'No se encontraron resultados para "$_consultaBusqueda".',
+          textAlign: TextAlign.center,
         ),
-      );
-  }
-
-  Widget _construirVacio(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Espacio.xl),
-      child: Column(
-        children: [
-          const Icon(Icons.favorite_border, size: 64),
-          const SizedBox(height: Espacio.m),
-          const Text(
-            'Aún no tienes favoritas. Toca el corazón de una película para guardarla aquí.',
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: Espacio.m),
-          OutlinedButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Explorar el catálogo'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _construirFila(BuildContext context, Pelicula p) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        leading: Image.asset(p.imagen, width: 40, height: 56, fit: BoxFit.cover),
-        title: Text(p.titulo),
-        subtitle: Text('${p.genero} · ${p.anio}'),
-        trailing: BotonFavorito(pelicula: p),
-        onTap: () => abrirDetalle(context, p),
-      ),
-    );
-  }
+        const SizedBox(height: Espacio.m),
+        OutlinedButton(
+          onPressed: () {
+            _busquedaController.clear();
+            setState(() {
+              _consultaBusqueda = '';
+              _soloFavoritas = false;
+            });
+          },
+          child: const Text('Restablecer filtros'),
+        ),
+      ],
+    ),
+  );
 }
+
 ```
 
-```bash
-git add .
-git commit -m "feat: agregar pantalla de favoritas con deshacer"
+### Paso 6: Migrar a `ListView.separated` y `GridView.builder`
+
+Reemplaza las colecciones renderizadas de forma ansiosa por constructores perezosos conectando cada ítem con `abrirDetalle(context, pelicula)`:
+
 ```
-
-### Paso 9: Probar la coherencia
-
-| Prueba | Resultado esperado |
-| :--- | :--- |
-| Marcar favorita en el inicio y abrir su detalle | Corazón relleno |
-| Quitarla desde el detalle y volver | El inicio ya la muestra sin favorita |
-| El `Badge` de la barra superior | Cambia en cada acción, en todas las pantallas |
-| Marcar favorita desde resultados de búsqueda | Aparece en inicio y en la pantalla de favoritas |
-| Quitar una favorita desde la pantalla de favoritas | Desaparece de la lista; "Deshacer" la devuelve |
-| "Quitar todas" y "Deshacer" | Se recuperan todas |
-| Votar en el detalle | El contador de la tarjeta coincide |
-| Filtro "Favoritas" con cero | Estado vacío con botón "Ver todas" |
-| Cerrar y abrir la app | **Todo se pierde** (Clase 13) |
-
-### Paso 10: Medir quién se reconstruye
-
-Para el análisis que pide la entrega, agrega **temporalmente** en `main`:
-
-```dart
-import 'package:flutter/widgets.dart' show debugPrintRebuildDirtyWidgets;
-
-void main() {
-  debugPrintRebuildDirtyWidgets = true;   // imprime cada widget que se reconstruye
-  runApp(...);
+Widget _construirListaDetallada(List<Pelicula> elementos) {
+  return ListView.separated(
+    itemCount: elementos.length,
+    separatorBuilder: (_, __) => const SizedBox(height: Espacio.m),
+    itemBuilder: (context, index) {
+      final pelicula = elementos[index];
+      return _construirTarjeta(context, pelicula);
+    },
+  );
 }
+
+Widget _construirCuadriculaCompacta(List<Pelicula> elementos) {
+  return GridView.builder(
+    itemCount: elementos.length,
+    gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+      maxCrossAxisExtent: 220,
+      mainAxisSpacing: Espacio.m,
+      crossAxisSpacing: Espacio.m,
+      childAspectRatio: 2 / 3,
+    ),
+    itemBuilder: (context, index) {
+      final pelicula = elementos[index];
+      return _construirCompacta(context, pelicula);
+    },
+  );
+}
+
 ```
 
-Marca una favorita y revisa la consola. Compara qué se reconstruye con `select` en `BotonFavorito` y qué pasaría si lo cambiaras por `watch`. Anota la diferencia en el README y **quita la línea** antes de entregar. (En Android Studio, la ventana *Flutter Performance* también permite observar las reconstrucciones.)
+> **Cuidado con el scroll anidado:** Si toda la pantalla ya se desplaza con un único `SingleChildScrollView` o `CustomScrollView`, evita colocar un `ListView` sin altura acotada adentro; usa `Expanded` cuando el constructor viva dentro de una `Column`, o emplea `SliverList` / `SliverGrid` dentro de un `CustomScrollView`.
 
-### Paso 11: Documentar y subir
+Registra la búsqueda y los constructores `.builder` en Git:
 
-Agrega al `README.md` del proyecto las capturas y estas secciones:
-
-```markdown
-## Proveedores
-MultiProvider (sobre MaterialApp)
-├── FavoritosProvider  → escuchan: BotonFavorito (select), Badge (Consumer),
-│                         FavoritosScreen (watch), HomeScreen (watch, select)
-└── VotosProvider      → escuchan: ControlVotos (select)
-
-## ¿Estado compartido o local?
-| Estado | Dónde | Justificación |
-| :--- | :--- | :--- |
-| Favoritos | FavoritosProvider | Lo ven 4 pantallas |
-| Vista de la lista | HomeScreen | Solo afecta a esa pantalla |
-
-## watch, read y select usados
-| Archivo | Llamada | Por qué |
-| :--- | :--- | :--- |
-| boton_favorito.dart | context.select | Solo importa si esta película es favorita |
-| boton_favorito.dart | context.read | Es una acción, no necesita escuchar |
-
-## Límites
-- Los favoritos se pierden al cerrar la app (Clase 13).
 ```
-
-```bash
 git add .
-git commit -m "docs: agregar arbol de proveedores, decisiones y capturas"
+git commit -m "feat: integrar busqueda reactiva y vistas con ListView y GridView builder"
+
+```
+
+### Paso 7: Evaluar búsqueda, JSON y rendimiento
+
+Ejecuta estas verificaciones antes de tomar las evidencias:
+
+| Escenario de prueba | Resultado esperado | Eje evaluado | 
+| ----- | ----- | ----- | 
+| Escribir parte de un título o género en el buscador | Filtra en tiempo real sin distinguir mayúsculas/minúsculas | UX/UI (respuesta inmediata) | 
+| Pulsar el botón de limpiar (`X`) en el buscador | Vacía el campo y restaura la lista correspondiente | UX/UI (recuperación rápida) | 
+| Buscar un texto inexistente (ej. `"zzzz"`) | Muestra `_construirSinCoincidencias` con botón *"Restablecer filtros"* | UX/UI (estado vacío útil) | 
+| Tocar una película en vista detallada, compacta o búsqueda | Abre `DetalleScreen` conservando favoritos y votos del `Provider` | Flutter (flujo lista $\rightarrow$ detalle) | 
+| Alterar temporalmente un campo opcional en `peliculas.json` | La app parsea sin crashear aplicando valores por defecto | Evaluación (resiliencia de datos) | 
+| Desplazar rápidamente el catálogo con scroll | Fluidez constante sin desbordamientos (`RenderFlex overflow`) | Clean Code y UX/UI | 
+
+### Paso 8: Documentar evidencias y subir a GitHub
+
+Guarda las capturas `docs/lista-builder.png`, `docs/busqueda-activa.png` y `docs/json-sin-resultados.png`, corre `flutter analyze` y agrega estas secciones al `README.md` de tu repositorio:
+
+```
+## Evaluación de listas, búsqueda y JSON
+| Aspecto evaluado | Comportamiento observado | Mejora o hallazgo |
+| :--- | :--- | :--- |
+| Construcción perezosa (`.builder` / `.separated`) | ... | ... |
+| Búsqueda + filtro *"Favoritas"* | ... | ... |
+| Resiliencia ante JSON incompleto o sin resultados | ... | ... |
+
+## Análisis UX/UI de la búsqueda
+| Interacción | Respuesta del sistema | Retroalimentación | Qué pasaría si faltara |
+| :--- | :--- | :--- | :--- |
+| Escribir término de búsqueda | Filtra coincidencias en vivo | Lista actualizada + conteo visible | El usuario no sabría si el filtro actúa |
+| Pulsar limpiar (`X`) | Borra texto y restaura vista | Campo limpio al instante | Borrado manual lento en móvil |
+| Sin coincidencias | Muestra estado vacío con acción | Mensaje claro + *"Restablecer filtros"* | Pantalla vacía sin guía de salida |
+
+```
+
+```
+flutter analyze
+git add .
+git commit -m "docs: agregar evaluacion de listas, busqueda, JSON y capturas"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
-```
 
----
+```
 
 ## Ejemplo y otras alternativas
 
-### Ejemplo de referencia (CineMóvil)
+### Ejemplo de referencia
 
-* **Fuente única:** `FavoritosProvider` y `VotosProvider` sobre `MaterialApp`.
-* **Cuatro pantallas coherentes:** inicio, detalle, resultados y favoritas.
-* **Pistas visuales globales:** `Badge` con el total y corazón relleno en todas partes.
-* **Estado local que se queda:** vista y filtro del inicio.
+En **CineMóvil**, migrar a JSON y constructores `.builder` prepara el catálogo para crecer sin reescribir la interfaz:
+
+* **Catálogo desacoplado:** `assets/data/peliculas.json` alimenta a `RepositorioPeliculas`, que entrega instancias tipadas de `Pelicula` mediante `Pelicula.fromMap`.
+
+* **Exploración fluida:** La vista detallada usa `ListView.separated` y la vista compacta usa `GridView.builder`, permitiendo buscar por título, género o año y abrir directamente el detalle de cualquier película.
 
 ### Otras alternativas técnicas
 
-1. **`Selector<T, R>`:** la versión en widget de `context.select`.
-2. **`ProxyProvider` y `ChangeNotifierProxyProvider`:** un proveedor que depende de otro (por ejemplo, un servicio que usa el usuario de la sesión).
-3. **`ListenableBuilder`:** escucha cualquier `ChangeNotifier` sin paquetes; sirve cuando el objeto se pasa por parámetro.
-4. **`InheritedNotifier`:** el mecanismo de Flutter sobre el que se apoyan estas soluciones.
-5. **Riverpod:** reescribir `FavoritosProvider` como `Notifier` y comparar el código es un buen proyecto de ampliación.
-6. **Pruebas del modelo:** al no depender de widgets, `FavoritosProvider` se prueba en pocas líneas.
+1. **`SearchDelegate` / `SearchAnchor`:** Componentes nativos de Material 3 para experiencias de búsqueda dedicadas o con barra expandible.
 
-```dart
-// test/favoritos_provider_test.dart
-import 'package:flutter_test/flutter_test.dart';
-import 'package:clase09_flutter/providers/favoritos_provider.dart';
+2. **`CustomScrollView` con `SliverAppBar`, `SliverList` y `SliverGrid`:** Ideal cuando se desea combinar un encabezado que se oculta al hacer scroll con listas o cuadrículas perezosas en una sola superficie desplazable.
 
-void main() {
-  test('alternar agrega y quita, y notifica solo ante cambios', () {
-    final favoritos = FavoritosProvider();
-    var avisos = 0;
-    favoritos.addListener(() => avisos++);
+3. **`compute()` / `Isolate.run()`:** Útil cuando el archivo JSON es muy grande y decodificarlo en el hilo principal podría retrasar fotogramas.
 
-    favoritos.alternar(1);
-    expect(favoritos.esFavorita(1), isTrue);
-
-    favoritos.fijar(1, true);          // ya era favorita: no avisa
-    expect(avisos, 1);
-
-    favoritos.alternar(1);
-    expect(favoritos.esFavorita(1), isFalse);
-    expect(avisos, 2);
-  });
-}
-```
+4. **Pruebas unitarias sobre `buscarPeliculas` y `Pelicula.fromMap`:** Verificar con `flutter_test` la búsqueda insensible a mayúsculas, la combinación con favoritas y la tolerancia a campos ausentes en mapas JSON.
 
 ### Retos opcionales
 
-1. Ejecuta la prueba anterior con `flutter test` y agrega una para `limpiar` y `restaurar`.
-2. Agrega a `VotosProvider` un `mejorVotada` y muéstrala en el inicio con `select`.
-3. Mueve `_vista` a un `VistaProvider` y razona si fue buena idea según la tabla de decisiones.
-4. Reemplaza el `Badge` por un `ListenableBuilder` sobre `FavoritosProvider`, sin usar el paquete.
-5. Comparte una favorita con otra pantalla sin usar el proveedor (por parámetros) y cuenta cuántos archivos hubo que tocar.
+1. **Búsqueda con *debounce*:** Retrasa ligeramente la ejecución de la búsqueda mientras el usuario teclea rápido para evitar cálculos redundantes.
 
----
+2. **Chips de género rápidos:** Agrega chips horizontales junto al buscador para filtrar por género con un toque y combinarlos con el texto ingresado.
+
+3. **Pruebas automatizadas de búsqueda y JSON:** Escribe tests unitarios en `test/busqueda_json_test.dart` cubriendo coincidencias parciales, lista vacía y `fromMap` con datos faltantes.
+
+4. **Migración a `CustomScrollView`:** Reemplaza el contenedor principal por un `CustomScrollView` usando `SliverToBoxAdapter` y `SliverList` / `SliverGrid`.
 
 ## Checklist de verificación y solución rápida de errores
 
 ### Checklist antes de entregar
 
-- [ ] Dos `ChangeNotifier` en `lib/providers/`, sin imports de `material.dart`.
-- [ ] `MultiProvider` por encima de `MaterialApp`.
-- [ ] Favoritos y votos coherentes en inicio, detalle, resultados y favoritas.
-- [ ] `Badge` actualizado; pantalla de favoritas con vacío y "Deshacer".
-- [ ] `BotonFavorito` y `ControlVotos` reutilizados; sin código duplicado de la Clase 08.
-- [ ] `watch` en `build`, `read` en acciones, `select` o `Consumer` justificados.
-- [ ] `debugPrintRebuildDirtyWidgets` eliminado.
-- [ ] Tres capturas, árbol de proveedores, tablas y mínimo 3 commits.
+* \[ \] `assets/data/peliculas.json` existe, tiene al menos 10 películas y está declarado en `pubspec.yaml`.
+
+* \[ \] `RepositorioPeliculas` decodifica con `jsonDecode` y `Pelicula.fromMap` sin mezclar lógica en los widgets.
+
+* \[ \] Se utilizan `ListView.builder` / `ListView.separated` y `GridView.builder` (o slivers) con navegación al detalle.
+
+* \[ \] La búsqueda funciona en tiempo real, incluye botón para limpiar, se combina con los filtros y muestra un estado vacío ante 0 resultados.
+
+* \[ \] `_busquedaController` se libera en `dispose()` y `flutter analyze` finaliza sin errores.
+
+* \[ \] El repositorio contiene las 3 capturas en `docs/`, el análisis UX/UI y de evaluación en el `README.md` y al menos 3 commits semánticos.
 
 ### Errores frecuentes
 
-* **`Error: Could not find the correct Provider<FavoritosProvider> above this ... Widget`:** el proveedor no está por encima del widget que lo lee. Muévelo a `main`, sobre `MaterialApp`. Tras agregar un proveedor, haz *hot restart*.
-* **`Tried to listen to a value exposed with provider, from outside of the widget tree`:** usaste `watch` (o `select`) dentro de un callback o de `initState`. Ahí usa `read`.
-* **`setState() or markNeedsBuild() called during build`:** llamaste a un método que hace `notifyListeners()` dentro de `build` o de `initState`. Muévelo a una acción del usuario o, si es indispensable, a `WidgetsBinding.instance.addPostFrameCallback`.
-* **Cambia el dato y la pantalla no:** falta `notifyListeners()`, o leíste con `read` en vez de `watch` o `select`.
-* **Toda la pantalla se reconstruye al marcar un corazón:** hay un `watch` en un widget grande. Baja la escucha al widget más pequeño que la necesita (`select`, `Consumer`).
-* **El estado vuelve a cero sin motivo:** el proveedor se crea en un lugar que se reconstruye, o usas `.value` con un objeto nuevo en cada `build`.
-* **`Target of URI doesn't exist: 'package:provider/provider.dart'`:** falta `flutter pub add provider` y `flutter pub get`.
-* **`The method 'watch' isn't defined for the type 'BuildContext'`:** falta `import 'package:provider/provider.dart';`.
-* **Los cambios del proveedor no se ven tras editar la clase:** *hot reload* no recrea el modelo. Haz *hot restart* (`R`).
-* **El `Set` cambia sin avisar:** expusiste la colección interna. Devuelve copias o métodos, no el `Set` original.
-* **`Consumer` sin tipo:** escribe siempre el genérico: `Consumer<FavoritosProvider>`.
+* **`Unable to load asset: assets/data/peliculas.json`:** Falta declarar la ruta en `pubspec.yaml` bajo `flutter: assets:` o no ejecutaste `flutter pub get` / *hot restart* (`R`) tras editar `pubspec.yaml`.
+
+* **`FormatException: Unexpected character` al llamar a `jsonDecode`:** El archivo JSON tiene comas colgantes, comillas simples o sintaxis inválida; valídalo antes de ejecutar.
+
+* **`Vertical viewport was given unbounded height`:** Colocaste un `ListView.builder` o `GridView.builder` dentro de una `Column` sin darle altura finita (`Expanded`) o sin usar slivers.
+
+* **`_TextEditingController` usado después de `dispose()`:** Asegúrate de llamar a `_busquedaController.dispose()` dentro de `dispose()` en el `State` y no acceder a él tras desmontar el widget.
+
+* **No aparecen resultados al escribir en mayúsculas:** Normaliza tanto la consulta como los campos de texto con `.toLowerCase()`.
+
+* **La búsqueda no se limpia al tocar el chip *"Restablecer filtros"*:** Asegúrate de limpiar tanto `_busquedaController.clear()` como `_consultaBusqueda = ''` dentro de `setState`.

@@ -2,29 +2,29 @@
 
 ## Objetivo
 
-Resolver el límite que dejó la Clase 08: el favorito marcado en la lista **no se veía** en el detalle ni en los resultados de búsqueda, porque cada pantalla tenía su propia copia del estado. En esta clase el estado de favoritos y votos se traslada a **un proveedor central** que todas las pantallas consultan y modifican.
+Superar la frontera arquitectónica de la Clase 08: el favorito marcado en la lista **no se reflejaba** en la pantalla de detalle ni en los resultados de búsqueda porque el estado vivía encapsulado dentro de un único widget. En esta sesión trasladamos los favoritos y los votos a una **única fuente de verdad** (`ChangeNotifier`) accesible desde cualquier ruta de la aplicación mediante `Provider`.
 
-Se trabajan `ChangeNotifier`, `notifyListeners`, `ChangeNotifierProvider`, `MultiProvider`, `Consumer`, `context.watch`, `context.read` y `context.select`, y la decisión de **qué estado va en un proveedor y qué estado se queda local**. Se menciona **Riverpod** como siguiente paso.
+Se trabajan `ChangeNotifier`, `notifyListeners`, `ChangeNotifierProvider`, `MultiProvider`, `Consumer`, `context.watch`, `context.read` y `context.select`, estableciendo criterios claros de **Clean Code** (separar el estado de dominio de la interfaz y encapsular colecciones mutables), **UX/UI** (coherencia total entre lista, detalle, búsqueda y pantalla de favoritas) y **Evaluación de app** (medición de reconstrucciones innecesarias y pruebas unitarias sobre proveedores).
 
-> **Requisito de versión:** Flutter 3.35 o superior y el paquete `provider` (la guía se escribió con la serie 6.1; `flutter pub add provider` instala la última compatible).
+> **Requisito técnico:** Flutter 3.35 o superior y el paquete `provider` (`flutter pub add provider` instala la versión compatible más reciente de la serie 6.1+).
 
 ---
 
-## Tarea: Favoritos Compartidos en Todo el Catálogo
+## Tarea: De la Lista al Detalle
 
-Partirás del **proyecto de la Clase 08**. Los favoritos y los votos dejan de vivir en `HomeScreen`.
+Partirás del **proyecto de la Clase 08**. El estado de favoritos y votos deja de residir en `HomeScreen` y pasa a proveedores centrales que mantienen sincronizadas todas las vistas del flujo **lista $\rightarrow$ detalle $\rightarrow$ búsqueda $\rightarrow$ favoritas**.
 
 ### Requisitos obligatorios del entregable
 
-1. **Proveedores:** `lib/providers/favoritos_provider.dart` y `lib/providers/votos_provider.dart`, ambos con `ChangeNotifier`. Solo llaman a `notifyListeners()` cuando el estado **realmente cambió**.
-2. **Ubicación correcta:** Registrados con `MultiProvider` **por encima de `MaterialApp`**, para que todas las rutas los vean.
-3. **Coherencia entre pantallas:** El mismo favorito y los mismos votos se ven y se modifican desde **inicio, detalle, resultados de búsqueda y una nueva pantalla de favoritas**. La barra superior del inicio muestra un **contador (`Badge`)** con el total.
-4. **Uso correcto del contexto:** `watch` solo dentro de `build`; `read` dentro de acciones (`onPressed`); al menos **un `select` o `Consumer`** justificado por escrito para limitar las reconstrucciones.
-5. **Widgets reutilizables:** `BotonFavorito` y `ControlVotos` en `lib/widgets/`, usados en todas las pantallas (se elimina el código duplicado de la Clase 08).
-6. **Pantalla de favoritas:** Con estado vacío útil, y un botón "Quitar todas" que se puede **deshacer**.
-7. **Git y evidencias:** Mínimo **3 commits descriptivos**, sin `build/` ni `.dart_tool/`. En `docs/`: `favorito-inicio.png`, `favorito-detalle.png` y `pantalla-favoritas.png`. En el `README.md` del proyecto: el **árbol de proveedores y quién escucha a quién**, la tabla de decisiones (qué es estado compartido y qué es local) y los límites que quedan (la persistencia es de la Clase 13).
+1. **Proveedores desacoplados (`lib/providers/`):** Implementar `FavoritosProvider` (`lib/providers/favoritos_provider.dart`) y `VotosProvider` (`lib/providers/votos_provider.dart`) extendiendo `ChangeNotifier`, sin importar `package:flutter/material.dart`, encapsulando sus colecciones privadas y llamando a `notifyListeners()` **únicamente cuando el estado cambie realmente**.
+2. **Inyección en la raíz del árbol:** Registrar ambos proveedores mediante `MultiProvider` **por encima de `MaterialApp`** en `lib/main.dart`, garantizando cobertura sobre todas las rutas del `Navigator`.
+3. **Coherencia entre pantallas (UX/UI):** Sincronizar el mismo favorito y los mismos votos en **4 pantallas**: inicio (`HomeScreen`), detalle (`DetalleScreen`), resultados de búsqueda (`ResultadosScreen`) y la nueva pantalla dedicada (`FavoritosScreen`). La barra superior del inicio debe mostrar un **`Badge`** actualizado con el total de favoritas.
+4. **Uso preciso y medido del contexto:** Emplear `context.watch` solo dentro de `build`, `context.read` en acciones (`onPressed`), y al menos **un `context.select` o `Consumer`** justificado por escrito tras medir reconstrucciones con `debugPrintRebuildDirtyWidgets`.
+5. **Componentes reutilizables (Clean Code):** Extraer `BotonFavorito` y `ControlVotos` en `lib/widgets/` y centralizar `abrirDetalle` en `lib/utils/navegacion.dart`, eliminando la duplicación de código de la Clase 08.
+6. **Pantalla de favoritas con recuperación:** Implementar `FavoritosScreen` con un **estado vacío accionable** y un botón *"Quitar todas"* reversible mediante `SnackBarAction(label: 'Deshacer', ...)`.
+7. **Git, evaluación y evidencias:** Mínimo **3 commits semánticos**, repositorio limpio (sin `build/` ni `.dart_tool/`, `flutter analyze` sin errores), capturas en `docs/` (`favorito-inicio.png`, `favorito-detalle.png` y `pantalla-favoritas.png`), y en el `README.md` del proyecto: el **diagrama de proveedores y suscriptores**, la **tabla de decisiones** (estado compartido vs. local), la **justificación de `watch`/`read`/`select`** y los **límites vigentes** (persistencia en Clase 13).
 
-> **Alcance:** los datos siguen siendo estáticos y no se guardan al cerrar la app. El cambio de vista y el filtro "Favoritas" **permanecen locales** en `HomeScreen`: son estado de pantalla, no de la app.
+> **Alcance de la sesión:** El cambio de vista (`detallada`/`compacta`) y el filtro temporal *"Favoritas"* **permanecen como estado local** en `HomeScreen`, ya que solo afectan la presentación de esa pantalla. La persistencia en almacenamiento local corresponde a la **Clase 13**.
 
 ---
 
@@ -32,101 +32,92 @@ Partirás del **proyecto de la Clase 08**. Los favoritos y los votos dejan de vi
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Proveedores** | Dos `ChangeNotifier` con API clara, notifican solo ante cambios reales y no exponen colecciones mutables. | Funcionan, pero notifican siempre o exponen el `Set` o `Map` interno. | Un solo proveedor con toda la lógica mezclada con la interfaz. | No usa `Provider`. | **/ 1.0** |
-| **2. Integración** | `MultiProvider` sobre `MaterialApp`; 4 pantallas leen el mismo estado y el `Badge` se actualiza. | Funciona en 2 o 3 pantallas, o el proveedor está en un lugar que no cubre todas las rutas. | Sigue habiendo copias del estado en las pantallas. | La app falla. | **/ 1.0** |
-| **3. `watch`, `read`, `select`** | Cada llamada se usa donde corresponde y se justifica en el README; las reconstrucciones se limitan. | Funciona, pero usa `watch` en callbacks o reconstruye pantallas completas sin necesidad. | Excepciones en ejecución por mal uso. | No hay justificación. | **/ 1.0** |
-| **4. UX y componentes** | `BotonFavorito` y `ControlVotos` reutilizables, favoritas con vacío y "Deshacer", coherencia total. | Falta alguno de los componentes, o el deshacer no cubre "Quitar todas". | Elementos duplicados, estados que no coinciden entre pantallas. | No hay pantalla de favoritas. | **/ 1.0** |
-| **5. Git, evidencias y documentación** | 3 commits semánticos, 3 capturas, árbol de proveedores, tabla de decisiones y límites. | Commits genéricos o falta una evidencia. | Archivos subidos desde la web, incluye `build/` o es privado. | No entrega enlace. | **/ 1.0** |
+| **1. Proveedores y Clean Code** | Dos `ChangeNotifier` puros (sin `material.dart`), API expresiva, encapsulan colecciones privadas y notifican solo ante cambios reales. | Funcionan, pero notifican siempre sin verificar cambios o exponen el `Set`/`Map` mutable. | Un único proveedor monolítico con lógica mezclada con widgets o `BuildContext`. | No implementa `Provider`. | **/ 1.0** |
+| **2. Arquitectura e integración** | `MultiProvider` ubicado sobre `MaterialApp`; las 4 pantallas leen y mutan la misma fuente de verdad y el `Badge` responde al instante. | Sincroniza 2 o 3 pantallas, o ubica el proveedor debajo de `MaterialApp` rompiendo rutas hijas. | Persisten copias locales desincronizadas del estado en las pantallas. | La app lanza excepciones de `ProviderNotFound`. | **/ 1.0** |
+| **3. Rendimiento (`watch`, `read`, `select`)** | Uso estricto según contexto, reconstrucciones acotadas con `select`/`Consumer` y evidencia medida en el README. | Funciona, pero abusa de `watch` reconstruyendo listas completas o usa `watch` en callbacks. | Excepciones en ejecución por escucha fuera del árbol de widgets. | No justifica ni optimiza lecturas. | **/ 1.0** |
+| **4. UX/UI y componentes reutilizables** | `BotonFavorito`, `ControlVotos` y `abrirDetalle` reutilizados; coherencia visual total; `FavoritosScreen` con estado vacío y *"Deshacer"* en *"Quitar todas"*. | Falta extraer algún componente o *"Quitar todas"* no permite deshacer. | Código duplicado entre pantallas o estados visuales inconsistentes. | No implementa `FavoritosScreen`. | **/ 1.0** |
+| **5. Evaluación, Git y evidencias** | $\ge 3$ commits semánticos, 3 capturas, árbol de proveedores, tabla de decisiones, análisis de reconstrucción y límites documentados. | Commits genéricos o falta una evidencia documental/captura. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** |
 
 ---
 
-## Dinámica de clase: "Una Sola Fuente de Verdad"
+## Dinámica de clase: "El Mapa de tu App"
 
 * **Duración sugerida:** 120 minutos
-* **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
+* **Modalidad:** Demostración guiada + refactorización incremental + auditoría de rendimiento en aula
 
 ### Cronograma de la sesión
 
-1. **Bloque 1: Calentamiento, reproducir el problema (15 min)**
-   * Se marca una favorita en la lista y se abre el detalle: ¿qué ve el usuario? Se intenta arreglarlo pasando parámetros y se cuentan los widgets por los que hay que pasarlos.
-2. **Bloque 2: `ChangeNotifier` y Provider (25 min)**
-   * Del patrón observador a `InheritedWidget` y a `Provider`.
-3. **Bloque 3: Laboratorio guiado, `FavoritosProvider` y `BotonFavorito` (30 min)**
-4. **Bloque 4: Reto práctico, votos, detalle, resultados y pantalla de favoritas (30 min)**
-   * *Checkpoint en aula:* marcar una favorita en una pantalla y comprobar que aparece en las otras tres.
-5. **Bloque 5: `watch`, `read`, `select` y errores comunes (15 min)**
-6. **Bloque 6: Git, documentación y cierre del segundo corte a medio camino (5 min)**
+1. **Bloque 1: Calentamiento — El costo del *prop drilling* (15 min)**
+   * Se reproduce el fallo de la Clase 08 (marcar favorita en inicio y abrir detalle) y se traza en **el mapa de la app** cuántos constructores habría que modificar para propagar el dato manualmente entre rutas.
+2. **Bloque 2: Arquitectura de fuente única de verdad (25 min)**
+   * Del patrón Observador e `InheritedWidget` a `ChangeNotifier` y `Provider`. Criterios de separación entre estado de aplicación y estado efímero de pantalla.
+3. **Bloque 3: Laboratorio guiado — `FavoritosProvider` y `BotonFavorito` (30 min)**
+   * Creación del primer proveedor puro, encapsulación del `Set<int>` y extracción del primer widget reutilizable con `context.select`.
+4. **Bloque 4: Reto práctico — `VotosProvider`, integración en 4 pantallas y `FavoritosScreen` (30 min)**
+   * *Checkpoint en aula:* marcar una favorita en resultados de búsqueda y verificar en vivo su sincronización en el `Badge`, inicio, detalle y pantalla de favoritas.
+5. **Bloque 5: Evaluación de reconstrucciones (`watch`, `read`, `select`) (15 min)**
+   * Activación temporal de `debugPrintRebuildDirtyWidgets` para comparar el impacto de `watch` frente a `select`.
+6. **Bloque 6: Análisis estático, Git y cierre (5 min)**
+   * Verificación con `flutter analyze`, limpieza de flags de depuración y commits semánticos.
 
 ---
 
 ## Fundamentos teóricos de la semana
 
-### El problema: estado que dos pantallas necesitan
+### 1. El problema: estado transversal entre rutas
 
-En la Clase 08 levantamos el estado al ancestro común (`HomeScreen`). Funciona mientras los widgets que lo usan sean sus **descendientes directos**. Pero el detalle y los resultados son **otras rutas**: no son hijos de `HomeScreen`, y pasar los datos de pantalla en pantalla por constructor tiene tres costos:
+En la Clase 08 elevamos el estado al ancestro común (`HomeScreen`). Esa estrategia funciona dentro de una misma pantalla, pero `DetalleScreen`, `ResultadosScreen` y `FavoritosScreen` son **rutas independientes** gestionadas por `Navigator`:
 
-* **Ruido:** parámetros que atraviesan widgets que no los usan (*prop drilling*).
-* **Fragilidad:** cada nueva pantalla obliga a modificar a todas las anteriores.
-* **Inconsistencias:** si dos pantallas guardan su propia copia, se desincronizan.
+* **Ruido (*prop drilling*):** Pasar parámetros a través de widgets intermedios que no los necesitan.
+* **Fragilidad:** Añadir una nueva pantalla obliga a alterar firmas de constructores en toda la cadena.
+* **Inconsistencia UX:** Mantener copias locales provoca que una película aparezca como favorita en una vista y no en otra.
 
-La solución es una **fuente única de verdad**: el estado vive **fuera** de las pantallas, en un objeto que ellas consultan y que avisa cuando cambia.
+La solución arquitectónica es una **única fuente de verdad** (*Single Source of Truth*): el estado vive fuera del árbol de pantallas y notifica automáticamente a quienes lo observan.
 
 ```text
-Antes (Clase 08)                      Ahora (Clase 09)
+Antes (Clase 08: estado fragmentado)      Ahora (Clase 09: fuente única de verdad)
 
-HomeScreen  ← estado propio           FavoritosProvider  ← un solo estado
-Detalle     ✗ no lo ve                  ▲   ▲   ▲   ▲
-Resultados  ✗ no lo ve               Inicio Detalle Resultados Favoritas
+HomeScreen  ──► estado local              FavoritosProvider (ChangeNotifier)
+Detalle     ──► ✗ sin acceso                  ▲        ▲          ▲          ▲
+Resultados  ──► ✗ sin acceso               Inicio   Detalle   Resultados  Favoritas
 ```
 
----
+### 2. Anatomía de `Provider` sobre `InheritedWidget`
 
-### Cómo funciona Provider
+`provider` simplifica `InheritedWidget` (el mismo mecanismo interno detrás de `Theme.of(context)` y `MediaQuery.of(context)`), encargándose además del ciclo de vida (`create` y `dispose`) de nuestros modelos observables:
 
-`provider` es una envoltura sobre `InheritedWidget`, el mecanismo de Flutter para que un widget ancestro ofrezca datos a todos sus descendientes (así funciona `Theme.of(context)`). Provider lo hace más simple y se encarga de crear y destruir el objeto.
-
-Tres piezas:
-
-| Pieza | Papel | Ejemplo |
+| Pieza | Responsabilidad | Implementación en Flutter |
 | :--- | :--- | :--- |
-| **Modelo observable** | Guarda el estado y avisa cuando cambia | `class FavoritosProvider extends ChangeNotifier` |
-| **Proveedor** | Crea el modelo y lo ofrece al árbol | `ChangeNotifierProvider(create: (_) => FavoritosProvider())` |
-| **Consumidor** | Lee el modelo y se reconstruye al cambiar | `context.watch<FavoritosProvider>()` |
+| **Modelo observable** | Encapsula el estado y las reglas de negocio; emite avisos al mutar | `class FavoritosProvider extends ChangeNotifier` |
+| **Proveedor** | Instancia el modelo, lo expone al subárbol y lo libera al desmontarse | `ChangeNotifierProvider(create: (_) => FavoritosProvider())` |
+| **Consumidor** | Lee o escucha cambios del modelo desde cualquier descendiente | `context.watch<T>()`, `context.select<T, R>()`, `Consumer<T>` |
 
 ```text
-acción del usuario ─► método del modelo ─► cambia el estado ─► notifyListeners()
-        ▲                                                            │
-        └────── se redibujan SOLO los widgets que escuchan ◄─────────┘
+acción del usuario ─► método del Provider ─► mutación controlada ─► notifyListeners()
+        ▲                                                                   │
+        └───────── se reconstruyen SOLO los widgets suscritos ◄─────────────┘
 ```
 
----
-
-### `ChangeNotifier`
+### 3. Reglas de diseño para `ChangeNotifier` (Clean Code)
 
 ```dart
 class ContadorProvider extends ChangeNotifier {
   int _valor = 0;
 
-  int get valor => _valor;       // lectura pública
+  int get valor => _valor; // Exposición de solo lectura
 
   void sumar() {
     _valor++;
-    notifyListeners();           // avisa: "algo cambió"
+    notifyListeners(); // Notifica a los oyentes activos
   }
 }
 ```
 
-Reglas:
+1. **Estado privado, mutaciones explícitas:** Nunca expongas colecciones mutables (`Set`, `Map`, `List`) directamente mediante un getter; entrega vistas derivadas (`List.unmodifiable` o `.toList()`) y métodos con intención clara (`fijar`, `alternar`, `limpiar`).
+2. **Notificación condicional:** Invoca `notifyListeners()` solo cuando el estado realmente cambie; evitar notificaciones redundantes ahorra reconstrucciones innecesarias.
+3. **Cero dependencias de UI:** Un `ChangeNotifier` no debe importar `material.dart` ni recibir `BuildContext` o mostrar `SnackBar`. Así permanece desacoplado y 100 % verificable con pruebas unitarias.
 
-* **El estado es privado** (`_valor`) y solo se cambia con métodos del modelo. Así hay un único lugar donde puede ocurrir un cambio.
-* **Cada cambio termina en `notifyListeners()`.** Sin él, nada se redibuja (el equivalente a olvidar `setState`).
-* **No notifiques si nada cambió.** Cada aviso reconstruye widgets.
-* **No expongas la colección interna.** Si un widget recibe el `Set` mutable, puede modificarlo sin pasar por tu método ni avisar.
-* **La lógica va en el modelo, no en el widget:** el modelo se puede probar sin pantallas.
-
----
-
-### Registrar el proveedor
+### 4. Ubicación estratégica en el árbol de widgets
 
 ```dart
 void main() {
@@ -142,108 +133,50 @@ void main() {
 }
 ```
 
-* **Va por encima de `MaterialApp`.** Cada ruta que abre `Navigator` es hija de `MaterialApp`, no de `HomeScreen`: un proveedor colocado dentro del inicio **no llega** al detalle.
-* **`create` se ejecuta una vez**, la primera vez que alguien lo lee (carga perezosa), y el proveedor **llama a `dispose()` del modelo** al destruirse.
-* **`ChangeNotifierProvider.value`** ofrece un objeto ya creado y **no** lo destruye: úsalo solo si el objeto vive en otro lado.
-* **Nunca** crees el modelo dentro de `build`: se crearía otra vez en cada reconstrucción.
+* **Siempre por encima de `MaterialApp`:** Las pantallas abiertas con `Navigator.pushNamed` son hijas del `Navigator` interno de `MaterialApp`, no de `HomeScreen`. Colocar un proveedor dentro de `HomeScreen` deja sin acceso a las rutas hermanas.
+* **Carga perezosa y limpieza automática:** `create` se ejecuta la primera vez que un widget solicita el proveedor, y `Provider` llama automáticamente a `dispose()` cuando sale del árbol.
+* **Nunca instancies dentro de `build`:** Crear el modelo dentro de `build` reinicia el estado en cada redibujo.
 
----
+### 5. Estrategias de lectura: `watch`, `read`, `select` y `Consumer`
 
-### Leer el estado: `watch`, `read`, `select` y `Consumer`
-
-| Forma | ¿Escucha cambios? | Dónde usarla | Ejemplo |
+| Método / Widget | ¿Se suscribe a cambios? | Dónde debe usarse | Caso de uso en el catálogo |
 | :--- | :---: | :--- | :--- |
-| `context.watch<T>()` | **Sí**, todo el modelo | Dentro de `build` | Pantalla que lista todas las favoritas |
-| `context.read<T>()` | No | En acciones (`onPressed`), `initState` | `context.read<FavoritosProvider>().alternar(id)` |
-| `context.select<T, R>(f)` | **Sí**, solo si cambia lo que devuelve `f` | Dentro de `build` | "¿Esta película es favorita?" (un `bool`) |
-| `Consumer<T>` | Sí | Para limitar la reconstrucción a una parte del árbol | El `Badge` del `AppBar` |
+| `context.watch<T>()` | **Sí** (todo el modelo) | Dentro de `build` | `FavoritosScreen` que renderiza toda la lista de favoritas |
+| `context.read<T>()` | **No** (lectura puntual) | Callbacks (`onPressed`), `initState` | Ejecutar `favoritos.alternar(id)` al tocar el botón |
+| `context.select<T, R>(fn)` | **Sí** (solo si cambia `R`) | Dentro de `build` | `BotonFavorito` observando únicamente el `bool` de su película |
+| `Consumer<T>` | **Sí** (acotado al `builder`) | Dentro de `build` para aislar subárboles | `Badge` en el `AppBar` reutilizando el `Icon` estático vía `child` |
 
-**Regla práctica:** `watch` para pintar, `read` para actuar, `select` cuando solo importa un dato.
+> **Impacto real en rendimiento:** Con 6 películas la diferencia es imperceptible; con 600 tarjetas en scroll, usar `context.watch` dentro de cada `BotonFavorito` reconstruiría los 600 botones al marcar una sola película. Con `context.select`, Flutter reconstruye **únicamente** el botón cuyo `bool` cambió.
 
-```dart
-// Se reconstruye cuando CUALQUIER favorita cambia
-final favoritos = context.watch<FavoritosProvider>();
+### 6. Frontera entre estado compartido y estado local
 
-// Se reconstruye solo si CAMBIA ESTE bool
-final esFavorita = context.select<FavoritosProvider, bool>(
-  (f) => f.esFavorita(pelicula.id),
-);
-
-// En una acción: no escucha, solo ejecuta
-onPressed: () => context.read<FavoritosProvider>().alternar(pelicula.id),
-```
-
-> **Con 6 películas la diferencia no se nota; con 600, sí.** Si cada corazón usara `watch`, marcar una favorita reconstruiría los 600. Con `select`, solo cambian los dos corazones afectados.
-
-`Consumer` hace lo mismo que `watch` pero entrega un `builder`; su parámetro `child` permite no reconstruir las partes que no dependen del modelo.
-
-```dart
-Consumer<FavoritosProvider>(
-  builder: (context, favoritos, child) => Badge.count(
-    count: favoritos.cantidad,
-    isLabelVisible: favoritos.cantidad > 0,
-    child: child,                    // este Icon no se reconstruye
-  ),
-  child: const Icon(Icons.favorite_border),
-)
-```
-
----
-
-### ¿Qué estado va en el proveedor y cuál se queda local?
-
-| Pregunta | Si la respuesta es **sí** |
-| :--- | :--- |
-| ¿Lo necesitan **dos o más pantallas**? | Proveedor |
-| ¿Debe **sobrevivir** al cerrar la pantalla? | Proveedor |
-| ¿Es parte de los **datos de la app** (favoritos, votos, sesión)? | Proveedor |
-| ¿Solo afecta **cómo se ve esta pantalla** (vista, filtro, pestaña, texto de un campo)? | Local (`setState`) |
-
-En CineMóvil:
-
-| Estado | Dónde | Por qué |
+| Pregunta guía | Si la respuesta es **SÍ** | Si la respuesta es **NO** |
 | :--- | :--- | :--- |
-| Favoritos | `FavoritosProvider` | Lo ven 4 pantallas |
-| Votos | `VotosProvider` | Lo ven inicio y detalle |
-| Vista (detallada o compacta) | `HomeScreen` | Solo afecta al inicio |
-| Filtro "Favoritas" | `HomeScreen` | Preferencia temporal de la pantalla |
-| Controladores del formulario | `BusquedaScreen` | Ciclo de vida de esa pantalla |
+| ¿Lo leen o modifican **dos o más pantallas**? | `Provider` (compartido) | Evaluar alcance local |
+| ¿Debe **persistir** al navegar entre rutas? | `Provider` (compartido) | Estado efímero en `State` |
+| ¿Es un ajuste visual temporal de **una sola vista**? | — | `StatefulWidget` + `setState` |
 
-> Subir **todo** a un proveedor es un error común: convierte cada detalle de interfaz en estado global y complica la lectura.
-
----
-
-### Más allá de Provider
-
-| Opción | Idea | Cuándo mirarla |
+| Dato en CineMóvil | Ubicación correcta | Justificación arquitectónica |
 | :--- | :--- | :--- |
-| **Riverpod** | Del mismo autor de Provider; los proveedores son globales y **no dependen del `BuildContext`**; mejor manejo de datos asíncronos y pruebas | Cuando quieras dar el siguiente paso o tu app crezca |
-| **Bloc / Cubit** | Eventos y estados explícitos, muy ordenado | Equipos grandes y flujos complejos |
-| **`ValueNotifier`** | Un solo valor observable, sin paquetes | Estado muy pequeño |
+| Conjunto de películas favoritas | `FavoritosProvider` | Se lee y modifica en 4 pantallas y en el `Badge` global |
+| Conteo de votos por película | `VotosProvider` | Sincronizado entre tarjeta de inicio y pantalla de detalle |
+| Modo de vista (`detallada` / `compacta`) | `HomeScreen` (`setState`) | Preferencia de presentación exclusiva del inicio |
+| Filtro activo *"Solo favoritas"* | `HomeScreen` (`setState`) | Filtro temporal de la vista principal |
+| Controladores de texto (`TextEditingController`) | Pantalla del formulario | Ciclo de vida ligado al montaje/desmontaje local |
 
-Los conceptos de esta clase (una fuente única de verdad, estado inmutable hacia afuera, acciones como métodos) se trasladan a todas.
+### 7. Conexión con UX/UI y panorama técnico
 
----
-
-## Estado compartido y experiencia de usuario (UX/UI)
-
-| Principio | Qué logra el estado compartido | En el catálogo |
-| :--- | :--- | :--- |
-| **Coherencia** | Lo mismo se ve igual en todas partes | El corazón del inicio es el del detalle |
-| **Confianza** | El usuario no duda de lo que hizo | Marcar y encontrar la favorita en otra pantalla |
-| **Visibilidad del estado** | El resumen está a la vista | El `Badge` con el total en la barra superior |
-| **Reconocer antes que recordar** | El usuario no tiene que acordarse | Una pantalla con todas sus favoritas |
-| **Control y libertad** | Deshacer vale en todas partes | El `SnackBar` de `BotonFavorito` funciona en cualquier pantalla |
-| **Rendimiento percibido** | Menos reconstrucciones, menos tirones | `select` en cada corazón |
-| **Expectativa de permanencia** | Aún **no se cumple**: al cerrar la app se pierde | Se resuelve en la Clase 13 |
+* **Coherencia y confianza:** El usuario percibe un sistema íntegro cuando marcar una película en el inicio se refleja de inmediato en el detalle, los resultados y el contador `Badge` superior.
+* **Control y libertad:** El `SnackBar` con *"Deshacer"* funciona de manera uniforme desde cualquier pantalla gracias a que `BotonFavorito` encapsula tanto la interacción como su reversión.
+* **Evolución del ecosistema:** Los principios de fuente única de verdad e inmutabilidad aprendidos aquí se trasladan directamente a **Riverpod** (proveedores independientes de `BuildContext` y seguros en tiempo de compilación) y **Bloc/Cubit** (flujos explícitos de eventos y estados).
 
 ---
 
 ## Guía paso a paso
 
-### Paso 1: Preparar el proyecto
+### Paso 1: Preparar el proyecto e instalar `provider`
 
-Copia el proyecto de la Clase 08 como `clase09_flutter`, sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`. Cambia `name:` en `pubspec.yaml` a `clase09_flutter` (y los imports `package:clase08_flutter/...` de `ejercicios_dart/`).
+Duplica el proyecto de la Clase 08 en una carpeta llamada `clase09_flutter` (sin `build/`, `.dart_tool/` ni `.git`, conservando `.gitignore`). Actualiza `name:` en `pubspec.yaml` a `clase09_flutter` y añade la dependencia:
 
 ```bash
 cd clase09_flutter
@@ -251,16 +184,16 @@ flutter pub add provider
 flutter pub get
 git init
 git add .
-git commit -m "chore: copiar base de la clase 08 y agregar provider"
+git commit -m "chore: iniciar proyecto desde base de clase 08 e instalar provider"
 ```
 
-### Paso 2: Calentamiento, reproducir el problema
+### Paso 2: Reproducir el problema de sincronización
 
-Con la app de la Clase 08, marca una favorita en el inicio, abre su detalle y busca el corazón. No está. Escribe en una frase por qué (cada pantalla tiene su copia o ni siquiera conoce el estado).
+Ejecuta la aplicación heredada de la Clase 08, marca una película como favorita en `HomeScreen` y navega a `DetalleScreen`. Comprueba que el estado no se refleja en el detalle y registra en tus notas por qué las rutas hermanas no comparten el `State` de `HomeScreen`.
 
-### Paso 3: Los proveedores
+### Paso 3: Crear los proveedores (`lib/providers/`)
 
-**`lib/providers/favoritos_provider.dart`**
+Crea `lib/providers/favoritos_provider.dart`:
 
 ```dart
 import 'package:flutter/foundation.dart';
@@ -274,19 +207,19 @@ class FavoritosProvider extends ChangeNotifier {
 
   int get cantidad => _ids.length;
 
-  /// Las favoritas, en el orden del catálogo.
+  /// Devuelve las películas favoritas respetando el orden del catálogo.
   List<Pelicula> get favoritas =>
       peliculas.where((p) => _ids.contains(p.id)).toList();
 
-  /// Fija el valor. Solo avisa si hubo un cambio real.
+  /// Establece el estado de favorito y notifica solo si hubo cambio real.
   void fijar(int id, bool valor) {
-    final cambio = valor ? _ids.add(id) : _ids.remove(id);
-    if (cambio) notifyListeners();
+    final huboCambio = valor ? _ids.add(id) : _ids.remove(id);
+    if (huboCambio) notifyListeners();
   }
 
   void alternar(int id) => fijar(id, !_ids.contains(id));
 
-  /// Quita todas y devuelve las que había, para poder deshacer.
+  /// Elimina todas las favoritas y retorna una copia previa para permitir "Deshacer".
   Set<int> limpiar() {
     final anteriores = {..._ids};
     if (anteriores.isEmpty) return anteriores;
@@ -296,15 +229,14 @@ class FavoritosProvider extends ChangeNotifier {
   }
 
   void restaurar(Set<int> ids) {
+    if (ids.isEmpty) return;
     _ids.addAll(ids);
     notifyListeners();
   }
 }
 ```
 
-`Set.add` y `Set.remove` devuelven `true` solo si el conjunto cambió: así `notifyListeners` no se llama en vano.
-
-**`lib/providers/votos_provider.dart`**
+Crea `lib/providers/votos_provider.dart`:
 
 ```dart
 import 'package:flutter/foundation.dart';
@@ -323,27 +255,23 @@ class VotosProvider extends ChangeNotifier {
 
   void restar(int id) {
     final actual = votosDe(id);
-    if (actual == 0) return;              // el límite vive en el modelo
+    if (actual == 0) return; // Regla de dominio encapsulada en el proveedor
     _votos[id] = actual - 1;
     notifyListeners();
   }
 }
 ```
 
-**Puntos para observar:**
-
-* Ninguno importa `package:flutter/material.dart`: es lógica pura (solo `foundation` por `ChangeNotifier`).
-* No hay ningún `Widget`, `BuildContext` ni `SnackBar` aquí: **el modelo no sabe cómo se muestra**.
-* `limpiar` devuelve lo que borró para que la interfaz pueda ofrecer "Deshacer".
+Registra los proveedores en Git:
 
 ```bash
 git add .
-git commit -m "feat: crear proveedores de favoritos y votos"
+git commit -m "feat: implementar FavoritosProvider y VotosProvider"
 ```
 
-### Paso 4: Widgets reutilizables
+### Paso 4: Extraer widgets y utilidades reutilizables
 
-**`lib/widgets/boton_favorito.dart`**
+Crea `lib/widgets/boton_favorito.dart`:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -361,7 +289,7 @@ class BotonFavorito extends StatelessWidget {
   Widget build(BuildContext context) {
     final colores = Theme.of(context).colorScheme;
 
-    // Solo se reconstruye si CAMBIA ESTA película
+    // Solo se reconstruye si cambia el estado booleano de ESTA película
     final esFavorita = context.select<FavoritosProvider, bool>(
       (favoritos) => favoritos.esFavorita(pelicula.id),
     );
@@ -376,7 +304,7 @@ class BotonFavorito extends StatelessWidget {
   }
 
   void _alternar(BuildContext context, bool eraFavorita) {
-    // En una acción se usa read: no escucha, solo ejecuta
+    // En callbacks se usa read: ejecuta acción sin suscribirse a cambios
     final favoritos = context.read<FavoritosProvider>();
     favoritos.fijar(pelicula.id, !eraFavorita);
     HapticFeedback.selectionClick();
@@ -400,7 +328,7 @@ class BotonFavorito extends StatelessWidget {
 }
 ```
 
-**`lib/widgets/control_votos.dart`**
+Crea `lib/widgets/control_votos.dart`:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -449,7 +377,7 @@ class ControlVotos extends StatelessWidget {
 }
 ```
 
-**`lib/utils/navegacion.dart`** (un único `abrirDetalle` para todas las pantallas)
+Centraliza la navegación al detalle en `lib/utils/navegacion.dart`:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -470,15 +398,17 @@ Future<void> abrirDetalle(BuildContext context, Pelicula pelicula) async {
 }
 ```
 
-### Paso 5: Registrar los proveedores
+### Paso 5: Registrar `MultiProvider` en `lib/main.dart`
 
-En `lib/main.dart`:
+Envuelve `MyApp` con `MultiProvider` en `lib/main.dart` y declara la ruta hacia `FavoritosScreen`:
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/favoritos_provider.dart';
 import 'providers/votos_provider.dart';
-// ... los imports que ya tenías
+import 'screens/favoritos_screen.dart';
+// Conserva tus imports existentes
 
 void main() {
   runApp(
@@ -493,128 +423,70 @@ void main() {
 }
 ```
 
-También agrega la ruta de la pantalla del Paso 8: `FavoritosScreen.ruta: (context) => const FavoritosScreen(),`.
+Registra este hito:
 
 ```bash
 git add .
-git commit -m "feat: registrar proveedores y widgets reutilizables"
+git commit -m "feat: registrar MultiProvider y componentes reutilizables"
 ```
 
-### Paso 6: Adelgazar `HomeScreen`
+### Paso 6: Refactorizar `HomeScreen` (adelgazar el estado local)
 
-`HomeScreen` sigue siendo `StatefulWidget` (conserva `_vista` y `_soloFavoritas`), pero **pierde** todo el estado compartido.
+En `lib/screens/home_screen.dart`, conserva `_vista` y `_soloFavoritas` como estado local de pantalla, pero **elimina** `_favoritas`, `_votos`, `_fijarFavorita`, `_alternarFavorita`, `_cambiarVotos`, `_construirBotonFavorito`, `_construirVotos` y el `_abrirDetalle` duplicado.
 
-**Elimina del `State`:** los campos `_favoritas` y `_votos`, y los métodos `_fijarFavorita`, `_alternarFavorita`, `_cambiarVotos`, `_construirBotonFavorito`, `_construirVotos` y `_abrirDetalle`. Quita el import de `package:flutter/services.dart` si ya no se usa.
+1. **Lista visible en `_construirContenido`:**
+   ```dart
+   final favoritos = context.watch<FavoritosProvider>();
+   final visibles = _soloFavoritas ? favoritos.favoritas : peliculas;
+   ```
 
-**Agrega los imports:**
+2. **`FilterChip` con selector granular en `_construirControles`:**
+   ```dart
+   FilterChip(
+     label: Text(
+       'Favoritas (${context.select<FavoritosProvider, int>((f) => f.cantidad)})',
+     ),
+     selected: _soloFavoritas,
+     onSelected: (valor) => setState(() => _soloFavoritas = valor),
+   ),
+   ```
 
-```dart
-import 'package:provider/provider.dart';
-import '../providers/favoritos_provider.dart';
-import '../utils/navegacion.dart';
-import '../widgets/boton_favorito.dart';
-import '../widgets/control_votos.dart';
-import 'favoritos_screen.dart';
-```
+3. **Acciones en tarjeta detallada y compacta:**
+   * En `_construirTarjeta`, reemplaza los botones antiguos por `BotonFavorito(pelicula: pelicula)` y `ControlVotos(pelicula: pelicula)`.
+   * En `_construirCompacta`, reemplaza el botón de corazón por `BotonFavorito(pelicula: pelicula)`.
+   * En los eventos `onTap`, invoca `abrirDetalle(context, pelicula)`.
 
-**Cambios:**
+4. **Acceso directo con `Badge` en el `AppBar` usando `Consumer`:**
+   ```dart
+   actions: [
+     Consumer<FavoritosProvider>(
+       builder: (context, favoritos, child) => IconButton(
+         tooltip: 'Favoritas (${favoritos.cantidad})',
+         icon: Badge.count(
+           count: favoritos.cantidad,
+           isLabelVisible: favoritos.cantidad > 0,
+           child: child!,
+         ),
+         onPressed: () => Navigator.pushNamed(context, FavoritosScreen.ruta),
+       ),
+       child: const Icon(Icons.favorite_border),
+     ),
+     // Conserva las acciones de búsqueda y "Acerca de"
+   ],
+   ```
 
-a. **`visibles`**, en `_construirContenido`:
+### Paso 7: Conectar `DetalleScreen` y `ResultadosScreen`
 
-```dart
-final favoritos = context.watch<FavoritosProvider>();
-final visibles = _soloFavoritas ? favoritos.favoritas : peliculas;
-```
+* **En `lib/screens/detalle_screen.dart`:**
+  * Añade `actions: [BotonFavorito(pelicula: dato)]` en el `AppBar`.
+  * En la sección de información, incorpora `ControlVotos(pelicula: p)` junto a su etiqueta `"Votos"`.
+* **En `lib/screens/resultados_screen.dart`:**
+  * Elimina su método local `_abrirDetalle`.
+  * En cada `ListTile`, asigna `trailing: BotonFavorito(pelicula: p)` y `onTap: () => abrirDetalle(context, p)`.
 
-b. **`FilterChip`**, en `_construirControles` (el contador viene del proveedor):
+### Paso 8: Crear `FavoritosScreen` (`lib/screens/favoritos_screen.dart`)
 
-```dart
-FilterChip(
-  label: Text(
-    'Favoritas (${context.select<FavoritosProvider, int>((f) => f.cantidad)})',
-  ),
-  selected: _soloFavoritas,
-  onSelected: (valor) => setState(() => _soloFavoritas = valor),
-),
-```
-
-c. **Fila de acciones** al final de `_construirTarjeta`:
-
-```dart
-Row(
-  children: [
-    BotonFavorito(pelicula: pelicula),
-    const Spacer(),
-    ControlVotos(pelicula: pelicula),
-  ],
-),
-```
-
-d. **Vista compacta:** sustituye `_construirBotonFavorito(context, pelicula)` por `BotonFavorito(pelicula: pelicula)`.
-
-e. **Toques que abren el detalle** (tarjeta, compacta y "Ver ahora"): usa `abrirDetalle(context, pelicula)`.
-
-f. **`AppBar`**: acceso a la pantalla de favoritas con contador, usando `Consumer`:
-
-```dart
-actions: [
-  Consumer<FavoritosProvider>(
-    builder: (context, favoritos, child) => IconButton(
-      tooltip: 'Favoritas (${favoritos.cantidad})',
-      icon: Badge.count(
-        count: favoritos.cantidad,
-        isLabelVisible: favoritos.cantidad > 0,
-        child: child!,
-      ),
-      onPressed: () => Navigator.pushNamed(context, FavoritosScreen.ruta),
-    ),
-    child: const Icon(Icons.favorite_border),
-  ),
-  // ... los íconos de buscar y "Acerca de" que ya tenías
-],
-```
-
-### Paso 7: Detalle y resultados
-
-**Detalle** (`detalle_screen.dart`): importa `boton_favorito.dart` y `control_votos.dart`, y
-
-```dart
-appBar: AppBar(
-  title: Text(dato.titulo),
-  actions: [BotonFavorito(pelicula: dato)],
-),
-```
-
-En `_informacion`, después de la fila de la calificación:
-
-```dart
-const SizedBox(height: Espacio.s),
-Row(
-  children: [
-    Text('Votos', style: textos.bodyMedium),
-    const SizedBox(width: Espacio.s),
-    ControlVotos(pelicula: p),
-  ],
-),
-```
-
-**Resultados** (`resultados_screen.dart`): importa `boton_favorito.dart` y `utils/navegacion.dart`, borra su `_abrirDetalle`, y en `_construirFila`:
-
-```dart
-trailing: BotonFavorito(pelicula: p),
-onTap: () => abrirDetalle(context, p),
-```
-
-Haz *hot restart*, marca una favorita en el inicio, abre el detalle: el corazón ya aparece relleno.
-
-```bash
-git add .
-git commit -m "feat: compartir favoritos y votos entre inicio, detalle y resultados"
-```
-
-### Paso 8: Pantalla de favoritas
-
-**`lib/screens/favoritos_screen.dart`**
+Implementa la vista dedicada a las películas favoritas con vaciado masivo reversible:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -720,70 +592,75 @@ class FavoritosScreen extends StatelessWidget {
 }
 ```
 
+Registra la integración completa en Git:
+
 ```bash
 git add .
-git commit -m "feat: agregar pantalla de favoritas con deshacer"
+git commit -m "feat: sincronizar estado entre pantallas y crear FavoritosScreen"
 ```
 
-### Paso 9: Probar la coherencia
+### Paso 9: Protocolo de evaluación de coherencia y reconstrucciones
 
-| Prueba | Resultado esperado |
-| :--- | :--- |
-| Marcar favorita en el inicio y abrir su detalle | Corazón relleno |
-| Quitarla desde el detalle y volver | El inicio ya la muestra sin favorita |
-| El `Badge` de la barra superior | Cambia en cada acción, en todas las pantallas |
-| Marcar favorita desde resultados de búsqueda | Aparece en inicio y en la pantalla de favoritas |
-| Quitar una favorita desde la pantalla de favoritas | Desaparece de la lista; "Deshacer" la devuelve |
-| "Quitar todas" y "Deshacer" | Se recuperan todas |
-| Votar en el detalle | El contador de la tarjeta coincide |
-| Filtro "Favoritas" con cero | Estado vacío con botón "Ver todas" |
-| Cerrar y abrir la app | **Todo se pierde** (Clase 13) |
+1. **Matriz de coherencia entre pantallas:**
 
-### Paso 10: Medir quién se reconstruye
+| Escenario de prueba | Resultado esperado | Eje evaluado |
+| :--- | :--- | :--- |
+| Marcar favorita en `HomeScreen` y abrir `DetalleScreen` | El corazón del `AppBar` aparece relleno | UX/UI (coherencia entre rutas) |
+| Desmarcar en `DetalleScreen` y regresar a `HomeScreen` | La tarjeta y el `Badge` se actualizan de inmediato | Flutter (fuente única de verdad) |
+| Marcar favorita en `ResultadosScreen` | Se refleja en `FavoritosScreen` y en el `Badge` | Flutter (cobertura `MultiProvider`) |
+| Usar *"Quitar todas"* y pulsar *"Deshacer"* | Se restauran exactamente las favoritas previas | UX/UI (control y libertad) |
+| Incrementar votos en `DetalleScreen` | La tarjeta en `HomeScreen` muestra el mismo total | Clean Code (`ControlVotos` único) |
+| Cerrar completamente la app y volver a abrir | El estado se reinicia (sin persistencia aún) | Evaluación (alcance arquitectónico) |
 
-Para el análisis que pide la entrega, agrega **temporalmente** en `main`:
+2. **Auditoría de reconstrucciones (`debugPrintRebuildDirtyWidgets`):**
+   Activa **temporalmente** en `lib/main.dart` la bandera de diagnóstico para observar qué widgets se redibujan al tocar un corazón:
 
-```dart
-import 'package:flutter/widgets.dart' show debugPrintRebuildDirtyWidgets;
+   ```dart
+   import 'package:flutter/widgets.dart' show debugPrintRebuildDirtyWidgets;
 
-void main() {
-  debugPrintRebuildDirtyWidgets = true;   // imprime cada widget que se reconstruye
-  runApp(...);
-}
-```
+   void main() {
+     debugPrintRebuildDirtyWidgets = true;
+     runApp(...);
+   }
+   ```
 
-Marca una favorita y revisa la consola. Compara qué se reconstruye con `select` en `BotonFavorito` y qué pasaría si lo cambiaras por `watch`. Anota la diferencia en el README y **quita la línea** antes de entregar. (En Android Studio, la ventana *Flutter Performance* también permite observar las reconstrucciones.)
+   Registra en tu `README.md` qué widgets se reconstruyen gracias a `context.select` y `Consumer`, y **elimina esa línea** antes de hacer el commit final.
 
-### Paso 11: Documentar y subir
+### Paso 10: Documentar evidencias y subir a GitHub
 
-Agrega al `README.md` del proyecto las capturas y estas secciones:
+Guarda las capturas `docs/favorito-inicio.png`, `docs/favorito-detalle.png` y `docs/pantalla-favoritas.png`, ejecuta `flutter analyze` y añade estas secciones al `README.md` de tu repositorio:
 
 ```markdown
-## Proveedores
+## Árbol de proveedores y suscriptores
 MultiProvider (sobre MaterialApp)
 ├── FavoritosProvider  → escuchan: BotonFavorito (select), Badge (Consumer),
 │                         FavoritosScreen (watch), HomeScreen (watch, select)
 └── VotosProvider      → escuchan: ControlVotos (select)
 
-## ¿Estado compartido o local?
-| Estado | Dónde | Justificación |
+## Decisiones de estado: ¿compartido o local?
+| Estado | Ubicación | Justificación |
 | :--- | :--- | :--- |
-| Favoritos | FavoritosProvider | Lo ven 4 pantallas |
-| Vista de la lista | HomeScreen | Solo afecta a esa pantalla |
+| Favoritos | `FavoritosProvider` | Se consulta y modifica en 4 pantallas y en el `Badge` |
+| Votos | `VotosProvider` | Sincronizado entre `HomeScreen` y `DetalleScreen` |
+| Vista (`detallada`/`compacta`) | `HomeScreen` (local) | Preferencia visual exclusiva de la pantalla principal |
+| Filtro *"Favoritas"* | `HomeScreen` (local) | Estado efímero de visualización en el inicio |
 
-## watch, read y select usados
-| Archivo | Llamada | Por qué |
+## Justificación de `watch`, `read`, `select` y `Consumer`
+| Archivo | Llamada | Justificación técnica |
 | :--- | :--- | :--- |
-| boton_favorito.dart | context.select | Solo importa si esta película es favorita |
-| boton_favorito.dart | context.read | Es una acción, no necesita escuchar |
+| `boton_favorito.dart` | `context.select` | Solo reconstruye el botón cuya película cambió su booleano |
+| `boton_favorito.dart` | `context.read` | Ejecuta `fijar()` dentro de `onPressed` sin suscribirse |
+| `home_screen.dart` | `Consumer` | Aísla el `Badge` del `AppBar` preservando el `Icon` en `child` |
+| `favoritos_screen.dart` | `context.watch` | Necesita reconstruir la lista completa al agregar o quitar elementos |
 
-## Límites
-- Los favoritos se pierden al cerrar la app (Clase 13).
+## Límites vigentes
+- Los favoritos y votos viven en memoria y se reinician al cerrar la aplicación (se resuelve en la Clase 13).
 ```
 
 ```bash
+flutter analyze
 git add .
-git commit -m "docs: agregar arbol de proveedores, decisiones y capturas"
+git commit -m "docs: agregar arbol de proveedores, analisis de reconstrucciones y capturas"
 git branch -M main
 git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
@@ -793,21 +670,21 @@ git push -u origin main
 
 ## Ejemplo y otras alternativas
 
-### Ejemplo de referencia (CineMóvil)
+### Ejemplo de referencia
 
-* **Fuente única:** `FavoritosProvider` y `VotosProvider` sobre `MaterialApp`.
-* **Cuatro pantallas coherentes:** inicio, detalle, resultados y favoritas.
-* **Pistas visuales globales:** `Badge` con el total y corazón relleno en todas partes.
-* **Estado local que se queda:** vista y filtro del inicio.
+En **CineMóvil**, `MultiProvider` eleva los datos de negocio por encima de `MaterialApp`:
+
+* **Estado global limpio:** `FavoritosProvider` y `VotosProvider` actúan como modelos puros observables.
+* **Cuatro pantallas sincronizadas:** `HomeScreen`, `DetalleScreen`, `ResultadosScreen` y `FavoritosScreen` comparten `BotonFavorito` y `ControlVotos` sin duplicar lógica.
+* **Rendimiento quirúrgico:** `context.select` evita redibujar tarjetas no afectadas cuando el usuario marca o vota una película.
 
 ### Otras alternativas técnicas
 
-1. **`Selector<T, R>`:** la versión en widget de `context.select`.
-2. **`ProxyProvider` y `ChangeNotifierProxyProvider`:** un proveedor que depende de otro (por ejemplo, un servicio que usa el usuario de la sesión).
-3. **`ListenableBuilder`:** escucha cualquier `ChangeNotifier` sin paquetes; sirve cuando el objeto se pasa por parámetro.
-4. **`InheritedNotifier`:** el mecanismo de Flutter sobre el que se apoyan estas soluciones.
-5. **Riverpod:** reescribir `FavoritosProvider` como `Notifier` y comparar el código es un buen proyecto de ampliación.
-6. **Pruebas del modelo:** al no depender de widgets, `FavoritosProvider` se prueba en pocas líneas.
+1. **`Selector<T, R>`:** Equivalente declarativo en forma de widget de `context.select`, útil cuando se desea acotar una sección específica dentro de un `build` extenso.
+2. **`ChangeNotifierProxyProvider`:** Permite que un proveedor dependa reactivamente de otro (por ejemplo, cargar favoritos asociados al perfil de un usuario autenticado).
+3. **`ListenableBuilder`:** Widget nativo de Flutter que escucha cualquier `ChangeNotifier` o `ValueNotifier` sin dependencias externas cuando se pasa la referencia directamente.
+4. **Riverpod (`NotifierProvider` / `AsyncNotifierProvider`):** Evolución moderna creada por el autor de `provider`; elimina la dependencia del `BuildContext` para leer proveedores, previene excepciones `ProviderNotFound` en tiempo de compilación y simplifica el manejo de estado asíncrono.
+5. **Pruebas unitarias directas sobre proveedores (`flutter_test`):** Al no depender de widgets, `FavoritosProvider` y `VotosProvider` pueden verificarse de forma aislada:
 
 ```dart
 // test/favoritos_provider_test.dart
@@ -815,31 +692,30 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:clase09_flutter/providers/favoritos_provider.dart';
 
 void main() {
-  test('alternar agrega y quita, y notifica solo ante cambios', () {
+  test('alternar agrega y quita, notificando solo ante cambios reales', () {
     final favoritos = FavoritosProvider();
-    var avisos = 0;
-    favoritos.addListener(() => avisos++);
+    var notificaciones = 0;
+    favoritos.addListener(() => notificaciones++);
 
     favoritos.alternar(1);
     expect(favoritos.esFavorita(1), isTrue);
 
-    favoritos.fijar(1, true);          // ya era favorita: no avisa
-    expect(avisos, 1);
+    favoritos.fijar(1, true); // Ya era favorita: no debe notificar
+    expect(notificaciones, 1);
 
     favoritos.alternar(1);
     expect(favoritos.esFavorita(1), isFalse);
-    expect(avisos, 2);
+    expect(notificaciones, 2);
   });
 }
 ```
 
 ### Retos opcionales
 
-1. Ejecuta la prueba anterior con `flutter test` y agrega una para `limpiar` y `restaurar`.
-2. Agrega a `VotosProvider` un `mejorVotada` y muéstrala en el inicio con `select`.
-3. Mueve `_vista` a un `VistaProvider` y razona si fue buena idea según la tabla de decisiones.
-4. Reemplaza el `Badge` por un `ListenableBuilder` sobre `FavoritosProvider`, sin usar el paquete.
-5. Comparte una favorita con otra pantalla sin usar el proveedor (por parámetros) y cuenta cuántos archivos hubo que tocar.
+1. **Suite de pruebas unitarias:** Ejecuta `flutter test` con el ejemplo anterior y añade casos para `limpiar()`, `restaurar()` y el límite inferior en `0` de `VotosProvider`.
+2. **Película más votada en vivo:** Implementa `Pelicula? get mejorVotada` en `VotosProvider` y muéstrala en un banner superior usando `context.select`.
+3. **Experimento de sobre-ingeniería:** Mueve `_vista` a un `VistaProvider` y redacta una breve crítica evaluando por qué empeora la cohesión según la tabla de decisiones.
+4. **Badge sin paquetes:** Sustituye el `Consumer` del `AppBar` por un `ListenableBuilder` nativo escuchando `context.read<FavoritosProvider>()`.
 
 ---
 
@@ -847,25 +723,24 @@ void main() {
 
 ### Checklist antes de entregar
 
-- [ ] Dos `ChangeNotifier` en `lib/providers/`, sin imports de `material.dart`.
-- [ ] `MultiProvider` por encima de `MaterialApp`.
-- [ ] Favoritos y votos coherentes en inicio, detalle, resultados y favoritas.
-- [ ] `Badge` actualizado; pantalla de favoritas con vacío y "Deshacer".
-- [ ] `BotonFavorito` y `ControlVotos` reutilizados; sin código duplicado de la Clase 08.
-- [ ] `watch` en `build`, `read` en acciones, `select` o `Consumer` justificados.
-- [ ] `debugPrintRebuildDirtyWidgets` eliminado.
-- [ ] Tres capturas, árbol de proveedores, tablas y mínimo 3 commits.
+- [ ] `FavoritosProvider` y `VotosProvider` están en `lib/providers/` sin imports de `material.dart` y notifican solo cuando hay cambios reales.
+- [ ] `MultiProvider` envuelve a `MaterialApp` en `lib/main.dart`.
+- [ ] Favoritos y votos se sincronizan en inicio, detalle, resultados y pantalla de favoritas.
+- [ ] El `Badge` del `AppBar` actualiza su contador en tiempo real.
+- [ ] `FavoritosScreen` incluye estado vacío accionable y *"Quitar todas"* con opción *"Deshacer"*.
+- [ ] `BotonFavorito`, `ControlVotos` y `abrirDetalle` eliminan toda duplicación de la Clase 08.
+- [ ] `watch`, `read` y `select`/`Consumer` se usan según su contexto y están justificados en el `README.md`.
+- [ ] Se eliminó `debugPrintRebuildDirtyWidgets` y `flutter analyze` pasa sin errores.
+- [ ] El repositorio contiene las 3 capturas en `docs/`, el árbol de proveedores, las tablas de decisión y al menos 3 commits semánticos.
 
 ### Errores frecuentes
 
-* **`Error: Could not find the correct Provider<FavoritosProvider> above this ... Widget`:** el proveedor no está por encima del widget que lo lee. Muévelo a `main`, sobre `MaterialApp`. Tras agregar un proveedor, haz *hot restart*.
-* **`Tried to listen to a value exposed with provider, from outside of the widget tree`:** usaste `watch` (o `select`) dentro de un callback o de `initState`. Ahí usa `read`.
-* **`setState() or markNeedsBuild() called during build`:** llamaste a un método que hace `notifyListeners()` dentro de `build` o de `initState`. Muévelo a una acción del usuario o, si es indispensable, a `WidgetsBinding.instance.addPostFrameCallback`.
-* **Cambia el dato y la pantalla no:** falta `notifyListeners()`, o leíste con `read` en vez de `watch` o `select`.
-* **Toda la pantalla se reconstruye al marcar un corazón:** hay un `watch` en un widget grande. Baja la escucha al widget más pequeño que la necesita (`select`, `Consumer`).
-* **El estado vuelve a cero sin motivo:** el proveedor se crea en un lugar que se reconstruye, o usas `.value` con un objeto nuevo en cada `build`.
-* **`Target of URI doesn't exist: 'package:provider/provider.dart'`:** falta `flutter pub add provider` y `flutter pub get`.
-* **`The method 'watch' isn't defined for the type 'BuildContext'`:** falta `import 'package:provider/provider.dart';`.
-* **Los cambios del proveedor no se ven tras editar la clase:** *hot reload* no recrea el modelo. Haz *hot restart* (`R`).
-* **El `Set` cambia sin avisar:** expusiste la colección interna. Devuelve copias o métodos, no el `Set` original.
-* **`Consumer` sin tipo:** escribe siempre el genérico: `Consumer<FavoritosProvider>`.
+* **`Error: Could not find the correct Provider<FavoritosProvider> above this ... Widget`:** El proveedor se colocó dentro de `HomeScreen` en lugar de estar por encima de `MaterialApp` en `main.dart`. Tras moverlo, ejecuta *hot restart* (`R`).
+* **`Tried to listen to a value exposed with provider, from outside of the widget tree`:** Usaste `context.watch` o `context.select` dentro de `onPressed`, `initState` o un método auxiliar de evento. Cámbialo por `context.read`.
+* **`setState() or markNeedsBuild() called during build`:** Invocaste un método que ejecuta `notifyListeners()` directamente durante `build` o `initState`. Dispara la mutación desde una interacción o mediante `WidgetsBinding.instance.addPostFrameCallback`.
+* **El estado cambia en memoria pero la UI no se actualiza:** Falta llamar a `notifyListeners()` al final del método mutador, o estás leyendo el proveedor con `context.read` dentro de `build` en lugar de `watch`/`select`.
+* **Toda la pantalla se redibuja al marcar una película:** Hay un `context.watch` en un widget contenedor grande. Baja la suscripción al componente mínimo usando `context.select` o `Consumer`.
+* **El estado vuelve a cero inesperadamente:** Instanciaste el `ChangeNotifier` dentro de `build` o usaste `ChangeNotifierProvider.value` pasando una nueva instancia en cada reconstrucción.
+* **`The method 'watch' isn't defined for the type 'BuildContext'`:** Falta `import 'package:provider/provider.dart';` en el archivo del widget.
+* **Los cambios internos en la clase del proveedor no surten efecto:** *Hot reload* no recrea instancias ya montadas en `MultiProvider`. Ejecuta *hot restart* (`R`).
+* **Una colección interna muta sin notificar:** Evita devolver `_ids` o `_votos` directamente; expón getters inmutables o copias (`[...lista]`) y muta exclusivamente mediante métodos del proveedor.
