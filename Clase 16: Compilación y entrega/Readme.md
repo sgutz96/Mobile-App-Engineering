@@ -1,244 +1,314 @@
-# Clase 16: Compilación, firma y entrega de la aplicación
+# Clase 16. Compilación, validación y entrega profesional de aplicaciones móviles
 
-En la última sesión se prepara la aplicación para ejecutarse fuera del entorno de desarrollo. Se revisa la configuración del proyecto, se genera un APK instalable y se estudia la generación de un Android App Bundle (AAB) firmado. También se presenta el proceso general de publicación en Google Play y Apple App Store.
+**Sesión de cierre del curso** · **Nivel profesional**
 
-## Contenido
-- [Objetivo](#objetivo)
-- [Tarea](#tarea)
-- [Fundamentos UX/UI](#fundamentos-uxui)
-- [Rúbrica de evaluación](#rúbrica-de-evaluación)
-- [Dinámica de clase](#dinámica-de-clase)
-- [Fundamentos teóricos](#fundamentos-teóricos)
-- [Guía paso a paso](#guía-paso-a-paso)
-- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
-- [Checklist y solución de errores](#checklist-y-solución-de-errores)
-- [Recursos y documentación](#recursos-y-documentación)
-- [Reflexión final](#reflexión-final)
+## 1. Objetivo general
 
-## Objetivo
+Preparar una aplicación móvil desarrollada con Flutter para su
+distribución, mediante la configuración de producción, generación de
+versiones firmadas, pruebas en dispositivos físicos y documentación del
+proceso de entrega.
 
-Preparar una aplicación Flutter para distribución: revisar identificador, nombre, icono y versión; configurar firma Android; generar APK y AAB; instalar y probar el archivo final en un dispositivo; y comprender etapas de publicación en tiendas.
+El estudiante deberá demostrar que su aplicación no solamente funciona
+durante el desarrollo, sino que también puede instalarse, ejecutarse y
+utilizarse correctamente fuera del entorno de programación.
 
-La sesión cierra el ciclo del curso y articula **Flutter** (builds de producción), **Clean Code** (configuración y repositorio ordenados), **UX/UI** (identidad y revisión final) y **Evaluación de app** (pruebas y sustentación).
+Además, deberá justificar las decisiones de diseño UX/UI, arquitectura,
+gestión de permisos, accesibilidad y configuración técnica implementadas
+durante el desarrollo.
 
-### Cambio pedagógico
+## 2. Resultados de aprendizaje
 
-La entrega debe ser un producto probado y justificable, no solamente un archivo compilado. Además de generar APK/AAB firmado, se ejecuta un checklist de calidad, permisos y seguridad, se prueba en dispositivo físico o emulador y se realiza una prueba final de usabilidad y sustentación.
+Al finalizar la sesión, el estudiante estará en capacidad de:
 
-### Ejercicio asignado: Agenda cultural local
+1.  Configurar una aplicación Flutter para compilación de producción.
+2.  Generar versiones APK y AAB firmadas.
+3.  Instalar y validar la aplicación en un dispositivo Android físico.
+4.  Identificar errores relacionados con permisos, configuración,
+    dependencias y ejecución.
+5.  Evaluar aspectos básicos de accesibilidad y usabilidad.
+6.  Documentar los procedimientos de compilación, instalación y
+    distribución.
+7.  Sustentar las decisiones de diseño, arquitectura y desarrollo.
+8.  Preparar una entrega técnica organizada y reproducible.
 
-Esta clase empieza desde cero con `flutter create agenda_cultural`. Construye una versión mínima funcional con inicio, detalle y filtro local, configura identidad y compila el release. No entregues el APK de una app anterior sin realizar un build propio del ejercicio.
+## 3. Contenidos ampliados
 
-> **Requisito técnico:** Proyecto nuevo con Flutter 3.35 o superior, Android SDK y herramientas configuradas. Compilar iOS requiere macOS y Xcode. Publicar puede requerir cuentas, pagos y revisión externa.
+### 3.1. Preparación y configuración de producción
 
-## Tarea
+Antes de compilar, se debe realizar una auditoría del proyecto.
 
-### De tu proyecto Flutter a una aplicación instalable
+Aspectos que deben revisarse:
 
-Prepararás una versión final, generarás un APK firmado para Android, verificarás su instalación en dispositivo o emulador y sustentarás el proceso y las decisiones de desarrollo.
+-   Nombre visible de la aplicación.
+-   Identificador único del paquete (`applicationId`).
+-   Número y nombre de versión.
+-   Icono de la aplicación.
+-   Configuración de compilación Release.
+-   Dependencias y paquetes utilizados.
+-   Direcciones de servicios y API.
+-   Variables de entorno.
+-   Configuración de conexión.
+-   Archivos temporales y dependencias innecesarias.
 
-### Requisitos obligatorios del entregable
+También se deberá verificar que no existan credenciales, contraseñas,
+claves privadas o información sensible dentro del repositorio.
 
-1. **Identidad y configuración:** definir nombre visible, identificador de paquete único, versión y número de compilación. Verificar icono.
-2. **Preparación de producción:** revisar permisos, recursos, dependencias, configuración API y ausencia de información sensible. No dejar endpoints de prueba ni claves privadas.
-3. **Firma Android:** configurar keystore y referenciarlo mediante propiedades locales o variables de entorno. El keystore y contraseñas no se suben a Git.
-4. **APK firmado:** generar APK release e instalarlo en dispositivo o emulador. Comprobar apertura, navegación, catálogo, favoritos y falta de conexión.
-5. **AAB firmado:** generar Android App Bundle release y documentar su uso. No confundir AAB con APK instalable directamente.
-6. **Documentación:** incluir comandos, versión, identificador, pasos de firma (sin secretos) y resultado de prueba.
-7. **Sustentación:** presentar producto, arquitectura y flujos; explicar publicación general en Google Play y Apple App Store.
-8. **Entrega:** compartir repositorio y APK mediante el medio autorizado. No incluir `build/`, `.dart_tool/`, keystore ni contraseñas.
+### 3.2. Generación de APK y AAB
 
-**Nota:** la publicación real en tiendas no es obligatoria. Google y Apple tienen requisitos, tarifas, políticas y revisiones que pueden cambiar. iOS requiere macOS con Xcode para compilar y firmar; en clase se explica el flujo demostrativamente.
+Se conserva el proceso de compilación de ambos formatos.
 
-## Fundamentos UX/UI
+**APK (Android Package Kit)**
 
-- **Identidad:** nombre e icono reconocibles.
-- **Consistencia:** release conserva navegación, estados y componentes.
-- **Primera impresión:** revisar pantalla inicial, carga, permisos y errores.
-- **Accesibilidad:** tamaños de texto, contraste, etiquetas y áreas táctiles.
-- **Confianza:** solicitar solo permisos necesarios.
-- **Prueba real:** el emulador de desarrollo no representa todas las condiciones del dispositivo.
+Archivo instalable utilizado para distribuir y probar directamente la
+aplicación en dispositivos Android.
 
-## Rúbrica de evaluación
+**AAB (Android App Bundle)**
 
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Configuración e identidad** | Nombre, icono, identificador y versión correctos. | Funcional con detalle pendiente. | Valores de plantilla o identidad incompleta. | No configura. | **/ 1.0** |
-| **2. Firma y compilación** | APK release y AAB firmados; configuración segura. | APK correcto, AAB o documentación parcial. | Solo build debug o firma incorrecta. | No genera build. | **/ 1.0** |
-| **3. Prueba en dispositivo** | Instala release y demuestra flujos y errores. | Instala y prueba parcialmente. | Solo ejecuta desde IDE. | No instala o no abre. | **/ 1.0** |
-| **4. UX/UI y sustentación** | Presentación clara y justificación técnica/UX. | Presentación funcional con explicación limitada. | Demostración incompleta. | No sustenta. | **/ 1.0** |
-| **5. Documentación y entrega** | README, repo limpio, APK accesible y sin secretos. | Documentación o evidencias incompletas. | Repo desordenado o archivo no verificado. | No entrega. | **/ 1.0** |
+Formato de publicación utilizado principalmente por Google Play para
+generar paquetes optimizados según las características de los
+dispositivos.
 
-## Dinámica de clase
+Comandos:
 
-**Duración: 120 minutos. Modalidad:** demostración técnica, laboratorio y sustentación.
-
-1. **Auditoría (15 min):** dependencias, permisos, nombre, icono, ID, versión y servicios.
-2. **Configuración Android (20 min):** revisar `applicationId`, `versionCode`, `versionName` e icono.
-3. **Firma (25 min):** keystore, alias, propiedades locales y Gradle; proteger credenciales.
-4. **Build APK y AAB (20 min):** ejecutar comandos y localizar artefactos.
-5. **Instalación y sustentación (30 min):** instalar, probar flujos y presentar.
-6. **Publicación y cierre (10 min):** explicar tiendas y checklist.
-
-## Fundamentos teóricos
-
-### 1. Debug, Profile y Release
-
-| Modo | Propósito |
-| --- | --- |
-| Debug | Desarrollo, depuración y hot reload |
-| Profile | Medición de rendimiento |
-| Release | Distribución y ejecución optimizada |
-
-No entregues debug como producto final. Prueba release porque configuración, optimizaciones y variables pueden cambiar el resultado.
-
-### 2. Identificador, nombre y versión
-
-En Android se revisan `applicationId`, `versionCode`, `versionName`, etiqueta visible e iconos. En Flutter, la versión suele declararse en `pubspec.yaml`:
-
-```yaml
-version: 1.0.0+1
-```
-
-La parte anterior a `+` es la versión visible y la posterior el número de compilación. Verifica cómo la plantilla Android traduce estos valores.
-
-### 3. Icono
-
-Prepara iconos en tamaños y formatos adecuados. Puedes utilizar una herramienta o paquete generador, pero verifica recursos en `android/app/src/main/res/`, variantes adaptativas y densidades.
-
-### 4. Firma digital y keystore
-
-Android requiere que las aplicaciones distribuidas estén firmadas. El keystore contiene una clave privada que debe protegerse y conservarse: perderla puede impedir actualizar una app con esa identidad de firma, según el esquema utilizado.
-
-Ejemplo de generación local:
-
-```bash
-keytool -genkey -v \
-  -keystore ~/upload-keystore.jks \
-  -keyalg RSA -keysize 2048 -validity 10000 \
-  -alias upload
-```
-
-No compartas archivo, contraseña ni credenciales en repositorios públicos. Guarda una copia segura fuera del proyecto.
-
-### 5. Configuración de firma
-
-La plantilla Android puede leer ruta y credenciales desde propiedades locales. La configuración depende de la versión y lenguaje Gradle (`build.gradle` o `build.gradle.kts`).
-
-```text
-Propiedades locales (no versionadas)
-          ↓
-Configuración Gradle
-          ↓
-SigningConfig release
-          ↓
-APK / AAB firmado
-```
-
-Confirma que el bloque release utiliza firma de producción y no la clave debug.
-
-### 6. Generar APK y AAB
-
-```bash
+``` bash
 flutter clean
 flutter pub get
 flutter analyze
+
 flutter build apk --release
+
 flutter build appbundle --release
 ```
 
-Rutas habituales:
+Ubicación habitual:
 
-```text
-build/app/outputs/flutter-apk/app-release.apk
-build/app/outputs/bundle/release/app-release.aab
+``` text
+build/
+└── app/
+    └── outputs/
+        ├── flutter-apk/
+        │   └── app-release.apk
+        └── bundle/
+            └── release/
+                └── app-release.aab
 ```
 
-- **APK:** paquete instalable en Android; útil para pruebas y distribución directa controlada.
-- **AAB:** formato de publicación de Google Play, desde el cual la tienda genera APK optimizados. No es el archivo que normalmente se instala tocándolo en el teléfono.
+Ambos archivos deben generarse en configuración Release y contar con la
+firma correspondiente.
 
-### 7. Instalar y probar APK
+### 3.3. Pruebas en dispositivos físicos
 
-Con dispositivo conectado y depuración USB:
+La aplicación deberá instalarse y ejecutarse en un dispositivo Android
+físico.
 
-```bash
-adb install -r build/app/outputs/flutter-apk/app-release.apk
-```
+No será suficiente demostrar su funcionamiento desde Android Studio,
+Visual Studio Code o el emulador.
 
-Prueba la aplicación instalada, no solamente la ejecución desde el IDE:
+Se deberán realizar pruebas sobre:
 
-- Inicio y navegación.
-- Catálogo y carga.
-- Error de red y reintento.
-- Favoritos y persistencia.
-- Detalle y animación.
-- Distintos tamaños de pantalla.
+  Prueba           Aspectos que deben verificarse
+  ---------------- --------------------------------------------------
+  Instalación      La aplicación se instala correctamente.
+  Inicio           La pantalla inicial carga sin errores.
+  Navegación       Los botones y rutas funcionan correctamente.
+  Funcionalidad    Los módulos principales responden correctamente.
+  Persistencia     Los datos se conservan cuando corresponde.
+  Conectividad     Se comprueba el comportamiento sin conexión.
+  Permisos         Las solicitudes aparecen cuando son necesarias.
+  Rendimiento      No existen bloqueos o cierres inesperados.
+  Compatibilidad   La interfaz se adapta al dispositivo utilizado.
 
-### 8. Publicación en tiendas: visión general
+Se recomienda registrar evidencias mediante capturas de pantalla y un
+breve informe de resultados.
 
-**Google Play:** cuenta de desarrollador, ficha, capturas, declaraciones, privacidad, clasificación, AAB firmado, pista de pruebas y revisión de políticas vigentes.
+### 3.4. Revisión de permisos y configuración
 
-**Apple App Store:** macOS y Xcode, identificador, certificados, perfiles, build firmado, App Store Connect, ficha, TestFlight y revisión.
+Se realizará una auditoría de los permisos solicitados por la
+aplicación.
 
-Requisitos, tarifas y políticas cambian; consulta siempre la documentación oficial antes de una publicación real.
+Se debe comprobar:
 
-## Guía paso a paso
+-   Que cada permiso tenga una finalidad funcional.
+-   Que no existan permisos innecesarios.
+-   Que las solicitudes aparezcan en el momento adecuado.
+-   Que la aplicación gestione correctamente la denegación de permisos.
+-   Que los mensajes expliquen por qué se necesita cada permiso.
+-   Que la configuración de `AndroidManifest.xml` corresponda con las
+    funcionalidades implementadas.
 
-1. Crea una rama o etiqueta para la versión candidata.
-2. Ejecuta `flutter pub get` y `flutter analyze`.
-3. Revisa `pubspec.yaml`, nombre, versión, ID Android, icono y permisos.
-4. Comprueba que las claves API no estén en el repositorio.
-5. Genera keystore local y guarda copia segura.
-6. Configura firma release según la plantilla Gradle.
-7. Verifica `.gitignore`: keystore, propiedades sensibles, `build/` y `.dart_tool/`.
-8. Ejecuta `flutter build apk --release`.
-9. Ejecuta `flutter build appbundle --release`.
-10. Comprueba que ambos archivos existan.
-11. Instala y prueba APK en modo release.
-12. Documenta comandos y resultados sin secretos.
-13. Prepara sustentación y entrega repositorio y APK.
+También se revisarán las configuraciones de red, almacenamiento, cámara,
+ubicación y notificaciones cuando correspondan.
 
-## Alternativas y retos opcionales
+### 3.5. Checklist de accesibilidad
 
-- Generar builds para distintos *flavors*.
-- Configurar nombre e icono por entorno.
-- Preparar ficha de tienda ficticia.
-- Crear informe de pruebas en dispositivos distintos.
-- Explorar distribución interna con Firebase App Distribution o Google Play testing.
+La aplicación deberá superar una revisión básica de accesibilidad.
 
-## Checklist y solución de errores
+-   [ ] El texto tiene un tamaño legible.
+-   [ ] Existe contraste suficiente entre texto y fondo.
+-   [ ] Los botones tienen áreas táctiles adecuadas.
+-   [ ] Los iconos importantes cuentan con etiquetas o descripciones.
+-   [ ] La información no depende exclusivamente del color.
+-   [ ] Los formularios indican claramente sus campos y errores.
+-   [ ] La navegación mantiene una estructura coherente.
+-   [ ] Los elementos interactivos tienen estados visibles.
+-   [ ] La interfaz se adapta a diferentes tamaños de pantalla.
+-   [ ] Se comprueba la compatibilidad con lectores de pantalla.
 
-- [ ] Nombre, icono, ID y versión revisados.
-- [ ] `flutter analyze` sin errores críticos.
-- [ ] Keystore protegido fuera del repositorio.
-- [ ] Release utiliza firma correcta.
-- [ ] APK generado e instalado.
-- [ ] AAB generado.
-- [ ] Catálogo, detalle, favoritos y persistencia probados.
-- [ ] No hay secretos ni archivos temporales en Git.
-- [ ] README documenta sin exponer credenciales.
-- [ ] Sustentación preparada.
+### 3.6. Documentación de instalación y release
 
-| Problema | Causa probable | Acción |
-| --- | --- | --- |
-| `Keystore file not found` | Ruta incorrecta | Verificar ruta y permisos |
-| `Failed to read key` | Alias o contraseña incorrectos | Revisar propiedades localmente |
-| Build release falla | Dependencias o Gradle | Revisar primer error real |
-| APK no instala | Firma, arquitectura o conflicto | Revisar salida de `adb` |
-| Release no conecta a API | Configuración de producción | Revisar endpoint y permisos |
-| App se cierra | Excepción no probada en release | Revisar `adb logcat` |
-| AAB no instala directamente | No es APK | Usar Play Console o herramientas compatibles |
+El repositorio deberá incluir un README actualizado que permita
+comprender y reproducir el proceso de compilación.
 
-## Recursos y documentación
+La documentación debe contener:
 
-- [Flutter: Build and release Android](https://docs.flutter.dev/deployment/android)
-- [Flutter: Build and release iOS](https://docs.flutter.dev/deployment/ios)
-- [Android: Sign your app](https://developer.android.com/studio/publish/app-signing)
-- [Android App Bundle](https://developer.android.com/guide/app-bundle)
-- [Google Play Console Help](https://support.google.com/googleplay/android-developer/)
-- [Apple: App Store Connect](https://developer.apple.com/help/app-store-connect/)
-- [Apple: App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+1.  Descripción general de la aplicación.
+2.  Tecnologías y versiones utilizadas.
+3.  Requisitos de instalación.
+4.  Instrucciones para ejecutar el proyecto.
+5.  Configuración de producción.
+6.  Procedimiento de generación del APK.
+7.  Procedimiento de generación del AAB.
+8.  Instrucciones de instalación del APK.
+9.  Resultados de las pruebas realizadas.
+10. Limitaciones conocidas y recomendaciones.
 
-## Reflexión final
+No se deben publicar contraseñas, keystores ni credenciales privadas.
 
-Compilar no es simplemente ejecutar un comando: es preparar una versión reproducible, identificable, firmada y probada. Una entrega profesional protege credenciales, documenta el proceso y verifica que funcione fuera del entorno de desarrollo.
+### 3.7. Sustentación de decisiones de diseño y arquitectura
+
+Cada estudiante deberá explicar las decisiones tomadas durante el
+desarrollo de su aplicación.
+
+La sustentación deberá abordar cuatro dimensiones:
+
+  -----------------------------------------------------------------------
+  Dimensión                           Preguntas orientadoras
+  ----------------------------------- -----------------------------------
+  UX/UI                               ¿Por qué se diseñó de esta manera
+                                      la interfaz? ¿Cómo se facilita la
+                                      interacción?
+
+  Arquitectura                        ¿Cómo está organizado el proyecto?
+                                      ¿Por qué se eligió esa estructura?
+
+  Desarrollo                          ¿Qué widgets, paquetes, servicios y
+                                      mecanismos de persistencia se
+                                      utilizaron?
+
+  Calidad                             ¿Qué pruebas se realizaron? ¿Qué
+                                      problemas se identificaron y
+                                      solucionaron?
+  -----------------------------------------------------------------------
+
+La sustentación deberá incluir una demostración de la aplicación
+instalada, no solamente imágenes o capturas del entorno de desarrollo.
+
+## 4. Actividad práctica: preparación y entrega de la aplicación
+
+El estudiante deberá tomar su proyecto integrador desarrollado durante
+el curso y prepararlo para una entrega de producción.
+
+### Fases de trabajo
+
+1.  **Auditoría del proyecto:** revisar estructura, dependencias,
+    configuración, identidad y permisos.
+2.  **Preparación de Release:** configurar identificador, versión, icono
+    y firma digital.
+3.  **Compilación:** generar APK y AAB en configuración Release.
+4.  **Instalación física:** instalar el APK en un dispositivo Android y
+    ejecutar las pruebas funcionales.
+5.  **Validación de calidad:** aplicar los checklist de accesibilidad,
+    permisos y funcionamiento.
+6.  **Documentación:** actualizar README, registrar evidencias y
+    documentar el proceso de entrega.
+7.  **Sustentación:** presentar la aplicación, demostrar su
+    funcionamiento y justificar las decisiones técnicas y de diseño.
+
+## 5. Entregables obligatorios
+
+El paquete de entrega final debe incluir:
+
+1.  **APK firmado:** archivo instalable y funcional en Android.
+2.  **AAB firmado:** paquete de distribución para Google Play.
+3.  **Documentación técnica:** README con instalación, configuración y
+    compilación.
+4.  **Evidencias de pruebas:** capturas, dispositivo utilizado y
+    resultados de validación.
+5.  **Sustentación:** demostración funcional y justificación de
+    arquitectura y diseño.
+6.  **Repositorio actualizado:** código fuente organizado, sin archivos
+    temporales ni secretos.
+
+## 6. Rúbrica de evaluación
+
+Se propone una evaluación sobre 5,0 puntos.
+
+  Criterio                                          Valor
+  --------------------------------------------- ---------
+  Configuración y compilación APK/AAB                 1,0
+  Instalación y pruebas en dispositivo físico         1,0
+  Permisos, seguridad y accesibilidad                 1,0
+  Documentación técnica y evidencias                  1,0
+  Sustentación de diseño y arquitectura               1,0
+  **Total**                                       **5,0**
+
+### Criterios de desempeño
+
+-   **Excelente:** entrega completa, aplicación funcional, pruebas
+    verificables y justificación técnica sólida.
+-   **Aceptable:** entrega funcional con documentación o pruebas
+    parcialmente desarrolladas.
+-   **Insuficiente:** compilación incompleta, ausencia de pruebas
+    físicas o sustentación débil.
+-   **No entrega:** no presenta los artefactos o evidencias solicitados.
+
+## 7. Distribución de la sesión
+
+**Duración propuesta: 120 minutos.**
+
+  Actividad                                       Tiempo
+  ---------------------------------------- -------------
+  Auditoría y preparación del proyecto            15 min
+  Configuración de producción y firma             20 min
+  Generación de APK y AAB                         20 min
+  Instalación y pruebas físicas                   25 min
+  Accesibilidad y revisión de permisos            15 min
+  Documentación y preparación de entrega          10 min
+  Sustentación y cierre                           15 min
+  **Total**                                  **120 min**
+
+## 8. Recursos y documentación
+
+-   [Flutter -- Build and release Android
+    apps](https://docs.flutter.dev/deployment/android).
+-   [Android -- App
+    signing](https://developer.android.com/studio/publish/app-signing).
+-   [Android -- Android App
+    Bundle](https://developer.android.com/guide/app-bundle).
+-   [Flutter --
+    Accessibility](https://docs.flutter.dev/ui/accessibility).
+-   [Android --
+    Accessibility](https://developer.android.com/guide/topics/ui/accessibility).
+-   [Android -- Testing
+    apps](https://developer.android.com/studio/test).
+
+## 9. Reflexión final
+
+La compilación no representa el final del desarrollo de una aplicación
+móvil. Una aplicación profesional debe ser instalable, verificable,
+accesible, segura y estar acompañada de documentación que permita
+comprender su funcionamiento.
+
+La última clase busca que el estudiante demuestre que puede llevar un
+proyecto desde su entorno de desarrollo hasta una entrega técnica
+justificable, reproduciendo las prácticas de validación y distribución
+utilizadas en procesos reales de desarrollo de software.
+
+------------------------------------------------------------------------
+
+**Recomendación académica:** esta ampliación convierte la Clase 16 en
+una evaluación integradora del curso. No se evalúa únicamente si el
+estudiante consigue generar un APK, sino si puede demostrar que
+construyó un producto funcional, explicar cómo está desarrollado,
+validar su calidad y entregar un proyecto técnicamente organizado.

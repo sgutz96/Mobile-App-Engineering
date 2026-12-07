@@ -1,393 +1,319 @@
-# Clase 10: Listas Eficientes (`ListView.builder` / `GridView.builder`), Búsqueda y Datos desde JSON
+# Clase 10: Listas y builders
 
-En esta clase el catálogo se prepara para colecciones extensas mediante listas y cuadrículas que construyen elementos bajo demanda. También se cargan películas desde JSON y se integran búsqueda, filtros, estados vacíos y manejo de datos inválidos.
-
-## Contenido
-
-- [Objetivo](#objetivo)
-- [Tarea](#tarea)
-- [Fundamentos UX/UI](#fundamentos-uxui)
-- [Rúbrica de evaluación](#rúbrica-de-evaluación)
-- [Dinámica de clase](#dinámica-de-clase)
-- [Fundamentos teóricos](#fundamentos-teóricos)
-- [Guía paso a paso](#guía-paso-a-paso)
-- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
-- [Checklist y solución de errores](#checklist-y-solución-de-errores)
-- [Recursos y documentación](#recursos-y-documentación)
-- [Ejemplos en la industria](#ejemplos-en-la-industria)
-- [Reflexión final](#reflexión-final)
+En esta clase se construye un explorador de información dinámico: los datos viven en un JSON local, se muestran con `ListView.builder` y `GridView.builder`, y la persona usuaria puede buscar, filtrar y ordenar, con estados vacíos y de error bien resueltos.
 
 ## Objetivo
 
-Escalar el catálogo para que maneje **colecciones extensas y datos externos estructurados en JSON** sin sacrificar fluidez visual ni claridad arquitectónica. Se trabajan `ListView.builder`, `ListView.separated`, `GridView.builder`, `SliverList` / `SliverGrid` (vía `CustomScrollView`), **búsqueda reactiva con filtros combinables** y **decodificación segura de JSON** (`jsonDecode` + `Pelicula.fromMap`) conectada con el flujo desde la lista hasta el detalle de cada elemento.
+Trabajar colecciones extensas sin sacrificar fluidez ni claridad arquitectónica:
 
-Desde los pilares del curso, la sesión enfatiza **Clean Code** (separar el parseo de JSON y la lógica de filtrado de los widgets), **UX/UI** (scroll fluido a $60\text{–}120\text{ FPS}$, retroalimentación de búsqueda, estados vacío y de error de datos), **Desarrollo con Flutter** (construcción perezosa bajo demanda) y **Evaluación de app** (medición de elementos construidos en pantalla, resiliencia ante JSON malformado o vacío y pruebas sobre búsqueda/parseo).
+- Cargar listas desde un **JSON local** con decodificación segura (`jsonDecode` + `fromMap`).
+- Mantener la **construcción bajo demanda** con `ListView.builder` (o `.separated`) y `GridView.builder`.
+- Incorporar **búsqueda y filtros** combinables.
+- Resolver **estados vacíos y sin resultados**.
+- Introducir **ordenamiento** (nombre, tiempo, calificación).
 
-### Cambio pedagógico
+**Entregable:** un explorador de información dinámico (ejercicio asignado: `explorador_recetas`).
 
-La colección debe permitir explorar información, no solo mostrar tarjetas. Además del catálogo de películas, puede trabajarse el archivo JSON de cartas o actividades del juego social. La interfaz debe diferenciar carga inicial, búsqueda activa, resultados y lista vacía.
+> **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x). No se usa API remota ni se continúa el proyecto de clases anteriores.
 
-### Ejercicio asignado: Explorador de recetas
+## Ejercicio asignado: Explorador de recetas
 
-Esta clase empieza desde cero con `flutter create explorador_recetas`. Carga al menos 10 recetas desde JSON local y usa `.builder`, búsqueda, filtros y estados vacío/error. No continúes el panel de equipo ni uses una API remota.
+Crea desde cero `flutter create explorador_recetas`. Carga **al menos 10 recetas** desde `assets/data/recetas.json` y construye una pantalla con vista de lista y vista de cuadrícula, ambas con navegación a un detalle.
 
-> **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x) y paquete `provider` heredado de la Clase 09.
+### Requisitos obligatorios
 
-## Tarea
+1. **JSON local:** archivo válido con al menos 10 elementos, declarado en `pubspec.yaml`, decodificado con `jsonDecode` y `Receta.fromMap`, tolerante a campos faltantes o con tipo inesperado.
+2. **Builders:** `ListView.builder` o `ListView.separated` en la vista de lista y `GridView.builder` en la vista de cuadrícula (o `CustomScrollView` con slivers). Ambas navegan al detalle.
+3. **Búsqueda y filtros:** campo de búsqueda (nombre o categoría) con botón de limpiar, combinable con un filtro (categoría o *Favoritas*).
+4. **Ordenamiento:** al menos tres criterios (por ejemplo nombre A-Z, tiempo de preparación, calificación) que se combinen con la búsqueda y los filtros.
+5. **Estados:** carga inicial, error de datos, lista vacía y **sin resultados** (con acción para restablecer filtros).
+6. **Clean Code:** carga de JSON en `lib/data/repositorio_recetas.dart`; búsqueda, filtrado y ordenamiento en `lib/logica/` como funciones puras; `TextEditingController` liberado en `dispose()`.
+7. **README y evidencias:** tabla de comportamiento de scroll, casos de prueba (búsqueda, orden, JSON vacío o corrupto) y análisis UX/UI. Capturas en `docs/`: `lista-builder.png`, `busqueda-activa.png`, `sin-resultados.png`.
+8. **Git:** mínimo 3 commits semánticos, sin `build/` ni `.dart_tool/`, y `flutter analyze` sin errores.
 
-### De la Lista al Detalle
-
-Crea desde cero un proyecto llamado `explorador_recetas`. Usa un JSON local propio, construye listas y cuadrículas bajo demanda y añade búsqueda, filtros y navegación al detalle sin continuar el panel de equipo.
-
-### Requisitos obligatorios del entregable
-
-1. **Fuente de datos JSON (`assets/data/peliculas.json`):** Crear un archivo JSON válido con al menos 10 películas, declararlo en `pubspec.yaml` dentro de `flutter.assets` y cargar/decodificarlo con `dart:convert` (`jsonDecode`) y `Pelicula.fromMap`, manejando campos faltantes o tipos inesperados sin romper la aplicación.
-
-2. **Listas y cuadrículas perezosas (`.builder` / `.separated`):** Reemplazar el renderizado ansioso de listas/cuadrículas por `ListView.builder` / `ListView.separated` en la vista detallada y `GridView.builder` en la vista compacta (o `CustomScrollView` con slivers), garantizando scroll fluido y navegación al detalle de cada ítem.
-
-3. **Búsqueda y filtrado en el catálogo:** Incorporar un campo de búsqueda (por título, género o año) con botón para limpiar el texto, combinable con el filtro *"Favoritas"* y el ordenamiento de la Clase 07, mostrando un **estado vacío específico** cuando la consulta no arroje coincidencias.
-
-4. **Separación de responsabilidades (Clean Code):** Ubicar la carga y decodificación de JSON en una clase o servicio dedicado (por ejemplo, `lib/data/repositorio_peliculas.dart`) y mantener la lógica de búsqueda/filtrado fuera de `build()`.
-
-5. **Evaluación de rendimiento y resiliencia:** Incluir en el `README.md` del proyecto una tabla con los **tiempos/comportamiento de scroll**, **casos de prueba de búsqueda y JSON corrupto/vacío** y el **análisis UX/UI** de la búsqueda.
-
-6. **Git y evidencias:** Mínimo **3 commits semánticos**, repositorio limpio (sin `build/` ni `.dart_tool/`, `flutter analyze` sin errores) y capturas en `docs/`: `lista-builder.png`, `busqueda-activa.png` y `json-sin-resultados.png`.
-
-> **Alcance de la sesión:** En esta clase se carga el catálogo desde JSON local y se habilita la búsqueda en el flujo de lista a detalle. La integración con servicios remotos asincrónicos (`FutureBuilder` / `StreamBuilder`) y estados de carga en red se profundiza en la **Clase 12**, y la persistencia de favoritos/votos en **Clase 13**.
+> **Alcance:** los favoritos de esta clase viven solo en memoria (un `Set<int>` en el estado). Los servicios remotos asincrónicos (`FutureBuilder` / `StreamBuilder`) se ven en la Clase 12 y la persistencia en la Clase 13.
 
 ## Fundamentos UX/UI
 
-Para una lista extensa, rendimiento y orientación son parte de la experiencia:
-
-- **Fluidez:** construye los elementos bajo demanda para que el desplazamiento siga respondiendo al crecer el catálogo.
-- **Feedback de búsqueda:** deja claro qué consulta está activa y permite limpiarla con facilidad.
-- **Estados completos:** diferencia carga, error de datos, consulta sin resultados y lista disponible.
-- **Contenido resiliente:** valida JSON externo para que campos inesperados no interrumpan la navegación.
-- **Continuidad:** conserva filtros y acceso al detalle de cada elemento, también al cambiar entre lista y cuadrícula.
+- **Fluidez:** construir bajo demanda mantiene el scroll ágil aunque el catálogo crezca.
+- **Feedback de búsqueda:** la consulta activa y el conteo de resultados deben ser visibles, y limpiar debe tomar un toque.
+- **Estados completos:** distinguir carga, error de datos, lista vacía y consulta sin resultados.
+- **Contenido resiliente:** un campo inesperado en el JSON no debe interrumpir la navegación.
+- **Continuidad:** los filtros y el orden se conservan al cambiar entre lista y cuadrícula.
 
 ## Rúbrica de evaluación
 
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje | 
-| ----- | ----- | ----- | ----- | ----- | ----- | 
-| **1. Carga y decodificación JSON** | `assets/data/peliculas.json` registrado en `pubspec.yaml`, decodificado con `jsonDecode` y `Pelicula.fromMap` con manejo seguro de nulos/tipos y errores. | Carga el JSON, pero falla ante campos faltantes o mezcla el parseo directamente dentro de widgets. | Mantiene la lista hardcodeada o lanza excepciones no controladas al leer el JSON. | No implementa carga desde JSON. | **/ 1.0** | 
-| **2. Uso de `.builder` / `.separated`** | `ListView.separated` / `ListView.builder` y `GridView.builder` (o slivers) implementados correctamente; navegación al detalle funcional en todas las vistas. | Usa `.builder` en una vista y deja `Wrap`/lista completa en otra, o presenta problemas de scroll/restricciones. | Renderiza colecciones grandes con `Column` o `ListView(children: ...)` sin construcción bajo demanda. | No implementa listas dinámicas. | **/ 1.0** | 
-| **3. Búsqueda y UX/UI** | Búsqueda reactiva con botón de limpiar, combinación con filtros existentes, estado vacío informativo y sin desbordamientos en tema claro/oscuro. | Busca solo por título sin limpiar rápido o carece de estado vacío específico al no haber resultados. | La búsqueda rompe el layout o no filtra correctamente. | No implementa búsqueda. | **/ 1.0** | 
-| **4. Clean Code y modularidad** | Servicio de datos separado, lógica de búsqueda limpia, `TextEditingController` liberado en `dispose()` y `flutter analyze` sin errores. | Código funcional pero con lógica de búsqueda/JSON mezclada en `build` o sin `dispose()` del controlador. | Código duplicado o desordenado que dificulta su lectura y prueba. | No cumple criterios básicos de Clean Code. | **/ 1.0** | 
-| **5. Evaluación, Git y evidencias** | $\ge 3$ commits semánticos, 3 capturas en `docs/`, pruebas de búsqueda/JSON documentadas y análisis UX/UI completo en el README. | Commits genéricos o falta una captura/prueba documentada. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** | 
+| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) |
+| --- | --- | --- | --- | --- |
+| **1. JSON local** | Asset registrado, `jsonDecode` + `fromMap` con manejo seguro de nulos, tipos y errores. | Carga el JSON pero falla con campos faltantes o parsea dentro de widgets. | Lista hardcodeada o excepciones sin controlar. | No usa JSON. |
+| **2. Builders** | `ListView.builder`/`.separated` y `GridView.builder` correctos, con detalle funcional en ambas. | `.builder` en una vista y construcción ansiosa en la otra. | Colecciones con `Column` o `ListView(children: ...)`. | No hay listas dinámicas. |
+| **3. Búsqueda, filtros y orden** | Búsqueda reactiva con limpiar, filtro y al menos 3 órdenes combinables, sin desbordamientos en tema claro u oscuro. | Búsqueda o filtro funcionan pero no se combinan, o hay menos de 3 órdenes. | Rompe el layout o no filtra bien. | No implementa. |
+| **4. Estados vacíos y errores** | Cuatro estados diferenciados con mensaje claro y acción de recuperación. | Solo vacío genérico, sin acción de salida. | Pantalla en blanco o excepción visible. | No implementa. |
+| **5. Clean Code, Git y evidencias** | Servicio y lógica separados, `dispose()`, analyze limpio, 3+ commits semánticos, 3 capturas y README completo. | Lógica mezclada en `build`, commits genéricos o falta una evidencia. | Sin historial Git o incluye `build/`. | No entrega enlace. |
 
-## Dinámica de clase
+## Dinámica de clase (120 minutos)
 
-### "El Mapa de tu App"
-
-* **Duración sugerida:** 120 minutos
-
-* **Modalidad:** Demostración guiada + laboratorio práctico + auditoría de rendimiento y datos en aula
-
-### Cronograma de la sesión
-
-1. **Bloque 1: Calentamiento — ¿Qué pasa con 500 tarjetas en un `ListView(children: ...)`? (15 min)**
-
-   * Comparación en **el mapa de la app** entre construir todos los widgets de golpe frente a construir solo los visibles en el viewport (`itemBuilder`).
-
-2. **Bloque 2: Constructores `builder`, `separated` y `GridView.builder` (25 min)**
-
-   * Anatomía de `itemCount` e `itemBuilder`, separadores con `ListView.separated`, cuadrículas adaptativas con `SliverGridDelegateWithMaxCrossAxisExtent` o `FixedCrossAxisCount` y cuidados de *layout* (`shrinkWrap`, `Expanded`, `SliverFillRemaining`).
-
-3. **Bloque 3: Laboratorio guiado — JSON local y repositorio de datos (30 min)**
-
-   * Estructura de `assets/data/peliculas.json`, registro en `pubspec.yaml`, uso de `jsonDecode` + `Pelicula.fromMap` y validación defensiva ante datos incompletos.
-
-4. **Bloque 4: Reto práctico — Barra de búsqueda, filtros combinados y estado vacío (30 min)**
-
-   * *Checkpoint en aula:* escribir un término en el buscador, verificar coincidencias parciales insensibles a mayúsculas, limpiar la búsqueda y comprobar el estado vacío cuando no hay coincidencias.
-
-5. **Bloque 5: Evaluación de casos borde y rendimiento (15 min)**
-
-   * Simulación de JSON vacío o con campos corruptos, prueba de desplazamiento rápido y revisión de *warnings* en consola.
-
-6. **Bloque 6: Análisis estático, Git y cierre (5 min)**
-
-   * Ejecución de `flutter analyze`, registro de commits semánticos y revisión del checklist.
+1. **Calentamiento (15 min):** ¿qué pasa con 500 tarjetas en un `ListView(children: ...)`? Comparar construcción ansiosa y perezosa.
+2. **Builders y cuadrículas (25 min):** `itemCount`, `itemBuilder`, `separatorBuilder`, `SliverGridDelegateWithMaxCrossAxisExtent` y cuidados de layout (`Expanded`, `shrinkWrap`).
+3. **Laboratorio JSON (25 min):** estructura del archivo, registro en `pubspec.yaml`, repositorio y `fromMap` defensivo.
+4. **Reto: búsqueda, filtros y orden (30 min):** buscador con limpiar, combinación con filtros y menú de ordenamiento. *Checkpoint:* probar mayúsculas, texto inexistente y cambio de orden.
+5. **Casos borde (20 min):** JSON vacío, campos corruptos, scroll rápido y revisión de *warnings*.
+6. **Cierre (5 min):** `flutter analyze`, commits y checklist.
 
 ## Fundamentos teóricos
 
-### 1. Construcción perezosa (*Lazy*) vs. construcción ansiosa (*Eager*)
+### 1. Construcción perezosa vs. ansiosa
 
-Cuando renderizas una colección con `Column(children: [...])` o `ListView(children: [...])`, Flutter instancia **todos** los widgets hijos de inmediato, incluso los que están fuera de la pantalla. Si el catálogo crece a cientos de elementos, el tiempo de inicio y el consumo de memoria aumentan antes de que el usuario desplace un solo píxel.
+`Column(children: [...])` y `ListView(children: [...])` instancian **todos** los hijos de inmediato. Los constructores `.builder` y `.separated` llaman a `itemBuilder` solo para los elementos cercanos al área visible.
 
-Los constructores **`.builder`** y **`.separated`** invocan `itemBuilder` **bajo demanda**, únicamente para los elementos cercanos al área visible (*viewport*) y reciclando o destruyendo los que quedan lejos al hacer scroll.
+| Constructor | Cuándo usarlo |
+| --- | --- |
+| `ListView.builder` | Listas extensas o de longitud dinámica |
+| `ListView.separated` | Listas con divisores entre elementos |
+| `GridView.builder` | Cuadrículas de tarjetas o imágenes |
+| `CustomScrollView` + slivers | Cabeceras colapsables o bloques mixtos con un solo scroll |
 
-| Constructor | Cuándo conviene usarlo | Ventaja principal | 
-| ----- | ----- | ----- | 
-| `ListView.builder` | Listas extensas o de longitud dinámica en un eje | Crea ítems solo bajo demanda conforme avanza el scroll | 
-| `ListView.separated` | Listas con divisores o separadores entre elementos | Inserta `separatorBuilder` solo entre ítems adyacentes (no tras el último) | 
-| `GridView.builder` | Catálogos en cuadrícula (pósters, tarjetas compactas) | Combina construcción perezosa con distribución en columnas mediante `gridDelegate` | 
-| `CustomScrollView` + `Sliver*` | Pantallas con cabecera colapsable, bloques mixtos o scroll unificado | Coordina múltiples secciones desplazables dentro de un único *viewport* | 
+Para cuadrículas, `SliverGridDelegateWithMaxCrossAxisExtent` calcula las columnas según el ancho disponible y `SliverGridDelegateWithFixedCrossAxisCount` fija un número exacto.
 
-### 2. Anatomía de `ListView.builder` y `GridView.builder`
+> **Regla de layout:** un `ListView` o `GridView` necesita altura acotada. Dentro de una `Column`, envuélvelo en `Expanded`.
 
-```
-ListView.separated(
-  padding: const EdgeInsets.all(16),
-  itemCount: elementos.length,
-  separatorBuilder: (context, index) => const SizedBox(height: 12),
-  itemBuilder: (context, index) {
-    final pelicula = elementos[index];
-    return TarjetaPelicula(
-      pelicula: pelicula,
-      onTap: () => abrirDetalle(context, pelicula),
-    );
-  },
-)
+### 2. JSON seguro
 
-```
+Valida el tipo devuelto por `jsonDecode` antes de castear, usa valores por defecto con `??` y mantén `rootBundle` y `jsonDecode` fuera de los widgets.
 
-Para cuadrículas en `GridView.builder`, `gridDelegate` define cómo se reparten las columnas:
+### 3. Búsqueda, filtros y orden como lógica pura
 
-* **`SliverGridDelegateWithMaxCrossAxisExtent`:** Calcula automáticamente cuántas columnas caben según `maxCrossAxisExtent` y el ancho disponible, adaptándose de forma natural a teléfonos y tabletas.
+Una función que recibe la lista original y los criterios, y devuelve la lista visible, es fácil de probar y evita lógica dentro de `build()`. El orden de aplicación recomendado es: **filtrar, buscar y luego ordenar**.
 
-* **`SliverGridDelegateWithFixedCrossAxisCount`:** Fija el número exacto de columnas (`crossAxisCount`) y controla proporciones con `childAspectRatio` o `mainAxisExtent`.
+### 4. UX de la búsqueda
 
-> **Regla de layout en Flutter:** Un `ListView` o `GridView` necesita **restricciones de tamaño acotadas** en su eje principal. Si va dentro de una `Column`, envuélvelo en `Expanded` (o usa `shrinkWrap: true` solo cuando la lista sea corta y esté dentro de un contenedor desplazable, evitando anidar listas grandes).
-
-### 3. Lectura y decodificación segura de JSON en Dart
-
-Un archivo `.json` en `assets/` es texto plano hasta que se decodifica. El flujo estándar en Dart combina `rootBundle.loadString` (o carga previa/servicio), `jsonDecode` de `dart:convert` y el constructor `factory Pelicula.fromMap(...)`:
-
-```
-import 'dart:convert';
-import 'package:flutter/services.dart' show rootBundle;
-import '../models/pelicula.dart';
-
-Future<List<Pelicula>> cargarCatalogoDesdeAsset(String rutaAsset) async {
-  final textoJson = await rootBundle.loadString(rutaAsset);
-  final decodificado = jsonDecode(textoJson);
-
-  if (decodificado is! List) {
-    throw const FormatException('El JSON raíz debe ser una lista de películas');
-  }
-
-  final resultado = <Pelicula>[];
-  for (final item in decodificado) {
-    if (item is Map<String, dynamic>) {
-      resultado.add(Pelicula.fromMap(item));
-    }
-  }
-  return resultado;
-}
-
-```
-
-#### Buenas prácticas al trabajar con JSON (Clean Code y Evaluación)
-
-* **Validación de estructura:** Comprueba el tipo devuelto por `jsonDecode` antes de castear (`is! List`, `is Map<String, dynamic>`).
-
-* **Valores por defecto (`??`):** Un JSON real puede omitir sinopsis, calificación o imagen; `fromMap` debe asignar valores seguros en lugar de lanzar errores nulos.
-
-* **Separación de capas:** Mantén el acceso a `rootBundle` y `jsonDecode` fuera de los widgets para poder probar y auditar el parseo con facilidad.
-
-### 4. Diseño de búsqueda y experiencia de usuario (UX/UI)
-
-Una búsqueda efectiva en aplicaciones móviles no solo filtra texto: **guía y responde al usuario** en cada instante:
-
-| Principio UX/UI | Qué exige en la búsqueda del catálogo | Beneficio percibido | 
-| ----- | ----- | ----- | 
-| **Visibilidad inmediata** | Mostrar el conteo de resultados o el filtro activo mientras se escribe | El usuario sabe si la búsqueda está restringiendo el catálogo | 
-| **Prevención y recuperación rápida** | Incluir un botón de limpiar (`Icons.clear`) cuando el campo tiene texto | Evita borrar carácter por carácter con el teclado | 
-| **Búsqueda tolerante** | Comparar en minúsculas (`.toLowerCase()`) y recortar espacios (`.trim()`) | Coincide aunque el usuario escriba con mayúsculas o espacios extra | 
-| **Estado vacío útil** | Si no hay coincidencias, mostrar mensaje claro + botón *"Limpiar búsqueda"* | Evita pantallas vacías confusas o callejones sin salida | 
+| Principio | Qué exige | Beneficio |
+| --- | --- | --- |
+| Visibilidad inmediata | Mostrar conteo de resultados y filtros activos | La persona sabe si el catálogo está restringido |
+| Recuperación rápida | Botón de limpiar cuando hay texto | Evita borrar carácter por carácter |
+| Búsqueda tolerante | `.trim()` y `.toLowerCase()` | Coincide con mayúsculas o espacios extra |
+| Estado vacío útil | Mensaje claro y botón *Restablecer filtros* | Sin callejones sin salida |
 
 ## Guía paso a paso
 
-### Paso 1: Preparar el proyecto base
-
-Crea desde cero el proyecto asignado. No copies carpetas ni código de clases anteriores.
+### Paso 1: Crear el proyecto
 
 ```
 flutter create explorador_recetas
 cd explorador_recetas
-flutter pub get
 git init
 git add .
-git commit -m "chore: iniciar proyecto desde base de clase 09"
-
+git commit -m "chore: crear proyecto explorador_recetas"
 ```
 
-### Paso 2: Crear `assets/data/peliculas.json` y registrarlo en `pubspec.yaml`
+### Paso 2: Crear `assets/data/recetas.json` y registrarlo
 
-Crea la carpeta `assets/data/` y agrega `assets/data/peliculas.json` con al menos 10 películas estructuradas como objetos JSON:
+Agrega al menos 10 objetos con esta forma:
 
 ```
 [
   {
     "id": 1,
-    "titulo": "El Viaje de Chihiro",
-    "genero": "Animación",
-    "anio": 2001,
-    "calificacion": 8.6,
-    "imagen": "assets/img/pelicula_1.jpg",
-    "sinopsis": "Una niña queda atrapada en un mundo de espíritus y debe encontrar la forma de liberar a sus padres."
+    "nombre": "Arepas rellenas",
+    "categoria": "Desayuno",
+    "tiempoMin": 30,
+    "calificacion": 4.6,
+    "ingredientes": ["harina de maíz", "queso", "pollo"],
+    "descripcion": "Arepas doradas rellenas de pollo y queso."
   },
   {
     "id": 2,
-    "titulo": "Interestelar",
-    "genero": "Ciencia Ficción",
-    "anio": 2014,
-    "calificacion": 8.7,
-    "imagen": "assets/img/pelicula_2.jpg",
-    "sinopsis": "Un grupo de exploradores viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad."
+    "nombre": "Sancocho de gallina",
+    "categoria": "Almuerzo",
+    "tiempoMin": 120,
+    "calificacion": 4.8,
+    "ingredientes": ["gallina", "plátano", "yuca"],
+    "descripcion": "Sopa tradicional con tubérculos y plátano."
   }
 ]
-
 ```
 
-Registra la carpeta de assets en `pubspec.yaml`:
+Regístralo en `pubspec.yaml`, ejecuta `flutter pub get` y haz commit:
 
 ```
 flutter:
   uses-material-design: true
   assets:
-    - assets/img/
-    - assets/data/peliculas.json
-
+    - assets/data/recetas.json
 ```
 
-Ejecuta `flutter pub get` y guarda el avance:
-
 ```
-git add .
-git commit -m "feat: agregar archivo peliculas.json y registrar assets"
-
+git commit -am "feat: agregar recetas.json y registrar asset"
 ```
 
-### Paso 3: Crear el servicio de carga y decodificación (`lib/data/repositorio_peliculas.dart`)
+### Paso 3: Modelo y repositorio
 
-Crea `lib/data/repositorio_peliculas.dart` para centralizar la lectura del asset, la decodificación JSON y el mapeo seguro hacia `Pelicula`:
+`lib/models/receta.dart` normaliza tipos para que un registro defectuoso no tumbe el catálogo:
+
+```
+class Receta {
+  final int id;
+  final String nombre;
+  final String categoria;
+  final int tiempoMin;
+  final double calificacion;
+  final String descripcion;
+
+  const Receta({
+    required this.id,
+    required this.nombre,
+    required this.categoria,
+    required this.tiempoMin,
+    required this.calificacion,
+    required this.descripcion,
+  });
+
+  factory Receta.fromMap(Map<String, dynamic> m) {
+    return Receta(
+      id: int.tryParse('${m['id']}') ?? 0,
+      nombre: m['nombre']?.toString() ?? 'Sin nombre',
+      categoria: m['categoria']?.toString() ?? 'Otras',
+      tiempoMin: int.tryParse('${m['tiempoMin']}') ?? 0,
+      calificacion: double.tryParse('${m['calificacion']}') ?? 0,
+      descripcion: m['descripcion']?.toString() ?? '',
+    );
+  }
+}
+```
+
+`lib/data/repositorio_recetas.dart` centraliza la lectura y la validación de estructura:
 
 ```
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
-import '../models/pelicula.dart';
+import '../models/receta.dart';
 
-class RepositorioPeliculas {
+class RepositorioRecetas {
   final String rutaAsset;
+  const RepositorioRecetas({this.rutaAsset = 'assets/data/recetas.json'});
 
-  const RepositorioPeliculas({
-    this.rutaAsset = 'assets/data/peliculas.json',
-  });
-
-  Future<List<Pelicula>> obtenerPeliculas() async {
+  Future<List<Receta>> obtenerRecetas() async {
     final contenido = await rootBundle.loadString(rutaAsset);
     final datos = jsonDecode(contenido);
-
     if (datos is! List) {
-      throw const FormatException('Estructura JSON inválida: se esperaba una lista.');
+      throw const FormatException('Se esperaba una lista de recetas.');
     }
-
-    final peliculasCargadas = <Pelicula>[];
-    for (final elemento in datos) {
-      if (elemento is Map<String, dynamic>) {
-        peliculasCargadas.add(Pelicula.fromMap(elemento));
-      }
-    }
-    return peliculasCargadas;
+    return [
+      for (final e in datos)
+        if (e is Map<String, dynamic>) Receta.fromMap(e),
+    ];
   }
 }
-
 ```
 
-> **Consejo de Clean Code:** Si `Pelicula.fromMap` recibe un campo `anio` o `calificacion` con tipos inconsistentes en algún registro de prueba, normaliza esos campos en `Pelicula.fromMap` usando `num` / `int.tryParse` para que un registro defectuoso no tumbe todo el catálogo.
+La pantalla llama al repositorio dentro de `initState` y guarda tres estados: `cargando`, `error` y `recetas`. Si `obtenerRecetas()` lanza una excepción, muestra el estado de error con un botón *Reintentar*.
 
-### Paso 4: Implementar la lógica de búsqueda y filtrado (`lib/logica/busqueda_catalogo.dart`)
+### Paso 4: Lógica de búsqueda, filtro y orden
 
-Crea `lib/logica/busqueda_catalogo.dart` para mantener la regla de búsqueda pura y reutilizable fuera de los widgets:
+`lib/logica/consulta_recetas.dart`:
 
 ```
-import '../models/pelicula.dart';
+import '../models/receta.dart';
 
-/// Filtra películas por consulta de texto (título, género o año)
-/// y opcionalmente restringe al conjunto de IDs favoritos.
-List<Pelicula> buscarPeliculas(
-  List<Pelicula> origen, {
+enum Orden { nombreAZ, tiempoAsc, calificacionDesc }
+
+List<Receta> filtrarYOrdenar(
+  List<Receta> origen, {
   required String consulta,
+  String? categoria,
   required bool soloFavoritas,
-  required Set<int> idsFavoritos,
+  required Set<int> favoritos,
+  required Orden orden,
 }) {
   final termino = consulta.trim().toLowerCase();
 
-  return origen.where((pelicula) {
-    if (soloFavoritas && !idsFavoritos.contains(pelicula.id)) {
-      return false;
-    }
-    if (termino.isEmpty) {
-      return true;
-    }
-    final coincideTitulo = pelicula.titulo.toLowerCase().contains(termino);
-    final coincideGenero = pelicula.genero.toLowerCase().contains(termino);
-    final coincideAnio = pelicula.anio.toString().contains(termino);
-    return coincideTitulo || coincideGenero || coincideAnio;
+  final resultado = origen.where((r) {
+    if (soloFavoritas && !favoritos.contains(r.id)) return false;
+    if (categoria != null && r.categoria != categoria) return false;
+    if (termino.isEmpty) return true;
+    return r.nombre.toLowerCase().contains(termino) ||
+        r.categoria.toLowerCase().contains(termino);
   }).toList();
+
+  switch (orden) {
+    case Orden.nombreAZ:
+      resultado.sort((a, b) => a.nombre.compareTo(b.nombre));
+    case Orden.tiempoAsc:
+      resultado.sort((a, b) => a.tiempoMin.compareTo(b.tiempoMin));
+    case Orden.calificacionDesc:
+      resultado.sort((a, b) => b.calificacion.compareTo(a.calificacion));
+  }
+  return resultado;
 }
-
 ```
-
-Registra el repositorio y la lógica de búsqueda en Git:
 
 ```
 git add .
-git commit -m "feat: agregar repositorio JSON y logica de busqueda filtrable"
-
+git commit -m "feat: agregar repositorio JSON y logica de consulta"
 ```
 
-### Paso 5: Construir la barra de búsqueda y el estado vacío de búsqueda
+### Paso 5: Buscador, orden y estado sin resultados
 
-En la pantalla principal (`lib/screens/home_screen.dart`), declara un `TextEditingController _busquedaController` y una cadena `_consultaBusqueda = ''` dentro de `_HomeScreenState`. Recuerda liberar `_busquedaController.dispose()` en `dispose()`.
+En el `State` de la pantalla declara `_busquedaController`, `_consulta`, `_categoria`, `_soloFavoritas`, `_orden` y `_favoritos`. Libera el controlador en `dispose()`.
 
 ```
-Widget _construirBuscador(BuildContext context) {
+Widget _construirBuscador() {
   return TextField(
     controller: _busquedaController,
     textInputAction: TextInputAction.search,
     decoration: InputDecoration(
-      hintText: 'Buscar por título, género o año...',
+      hintText: 'Buscar por nombre o categoría...',
       prefixIcon: const Icon(Icons.search),
-      suffixIcon: _consultaBusqueda.isEmpty
+      suffixIcon: _consulta.isEmpty
           ? null
           : IconButton(
               tooltip: 'Limpiar búsqueda',
               icon: const Icon(Icons.clear),
               onPressed: () {
                 _busquedaController.clear();
-                setState(() => _consultaBusqueda = '');
+                setState(() => _consulta = '');
               },
             ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
     ),
-    onChanged: (valor) => setState(() => _consultaBusqueda = valor),
+    onChanged: (v) => setState(() => _consulta = v),
   );
 }
 
-Widget _construirSinCoincidencias(BuildContext context) {
-  return Padding(
-    padding: const EdgeInsets.symmetric(vertical: Espacio.xl),
+Widget _construirMenuOrden() {
+  return PopupMenuButton<Orden>(
+    tooltip: 'Ordenar',
+    icon: const Icon(Icons.sort),
+    initialValue: _orden,
+    onSelected: (o) => setState(() => _orden = o),
+    itemBuilder: (_) => const [
+      PopupMenuItem(value: Orden.nombreAZ, child: Text('Nombre A-Z')),
+      PopupMenuItem(value: Orden.tiempoAsc, child: Text('Más rápidas')),
+      PopupMenuItem(value: Orden.calificacionDesc, child: Text('Mejor calificadas')),
+    ],
+  );
+}
+
+Widget _construirSinResultados() {
+  return Center(
     child: Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         const Icon(Icons.search_off, size: 64),
-        const SizedBox(height: Espacio.m),
+        const SizedBox(height: 12),
         Text(
-          _consultaBusqueda.isEmpty
-              ? 'No hay películas que cumplan con los filtros activos.'
-              : 'No se encontraron resultados para "$_consultaBusqueda".',
+          _consulta.isEmpty
+              ? 'Ninguna receta cumple los filtros activos.'
+              : 'Sin resultados para "$_consulta".',
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: Espacio.m),
+        const SizedBox(height: 12),
         OutlinedButton(
           onPressed: () {
             _busquedaController.clear();
             setState(() {
-              _consultaBusqueda = '';
+              _consulta = '';
+              _categoria = null;
               _soloFavoritas = false;
             });
           },
@@ -397,173 +323,128 @@ Widget _construirSinCoincidencias(BuildContext context) {
     ),
   );
 }
-
 ```
 
-### Paso 6: Migrar a `ListView.separated` y `GridView.builder`
+Muestra encima de la colección un texto con el conteo, por ejemplo `8 recetas · Orden: Más rápidas`, para que el filtro activo sea visible.
 
-Reemplaza las colecciones renderizadas de forma ansiosa por constructores perezosos conectando cada ítem con `abrirDetalle(context, pelicula)`:
+### Paso 6: Lista y cuadrícula con builders
+
+Calcula `visibles` una sola vez por construcción llamando a la función pura `filtrarYOrdenar`. Si `visibles` está vacía, muestra `_construirSinResultados()`; si no, la vista elegida.
 
 ```
-Widget _construirListaDetallada(List<Pelicula> elementos) {
+Widget _construirLista(List<Receta> items) {
   return ListView.separated(
-    itemCount: elementos.length,
-    separatorBuilder: (_, __) => const SizedBox(height: Espacio.m),
-    itemBuilder: (context, index) {
-      final pelicula = elementos[index];
-      return _construirTarjeta(context, pelicula);
-    },
+    padding: const EdgeInsets.all(16),
+    itemCount: items.length,
+    separatorBuilder: (_, __) => const SizedBox(height: 12),
+    itemBuilder: (context, i) => _construirTarjeta(context, items[i]),
   );
 }
 
-Widget _construirCuadriculaCompacta(List<Pelicula> elementos) {
+Widget _construirCuadricula(List<Receta> items) {
   return GridView.builder(
-    itemCount: elementos.length,
+    padding: const EdgeInsets.all(16),
+    itemCount: items.length,
     gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
       maxCrossAxisExtent: 220,
-      mainAxisSpacing: Espacio.m,
-      crossAxisSpacing: Espacio.m,
-      childAspectRatio: 2 / 3,
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      childAspectRatio: 3 / 4,
     ),
-    itemBuilder: (context, index) {
-      final pelicula = elementos[index];
-      return _construirCompacta(context, pelicula);
-    },
+    itemBuilder: (context, i) => _construirCompacta(context, items[i]),
   );
 }
-
 ```
 
-> **Cuidado con el scroll anidado:** Si toda la pantalla ya se desplaza con un único `SingleChildScrollView` o `CustomScrollView`, evita colocar un `ListView` sin altura acotada adentro; usa `Expanded` cuando el constructor viva dentro de una `Column`, o emplea `SliverList` / `SliverGrid` dentro de un `CustomScrollView`.
-
-Registra la búsqueda y los constructores `.builder` en Git:
+Colócalos dentro de `Expanded` si viven en una `Column`, y conecta cada tarjeta con `Navigator.push` hacia la pantalla de detalle.
 
 ```
 git add .
-git commit -m "feat: integrar busqueda reactiva y vistas con ListView y GridView builder"
-
+git commit -m "feat: integrar busqueda, filtros, orden y vistas builder"
 ```
 
-### Paso 7: Evaluar búsqueda, JSON y rendimiento
+### Paso 7: Evaluar
 
-Ejecuta estas verificaciones antes de tomar las evidencias:
+| Escenario | Resultado esperado |
+| --- | --- |
+| Escribir parte de un nombre en mayúsculas | Filtra en vivo sin distinguir mayúsculas |
+| Pulsar limpiar | Vacía el campo y restaura la lista |
+| Buscar `zzzz` | Muestra el estado sin resultados con *Restablecer filtros* |
+| Cambiar el orden con una búsqueda activa | La lista filtrada se reordena sin perder el filtro |
+| Combinar categoría, *Favoritas* y búsqueda | Se aplican los tres criterios a la vez |
+| Cambiar entre lista y cuadrícula | Se conservan búsqueda, filtros y orden |
+| Dejar el JSON vacío (`[]`) | Muestra el estado de lista vacía, sin excepción |
+| Dañar el JSON (coma de más) | Muestra el estado de error con *Reintentar* |
+| Quitar un campo opcional de un registro | Se usan valores por defecto y la app no se cae |
+| Scroll rápido | Sin `RenderFlex overflow` ni *warnings* en consola |
 
-| Escenario de prueba | Resultado esperado | Eje evaluado | 
-| ----- | ----- | ----- | 
-| Escribir parte de un título o género en el buscador | Filtra en tiempo real sin distinguir mayúsculas/minúsculas | UX/UI (respuesta inmediata) | 
-| Pulsar el botón de limpiar (`X`) en el buscador | Vacía el campo y restaura la lista correspondiente | UX/UI (recuperación rápida) | 
-| Buscar un texto inexistente (ej. `"zzzz"`) | Muestra `_construirSinCoincidencias` con botón *"Restablecer filtros"* | UX/UI (estado vacío útil) | 
-| Tocar una película en vista detallada, compacta o búsqueda | Abre `DetalleScreen` conservando favoritos y votos del `Provider` | Flutter (flujo lista $\rightarrow$ detalle) | 
-| Alterar temporalmente un campo opcional en `peliculas.json` | La app parsea sin crashear aplicando valores por defecto | Evaluación (resiliencia de datos) | 
-| Desplazar rápidamente el catálogo con scroll | Fluidez constante sin desbordamientos (`RenderFlex overflow`) | Clean Code y UX/UI | 
+### Paso 8: Documentar y publicar
 
-### Paso 8: Documentar evidencias y subir a GitHub
-
-Guarda las capturas `docs/lista-builder.png`, `docs/busqueda-activa.png` y `docs/json-sin-resultados.png`, corre `flutter analyze` y agrega estas secciones al `README.md` de tu repositorio:
+Guarda las capturas en `docs/`, ejecuta `flutter analyze` y agrega al `README.md`:
 
 ```
-### Evaluación de listas, búsqueda y JSON
-| Aspecto evaluado | Comportamiento observado | Mejora o hallazgo |
+### Evaluación de listas, búsqueda, orden y JSON
+| Aspecto | Comportamiento observado | Hallazgo o mejora |
 | :--- | :--- | :--- |
-| Construcción perezosa (`.builder` / `.separated`) | ... | ... |
-| Búsqueda + filtro *"Favoritas"* | ... | ... |
-| Resiliencia ante JSON incompleto o sin resultados | ... | ... |
+| Construcción perezosa | ... | ... |
+| Búsqueda + filtros + orden | ... | ... |
+| JSON vacío o corrupto | ... | ... |
 
-### Análisis UX/UI de la búsqueda
-| Interacción | Respuesta del sistema | Retroalimentación | Qué pasaría si faltara |
-| :--- | :--- | :--- | :--- |
-| Escribir término de búsqueda | Filtra coincidencias en vivo | Lista actualizada + conteo visible | El usuario no sabría si el filtro actúa |
-| Pulsar limpiar (`X`) | Borra texto y restaura vista | Campo limpio al instante | Borrado manual lento en móvil |
-| Sin coincidencias | Muestra estado vacío con acción | Mensaje claro + *"Restablecer filtros"* | Pantalla vacía sin guía de salida |
-
+### Análisis UX/UI
+| Interacción | Respuesta del sistema | Qué pasaría si faltara |
+| :--- | :--- | :--- |
+| Escribir una consulta | Filtra en vivo y muestra conteo | No se sabría si el filtro actúa |
+| Limpiar | Restaura la vista al instante | Borrado manual lento |
+| Sin resultados | Mensaje y acción de restablecer | Pantalla vacía sin salida |
+| Cambiar orden | Reordena y muestra el criterio activo | Orden invisible y confuso |
 ```
 
 ```
 flutter analyze
 git add .
-git commit -m "docs: agregar evaluacion de listas, busqueda, JSON y capturas"
+git commit -m "docs: agregar evaluacion y capturas"
 git branch -M main
-git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
+git remote add origin https://github.com/TU_USUARIO/explorador_recetas.git
 git push -u origin main
-
 ```
 
-## Alternativas y retos opcionales
+## Retos opcionales
 
-### Ejemplo de referencia
+1. **Debounce:** retrasa la búsqueda unos 300 ms mientras se teclea.
+2. **Chips de categoría** junto al buscador, combinables con el texto.
+3. **Pruebas unitarias** en `test/consulta_recetas_test.dart` para `filtrarYOrdenar` y `Receta.fromMap` con datos faltantes.
+4. **`CustomScrollView`** con `SliverAppBar`, `SliverList` y `SliverGrid`.
+5. **`SearchAnchor`** de Material 3 como alternativa al `TextField`.
+6. **`Isolate.run()`** para decodificar JSON muy grandes fuera del hilo principal.
 
-En **CineMóvil**, migrar a JSON y constructores `.builder` prepara el catálogo para crecer sin reescribir la interfaz:
+## Checklist y errores frecuentes
 
-* **Catálogo desacoplado:** `assets/data/peliculas.json` alimenta a `RepositorioPeliculas`, que entrega instancias tipadas de `Pelicula` mediante `Pelicula.fromMap`.
+- [ ] `recetas.json` tiene 10 o más elementos y está en `pubspec.yaml`.
+- [ ] La carga y el parseo están en `RepositorioRecetas`, no en widgets.
+- [ ] Lista con `.builder`/`.separated` y cuadrícula con `GridView.builder`, ambas con detalle.
+- [ ] Búsqueda con limpiar, filtro, 3 órdenes y estado sin resultados.
+- [ ] Estados de carga, error, vacío y sin resultados diferenciados.
+- [ ] `_busquedaController.dispose()` y `flutter analyze` sin errores.
+- [ ] 3 capturas, README con análisis y 3 o más commits semánticos.
 
-* **Exploración fluida:** La vista detallada usa `ListView.separated` y la vista compacta usa `GridView.builder`, permitiendo buscar por título, género o año y abrir directamente el detalle de cualquier película.
+| Error | Causa y solución |
+| --- | --- |
+| `Unable to load asset` | Falta declarar el asset en `pubspec.yaml` o hacer `flutter pub get` y *hot restart*. |
+| `FormatException` en `jsonDecode` | JSON inválido (comas colgantes o comillas simples). Valídalo antes de ejecutar. |
+| `Vertical viewport was given unbounded height` | `ListView` o `GridView` dentro de `Column` sin `Expanded`. |
+| Controlador usado tras `dispose()` | No accedas a `_busquedaController` después de desmontar el widget. |
+| El orden no cambia | Ordenaste la lista original; ordena la copia filtrada y llama a `setState`. |
+| No se limpia al restablecer | Haz `_busquedaController.clear()` y reinicia `_consulta` dentro de `setState`. |
 
-### Otras alternativas técnicas
+## Recursos
 
-1. **`SearchDelegate` / `SearchAnchor`:** Componentes nativos de Material 3 para experiencias de búsqueda dedicadas o con barra expandible.
-
-2. **`CustomScrollView` con `SliverAppBar`, `SliverList` y `SliverGrid`:** Ideal cuando se desea combinar un encabezado que se oculta al hacer scroll con listas o cuadrículas perezosas en una sola superficie desplazable.
-
-3. **`compute()` / `Isolate.run()`:** Útil cuando el archivo JSON es muy grande y decodificarlo en el hilo principal podría retrasar fotogramas.
-
-4. **Pruebas unitarias sobre `buscarPeliculas` y `Pelicula.fromMap`:** Verificar con `flutter_test` la búsqueda insensible a mayúsculas, la combinación con favoritas y la tolerancia a campos ausentes en mapas JSON.
-
-### Retos opcionales
-
-1. **Búsqueda con *debounce*:** Retrasa ligeramente la ejecución de la búsqueda mientras el usuario teclea rápido para evitar cálculos redundantes.
-
-2. **Chips de género rápidos:** Agrega chips horizontales junto al buscador para filtrar por género con un toque y combinarlos con el texto ingresado.
-
-3. **Pruebas automatizadas de búsqueda y JSON:** Escribe tests unitarios en `test/busqueda_json_test.dart` cubriendo coincidencias parciales, lista vacía y `fromMap` con datos faltantes.
-
-4. **Migración a `CustomScrollView`:** Reemplaza el contenedor principal por un `CustomScrollView` usando `SliverToBoxAdapter` y `SliverList` / `SliverGrid`.
-
-## Checklist y solución de errores
-
-### Checklist antes de entregar
-
-* \[ \] `assets/data/peliculas.json` existe, tiene al menos 10 películas y está declarado en `pubspec.yaml`.
-
-* \[ \] `RepositorioPeliculas` decodifica con `jsonDecode` y `Pelicula.fromMap` sin mezclar lógica en los widgets.
-
-* \[ \] Se utilizan `ListView.builder` / `ListView.separated` y `GridView.builder` (o slivers) con navegación al detalle.
-
-* \[ \] La búsqueda funciona en tiempo real, incluye botón para limpiar, se combina con los filtros y muestra un estado vacío ante 0 resultados.
-
-* \[ \] `_busquedaController` se libera en `dispose()` y `flutter analyze` finaliza sin errores.
-
-* \[ \] El repositorio contiene las 3 capturas en `docs/`, el análisis UX/UI y de evaluación en el `README.md` y al menos 3 commits semánticos.
-
-### Errores frecuentes
-
-* **`Unable to load asset: assets/data/peliculas.json`:** Falta declarar la ruta en `pubspec.yaml` bajo `flutter: assets:` o no ejecutaste `flutter pub get` / *hot restart* (`R`) tras editar `pubspec.yaml`.
-
-* **`FormatException: Unexpected character` al llamar a `jsonDecode`:** El archivo JSON tiene comas colgantes, comillas simples o sintaxis inválida; valídalo antes de ejecutar.
-
-* **`Vertical viewport was given unbounded height`:** Colocaste un `ListView.builder` o `GridView.builder` dentro de una `Column` sin darle altura finita (`Expanded`) o sin usar slivers.
-
-* **`_TextEditingController` usado después de `dispose()`:** Asegúrate de llamar a `_busquedaController.dispose()` dentro de `dispose()` en el `State` y no acceder a él tras desmontar el widget.
-
-* **No aparecen resultados al escribir en mayúsculas:** Normaliza tanto la consulta como los campos de texto con `.toLowerCase()`.
-
-* **La búsqueda no se limpia al tocar el chip *"Restablecer filtros"*:** Asegúrate de limpiar tanto `_busquedaController.clear()` como `_consultaBusqueda = ''` dentro de `setState`.
-
-## Recursos y documentación
-
-- [Flutter: listas largas con `ListView.builder`](https://docs.flutter.dev/cookbook/lists/long-lists)
+- [Listas largas con `ListView.builder`](https://docs.flutter.dev/cookbook/lists/long-lists)
 - [API de `GridView.builder`](https://api.flutter.dev/flutter/widgets/GridView/GridView.builder.html)
-- [Dart: codificación y decodificación JSON](https://dart.dev/libraries/dart-convert)
+- [Dart: JSON con `dart:convert`](https://dart.dev/libraries/dart-convert)
 - [Flutter: agregar assets](https://docs.flutter.dev/ui/assets/assets-and-images)
-- Documenta los resultados de rendimiento, casos de JSON inválido y el comportamiento de búsqueda.
-
-## Ejemplos en la industria
-
-- **Catálogos de streaming:** cargan carátulas conforme el usuario se desplaza para manejar colecciones extensas.
-- **Tiendas en línea:** combinan búsqueda, filtros y cuadrículas de productos manteniendo el estado de selección.
-- **Aplicaciones de noticias:** procesan datos estructurados de servicios externos y distinguen carga, error y ausencia de contenido.
 
 ## Reflexión final
 
 - ¿Qué diferencia percibiste entre construir todos los elementos y construirlos bajo demanda?
 - ¿Qué debería ver la persona usuaria cuando el JSON está vacío, incompleto o malformado?
-- ¿Cómo evitarías que una búsqueda activa se pierda al entrar al detalle y volver?
+- ¿Cómo evitarías que la búsqueda, el filtro y el orden activos se pierdan al entrar al detalle y volver?

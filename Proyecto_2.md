@@ -1,182 +1,648 @@
-# Segundo Corte: Desarrollo de Aplicaciones Móviles con Flutter
+# Proyecto 2. Juego social gamificado
 
-Bienvenido al espacio central del **Segundo Corte (Clases 07 a 11)**. Aquí encontrarás la guía del proyecto integrador —una app de juego social desarrollada en **grupos de 2 a 4 personas**, desde cero, con evaluación UX/UI, prototipo en Figma, JSON, listas dinámicas, pruebas, despliegue y documentación— y el seguimiento de las tareas semanales.
+## Segundo corte: Desarrollo de Aplicaciones Móviles con Flutter
+**Clases 07 a 11 · Trabajo en equipos de 2 a 4 integrantes**
 
-Usa este documento como tu **tablero de control y lista de verificación** para coordinar el trabajo en equipo, validar el avance técnico y asegurar una entrega sólida en los cuatro ejes del curso: **Desarrollo con Flutter**, **UX/UI**, **Evaluación de app** y **Clean Code**.
+---
 
-## Estrategia de las prácticas y el proyecto integrador
+## 1. Descripción del proyecto
 
-Las prácticas semanales de las Clases 07 a 11 son ejercicios distintos creados desde cero. Cada clase conserva su propia temática asignada y no continúa automáticamente el proyecto de la semana anterior. El proyecto integrador del juego social se desarrolla **en paralelo**, desde un proyecto nuevo, y aplica las técnicas aprendidas a un producto distinto.
+Diseñar y desarrollar desde cero una aplicación móvil de juego social para utilizar en fiestas, reuniones, salidas grupales o encuentros casuales. La aplicación debe permitir que un grupo de **2 a 8 participantes** comparta un dispositivo Android para jugar una sesión completa, de manera clara, ágil, inclusiva y preferiblemente sin conexión.
 
-Al finalizar, entrega el proyecto integrador y las evidencias o repositorios de las prácticas semanales claramente identificados.
+Cada equipo propondrá una temática y una mecánica propia. Algunas posibilidades son trivia por equipos, mímica, retos creativos, preguntas rompehielos, desafíos de observación o un juego cooperativo. La propuesta debe tener una identidad reconocible y reglas que puedan comprenderse sin que una persona tenga que explicar constantemente cómo funciona.
 
-### Condición transversal de evaluación
+El proyecto integra los contenidos de Flutter, Dart, UX/UI, evaluación de aplicaciones y Clean Code trabajados entre las clases 07 y 11. Se desarrolla en paralelo a los ejercicios semanales: **las prácticas de clase son ejercicios independientes y no continúan automáticamente el proyecto integrador**.
 
-Una regla debe comprenderse y completarse; no se califica solo que el botón exista. El prototipo, la interfaz, las interacciones, la accesibilidad, la prueba con usuarios, la arquitectura y el README deben demostrar que la partida puede iniciarse, continuarse, pausarse o recuperarse con claridad en Android.
+## 2. Objetivo general
 
-### Metodología UX obligatoria
+Diseñar, prototipar, implementar y evaluar un juego social gamificado en Flutter, aplicando modelos de datos, gestión de estado local y compartido con Provider, contenido desacoplado en JSON, componentes reutilizables y pruebas con usuarios reales.
 
-1. **Investigar:** revisar dos juegos o dinámicas y observar cómo se inicia, entiende y termina una partida.
-2. **Sintetizar:** definir el público, el bucle de juego y los criterios de éxito.
-3. **Idear y prototipar:** diseñar estados Figma para configuración, turnos, carta, búsqueda y resultado.
-4. **Evaluar:** realizar una prueba breve y una partida con usuarios reales.
-5. **Iterar:** registrar ajustes de comprensión, ritmo, legibilidad o recuperación.
-6. **Comprobar:** validar la partida final en Android y documentar el caso de pasar una carta.
+## 3. Resultados de aprendizaje
 
-Una prueba solo cuenta como evidencia si incluye tarea, observación, hallazgo y cambio aplicado.
+Al finalizar, el equipo deberá demostrar que puede:
 
-### Alineación entre prácticas 07–11 y el proyecto
+- Investigar un contexto de uso social y reconocer necesidades de los participantes.
+- Definir reglas, turnos, puntuación, progreso y condiciones de cierre.
+- Diseñar un User Flow que represente una partida completa, incluidos los casos alternativos.
+- Prototipar en Figma los principales estados e interacciones del juego.
+- Construir modelos tipados y separar datos, reglas, estado y presentación.
+- Gestionar el estado local de una partida y el estado compartido con Provider.
+- Cargar, validar, buscar y filtrar contenido almacenado en JSON local.
+- Incorporar una alternativa para pasar una actividad sin penalización ni presión.
+- Validar la comprensión de las reglas y la experiencia mediante pruebas con usuarios.
+- Documentar las decisiones de diseño, arquitectura, pruebas e instalación.
 
-| Clase | Ejercicio distinto desde cero | Aplicación paralela en el juego social |
+---
+
+## 4. Alcance y condiciones del juego
+
+### 4.1 Requisitos funcionales obligatorios
+
+- La sesión debe admitir entre **2 y 8 participantes**.
+- El juego debe poder ejecutarse en un único dispositivo compartido.
+- Debe existir un flujo completo: configuración, inicio, turnos o rondas, actividad, resultado y opción de volver a jugar o reiniciar.
+- Las reglas deben explicar cómo se juega, cómo se avanza y cómo termina la partida.
+- La aplicación debe ofrecer una acción visible para **pasar una actividad**.
+- Pasar una actividad no debe restar puntos, avergonzar ni exponer a la persona.
+- Deben existir mecánicas de gamificación justificadas, como puntos, rondas, progreso, rachas, insignias o marcador por equipos.
+- El contenido debe estar separado de la lógica del juego y almacenado en archivos JSON locales.
+- La sesión debe funcionar sin conexión a internet.
+- Debe existir una forma clara de volver atrás, continuar o reiniciar cuando corresponda.
+
+### 4.2 Límites del alcance
+
+El proyecto se concentra en una sesión local en un dispositivo. No se exige:
+
+- Registro de usuarios ni autenticación.
+- Backend, base de datos remota o sincronización en la nube.
+- Multijugador por internet.
+- Geolocalización.
+- Persistencia compleja de perfiles o cuentas.
+
+La persistencia local de preferencias o historial puede incorporarse cuando tenga una utilidad clara y el equipo pueda justificarla, pero no debe desplazar la implementación del ciclo principal de juego.
+
+### 4.3 Seguridad, inclusión y participación voluntaria
+
+El juego debe ser apropiado para un contexto grupal amplio:
+
+- Las actividades deben ser voluntarias y permitir pasar.
+- No incluir retos peligrosos, humillantes, discriminatorios o que presionen a revelar información privada.
+- No basar las mecánicas en el consumo de alcohol u otras sustancias.
+- Evitar que la puntuación castigue la decisión de no participar en una actividad.
+- Usar lenguaje claro, respetuoso y comprensible.
+- Asegurar que los controles sean legibles y cómodos en un teléfono compartido.
+- No solicitar ni almacenar datos personales que no sean necesarios.
+
+---
+
+## 5. Fase 1. Investigación y definición del concepto
+
+Antes de programar, el equipo debe definir para quién es el juego, en qué contexto se utilizará y qué experiencia quiere producir.
+
+### 5.1 Contexto de uso
+
+Describir el escenario principal:
+
+- ¿Se jugará en fiestas, reuniones familiares, encuentros entre amigos, actividades académicas u otro contexto?
+- ¿Cuántas personas suelen participar?
+- ¿El dispositivo estará en manos de una persona o circulará entre participantes?
+- ¿Las personas conocerán las reglas previamente?
+- ¿Qué duración aproximada tendrá una partida?
+- ¿Qué condiciones pueden interrumpir el juego?
+
+### 5.2 Investigación de referentes
+
+Analizar al menos **dos juegos o dinámicas de referencia**. Pueden ser aplicaciones, juegos de mesa o actividades presenciales.
+
+| Referente | Cómo inicia | Cómo se entiende una actividad | Turnos y ritmo | Qué funciona | Qué se podría mejorar |
+|---|---|---|---|---|---|
+| Referente 1 | | | | | |
+| Referente 2 | | | | | |
+
+La investigación debe ayudar a tomar decisiones. No basta con recopilar capturas: cada hallazgo debe relacionarse con una decisión del proyecto.
+
+### 5.3 Definición del concepto
+
+Documentar:
+
+- Nombre provisional del juego.
+- Descripción breve de la experiencia.
+- Público y contexto de uso.
+- Número mínimo y máximo de participantes.
+- Modalidad: individual por turnos, equipos o cooperativa.
+- Objetivo de una partida.
+- Elemento diferenciador frente a los referentes.
+- Duración estimada de una sesión.
+
+### 5.4 Reglas y mecánicas
+
+Distinguir explícitamente los siguientes elementos:
+
+| Elemento | Pregunta que debe resolver el equipo |
+|---|---|
+| Reglas | ¿Qué debe hacer el grupo y qué condiciones debe respetar? |
+| Turnos | ¿Quién juega y cómo se determina el siguiente participante o equipo? |
+| Actividad | ¿Qué debe hacer, responder o decidir quien tiene el turno? |
+| Puntuación | ¿Cuándo se suman puntos y quién los recibe? |
+| Progreso | ¿Cómo se representa el avance de una ronda o partida? |
+| Cierre | ¿Cuándo termina la partida y cómo se muestran los resultados? |
+| Pasar | ¿Cómo se omite una actividad y qué ocurre después? |
+| Recuperación | ¿Qué sucede si se toca una opción por error o se interrumpe la sesión? |
+
+Las reglas deben ser consistentes y verificables. Si el equipo utiliza puntos, debe explicar qué comportamiento representan y evitar que el marcador contradiga la participación voluntaria.
+
+### 5.5 Criterios de éxito
+
+Definir al menos tres criterios observables. Por ejemplo:
+
+- Un grupo puede configurar e iniciar una partida sin ayuda externa.
+- Una persona comprende qué debe hacer al leer la actividad.
+- El grupo puede pasar una actividad y continuar sin perder el estado de la partida.
+- El marcador refleja correctamente las acciones realizadas.
+- El grupo puede identificar cuándo termina una ronda o la partida.
+
+---
+
+## 6. Fase 2. User Flow y diseño de experiencia
+
+### 6.1 User Flow de una partida completa
+
+Crear un diagrama que represente el recorrido desde que se abre la aplicación hasta que termina una partida. Debe contemplar como mínimo:
+
+1. Inicio del juego.
+2. Selección del modo o categoría.
+3. Configuración de participantes o equipos.
+4. Revisión breve de las reglas.
+5. Inicio de la partida.
+6. Identificación del turno.
+7. Presentación de una actividad o carta.
+8. Decisión: completar o pasar.
+9. Actualización del estado y del marcador, si aplica.
+10. Avance al siguiente turno o ronda.
+11. Resultado y cierre.
+12. Opción de jugar otra vez o volver al inicio.
+
+Incluir rutas alternativas para pasar una actividad, confirmar una acción, deshacer cuando corresponda, quedarse sin actividades disponibles y reiniciar.
+
+### 6.2 Arquitectura de información y pantallas
+
+El prototipo debe incluir, como mínimo, los siguientes estados:
+
+| Pantalla o estado | Contenido esperado |
+|---|---|
+| Inicio | Identidad del juego y acceso para comenzar |
+| Configuración | Modo, categoría y número de participantes |
+| Participantes/equipos | Nombres opcionales y orden de juego |
+| Reglas | Explicación breve y accesible de cómo jugar |
+| Partida activa | Turno actual, actividad, progreso y acciones |
+| Exploración de contenido | Búsqueda y filtros por categoría u otro criterio |
+| Marcador | Puntos, progreso o estado de equipos |
+| Resultado | Resumen y opciones para repetir o reiniciar |
+
+Las pantallas pueden combinarse si el flujo se mantiene claro. Lo importante es que el prototipo cubra el ciclo completo, no alcanzar un número de pantallas por sí mismo.
+
+### 6.3 Requisitos de UX/UI
+
+- Jerarquía visual clara: la actividad y la acción principal deben destacar.
+- Tipografía legible a distancia razonable en un dispositivo compartido.
+- Contraste suficiente entre texto, fondo y controles.
+- Botones con etiquetas comprensibles, no solo íconos ambiguos.
+- Áreas táctiles cómodas; como referencia, procurar al menos 48 dp.
+- Estados diferenciados para carga, contenido vacío, error y partida finalizada.
+- Confirmación para acciones que puedan reiniciar o descartar el avance.
+- Retroalimentación inmediata al completar, pasar o avanzar.
+- Evitar animaciones o efectos que retrasen innecesariamente el ritmo del grupo.
+
+### 6.4 Inclusión: pasar una actividad
+
+La opción **Pasar** debe estar disponible durante la actividad, ser fácil de encontrar y no exigir una justificación.
+
+Definir y prototipar:
+
+- Dónde aparece la acción.
+- Qué mensaje confirma que la actividad se omitió.
+- Si se registra como actividad pasada o simplemente se avanza.
+- Cómo se conserva el turno, la ronda y el marcador.
+- Cómo se evita que pasar se interprete como fracaso.
+
+La decisión de pasar no debe generar una penalización ni revelar información sobre la persona.
+
+---
+
+## 7. Fase 3. Prototipo en Figma
+
+Crear un prototipo navegable que permita recorrer una partida completa. Debe representar:
+
+- Configuración inicial.
+- Selección o registro de participantes.
+- Explicación de reglas.
+- Presentación de actividad.
+- Acciones de completar y pasar.
+- Cambio de turno.
+- Actualización del marcador o progreso.
+- Resultado y reinicio.
+
+El enlace de Figma debe permitir revisar el prototipo. Mantener consistencia entre componentes, tipografía, color, espaciado y estados.
+
+### Prueba de comprensión del prototipo
+
+Realizar una prueba breve con personas que no hayan diseñado el juego. No explicarles cada paso antes de observarlas.
+
+| Tarea | Qué observar | Resultado |
 |---|---|---|
-| 07 | Motor lógico de un torneo | Modelo `CartaJuego`, filtros, carga local y streams opcionales |
-| 08 | Seguimiento de hábitos con estado local | Estado de turno, ronda, carta actual y acciones |
-| 09 | Panel compartido de equipo con Provider | Provider para jugadores, marcador y estado compartido |
-| 10 | Explorador de recetas desde JSON | 30+ cartas desde JSON, búsqueda y estado vacío |
-| 11 | Componentes reutilizables de finanzas personales | Tarjeta de juego, indicador de ronda y marcador |
+| Configurar una partida | Si encuentran el inicio y completan la configuración | |
+| Explicar qué deben hacer | Si comprenden las reglas y la actividad | |
+| Pasar una actividad | Si identifican la opción y entienden qué sucede | |
+| Avanzar al siguiente turno | Si comprenden quién juega después | |
+| Consultar el resultado | Si interpretan el marcador y el cierre | |
+
+Registrar al menos:
+
+- Dudas o errores observados.
+- Pantalla o interacción donde ocurrieron.
+- Cambio realizado en el diseño.
+- Razón por la que el cambio mejora la comprensión o el ritmo.
+
+Una prueba cuenta como evidencia cuando incluye **tarea, observación, hallazgo y cambio aplicado**.
 
 ---
 
-## Tablero de Control Rápido: ¿Qué deben entregar?
+## 8. Fase 4. Desarrollo en Flutter
 
-| Entregable | Enfoque | Temática / Alcance | Estado | 
-| ----- | ----- | ----- | ----- | 
-| **Clase 07** | Dart avanzado, colecciones y asincronía | Lógica pura, closures, `Future`, `Stream` | \[ \] | 
-| **Clase 08** | Estado local (`StatefulWidget` y `setState`) | Interacciones locales y retroalimentación UX | \[ \] | 
-| **Clase 09** | Estado compartido con `Provider` | `ChangeNotifier`, `watch`, `read`, `select` | \[ \] | 
-| **Clase 10** | Listas dinámicas (`.builder`), búsqueda y JSON | Carga desde JSON, filtros y scroll fluido | \[ \] | 
-| **Clase 11** | Componentes reutilizables y composición | Widgets modulares, API limpia y pruebas | \[ \] | 
-| **Proyecto Final (Corte 2)** | **Juego social gamificado (Flutter + JSON + Provider)** | **Grupos de 2 a 4 personas; modo de juego elegido por el equipo** | \[ \] |
+La aplicación debe crearse desde cero y mantener correspondencia entre el prototipo aprobado y la implementación.
+
+### 8.1 Estructura sugerida
+
+```text
+lib/
+├── models/
+│   ├── carta_juego.dart
+│   ├── jugador.dart
+│   └── partida.dart
+├── data/
+│   ├── game_content_repository.dart
+│   └── json_loader.dart
+├── logic/
+│   ├── game_rules.dart
+│   └── turn_manager.dart
+├── providers/
+│   └── game_provider.dart
+├── screens/
+│   ├── home_screen.dart
+│   ├── setup_screen.dart
+│   ├── game_screen.dart
+│   ├── content_screen.dart
+│   └── results_screen.dart
+├── widgets/
+│   ├── game_card.dart
+│   ├── turn_indicator.dart
+│   └── score_board.dart
+└── theme/
+    └── app_theme.dart
+
+assets/
+└── data/
+    └── cartas.json
+
+test/
+```
+
+La estructura puede adaptarse al concepto, pero debe conservar una separación comprensible entre modelos, datos, reglas, estado y presentación.
+
+### 8.2 Modelos de datos
+
+Crear modelos tipados que representen los elementos reales del juego. Como referencia:
+
+- `CartaJuego`: identificador, categoría, consigna y nivel o valor.
+- `Jugador`: identificador, nombre opcional y datos necesarios para el turno.
+- `Partida`: modo, participantes, ronda, turno, estado y marcador.
+
+Los modelos deben incluir parseo seguro desde JSON (`fromMap` o equivalente) y métodos de serialización cuando sean necesarios. Evitar mapas dinámicos dispersos por los widgets.
+
+### 8.3 Motor de turnos y reglas
+
+Separar las reglas del código visual. La lógica debe resolver:
+
+- Quién tiene el turno actual.
+- Cómo avanza al siguiente participante o equipo.
+- Cuándo comienza o termina una ronda.
+- Cómo se actualizan los puntos.
+- Qué ocurre al completar o pasar una actividad.
+- Cómo se detecta el final de la partida.
+- Cómo se reinicia una sesión.
+
+Las reglas deben poder probarse sin tener que renderizar una pantalla. Evitar que la misma regla esté duplicada en varios widgets.
+
+### 8.4 Estado local y Provider
+
+Utilizar el estado local (`StatefulWidget` y `setState`) para interacciones que solo afectan una pantalla. Utilizar `Provider` y `ChangeNotifier` para el estado compartido que consultan varias vistas, por ejemplo:
+
+- Participantes y equipos.
+- Turno actual y ronda.
+- Actividad actual.
+- Marcador y progreso.
+- Preferencias de la sesión, si corresponde.
+
+Aplicar `context.watch`, `context.read`, `context.select` o `Consumer` según la necesidad. Documentar qué estado es local y cuál es compartido, evitando mantener dos fuentes de verdad para el mismo dato.
+
+### 8.5 Datos JSON separados de la lógica
+
+El contenido del juego debe estar en uno o varios archivos JSON locales y cargarse mediante una capa de datos o repositorio.
+
+Ejemplo de estructura ilustrativa:
+
+```json
+[
+  {
+    "id": "actividad_001",
+    "categoria": "rompehielos",
+    "consigna": "Describe una habilidad que te gustaría aprender.",
+    "nivel": "facil"
+  }
+]
+```
+
+Requisitos:
+
+- Registrar los archivos en `pubspec.yaml`.
+- Cargar el contenido de forma asíncrona cuando corresponda.
+- Validar campos obligatorios y tipos.
+- Gestionar archivos vacíos o JSON inválido.
+- Mostrar estados de carga, error y lista vacía.
+- Implementar búsqueda y filtros por texto o categoría.
+- No escribir las consignas directamente dentro de los widgets.
+- Mantener la lógica de puntuación y turnos fuera del archivo de contenido.
+
+### 8.6 Cantidad de contenido: requisito flexible
+
+La calidad del ciclo de juego tiene prioridad sobre la cantidad de cartas.
+
+- **Requisito mínimo:** incluir un conjunto suficiente de actividades originales para demostrar el flujo, la búsqueda, los filtros, los estados vacíos y una partida repetible. Como referencia de alcance, se recomienda comenzar con **12 a 15 actividades bien diseñadas**.
+- **Meta recomendada:** ampliar el catálogo a **30 o más actividades originales** si el tiempo y la calidad de las pruebas lo permiten.
+- **Meta de excelencia:** 30 o más actividades originales, variadas, revisadas y organizadas en categorías, sin sacrificar la calidad de interacción, accesibilidad, pruebas o arquitectura.
+
+No se calificará mejor un catálogo extenso si las reglas no se entienden, el juego se rompe o las actividades son repetitivas. El equipo debe justificar la cantidad final de contenido y demostrar que el conjunto disponible permite probar el juego correctamente.
+
+### 8.7 Componentes reutilizables
+
+Implementar al menos tres componentes reutilizables y cohesivos, por ejemplo:
+
+- `TarjetaJuego`.
+- `IndicadorTurno`.
+- `IndicadorRonda`.
+- `MarcadorEquipo`.
+- `EstadoVacioJuego`.
+
+Cada componente debe tener una API clara basada en parámetros y callbacks. No debe encargarse de cargar JSON ni contener reglas centrales de la partida.
+
+### 8.8 Persistencia local (cuando corresponda)
+
+La persistencia no es el núcleo obligatorio del proyecto. Puede añadirse si resuelve una necesidad concreta, por ejemplo:
+
+- Recordar preferencias de configuración.
+- Conservar un historial breve de partidas.
+- Recuperar una sesión interrumpida.
+
+Si se implementa, documentar qué se guarda, cuándo se actualiza y cómo se reinicia o elimina. No guardar nombres u otros datos personales si no son necesarios. No incorporar persistencia compleja a costa del flujo principal.
 
 ---
 
-## Proyecto Final del Segundo Corte: Juego Social Gamificado en Flutter
+## 9. Fase 5. Pruebas y evaluación con usuarios
 
-### Objetivo
+### 9.1 Pruebas funcionales
 
-Diseñar y construir, en **grupos de 2 a 4 integrantes**, una aplicación móvil de juego social para usar con **2 a 8 participantes** en fiestas, reuniones, salidas grupales o encuentros casuales. El juego debe ser fácil de iniciar en un solo dispositivo compartido, funcionar sin conexión y usar gamificación —turnos, puntos, rondas, rachas o insignias— para mantener la participación.
+Como mínimo, validar:
 
-Cada equipo elige una temática concreta, por ejemplo trivia por equipos, mímica, retos creativos, preguntas rompehielos o un juego cooperativo. La app debe implementar un flujo jugable completo y los contenidos deben ser voluntarios, inclusivos y seguros: ofrecer siempre una opción para pasar, evitar retos peligrosos, humillantes o que presionen a revelar información privada, y no basar las mecánicas en consumo de alcohol ni en datos de ubicación.
+- Configuración con el mínimo y máximo de participantes.
+- Inicio de partida.
+- Orden correcto de turnos.
+- Avance entre actividades.
+- Acción de completar.
+- Acción de pasar sin penalización.
+- Actualización correcta del marcador.
+- Cierre y reinicio de partida.
+- Búsqueda, filtros y ausencia de resultados.
+- Carga de JSON válido, vacío e inválido.
+- Recuperación ante acciones no permitidas o estados límite.
 
-El proyecto se limita a una sesión local en un dispositivo, con contenido desde JSON local. No requiere cuentas, backend, multijugador por internet ni persistencia en base de datos; estos temas no forman parte de las Clases 07–11.
+### 9.2 Pruebas de comprensión de reglas
 
----
+Pedir a participantes que expliquen con sus propias palabras:
 
-### Fases y checklist del proyecto (grupos de 2 a 4 personas)
+- Qué objetivo tiene el juego.
+- Qué deben hacer durante su turno.
+- Cómo se obtienen puntos o progreso.
+- Qué sucede cuando pasan una actividad.
+- Cómo saben que la partida terminó.
 
-#### Fase 1: Concepto, reglas y prueba de jugabilidad
-Antes de programar, definan el contexto grupal, el bucle de juego y qué hace divertida y clara una ronda:
-* [ ] **Equipo y propuesta:** Registrar 2–4 integrantes, responsabilidades y una temática o mecánica diferenciadora. Todos los equipos construyen un juego social; no se depende de un catálogo asignado.
-* [ ] **Referencia y evaluación:** Revisar al menos 2 juegos o dinámicas conocidas. Identificar qué facilita o dificulta empezar, entender una consigna, tomar turnos y terminar una partida.
-* [ ] **Bucle jugable:** Especificar cómo se inicia una sesión, cómo se determina el turno, cómo se presenta una carta, qué opciones tiene el grupo y cómo se cierra una ronda o partida. El flujo debe incluir entre 2 y 8 participantes.
-* [ ] **Gamificación:** Definir al menos 2 elementos medibles (por ejemplo puntos por ronda, marcador por equipo, rachas, insignias o progreso). Completar una consigna puede sumar progreso; pasarla no resta puntos ni expone a la persona.
-* [ ] **Prueba rápida:** Probar el prototipo en papel o Figma con 4–6 personas en un contexto de reunión o salida simulada. Registrar dónde hubo dudas y qué ajuste hicieron; no registrar datos personales.
-* [ ] **Criterios de éxito:** Definir 3 criterios observables, por ejemplo iniciar una ronda en menos de un minuto, entender la consigna sin explicación adicional y poder pasar/reanudar sin perder el turno.
-* [ ] **README:** Documentar público/contexto, reglas, modo de juego, mecánicas de puntuación, observaciones de la prueba y límites de seguridad e inclusión.
+Registrar si responden correctamente sin ayuda. Si hay confusión, ajustar el texto, la jerarquía visual o el flujo y repetir la prueba.
 
-#### Fase 2: Diseño y prototipo del flujo
-* [ ] **Sistema visual:** Definir color, tipografía de lectura rápida, espaciado y componentes; verificar contraste y estados de interacción. Las consignas y botones deben poder leerse y tocarse cómodamente en un teléfono compartido por el grupo.
-* [ ] **Diseño adaptable:** Priorizar el uso alrededor de un teléfono que el grupo comparte; comprobar también tamaños compactos y amplios.
-* [ ] **Diseño UX/UI en Figma:** Crear un prototipo navegable de al menos 5 pantallas/estados y compartir el enlace de visualización:
-  1. **Inicio y configuración:** modo/categoría y cantidad de jugadores o equipos.
-  2. **Turnos o equipos:** nombres opcionales, orden de turnos y acceso a comenzar.
-  3. **Ronda activa:** consigna legible, progreso de ronda y acciones claras (completar, pasar y siguiente).
-  4. **Explorador de cartas:** búsqueda y filtros por categoría o dificultad.
-  5. **Marcador y cierre:** puntos/insignias, resumen de la sesión y opciones de jugar otra ronda o reiniciar.
-* [ ] **Flujo prototipado:** Permitir recorrer en Figma desde configuración a partida y resultado, incluyendo el caso de pasar una carta.
-* [ ] **Prueba del prototipo:** Validar con 4–6 personas y documentar al menos un cambio aplicado por comprensión, ritmo o legibilidad.
+### 9.3 Prueba de partida completa
 
-#### Fase 3: Desarrollo en Flutter (Clases 07–11)
-La aplicación debe crearse desde cero (`flutter create`), reflejar el flujo diseñado y permitir jugar una sesión completa sin conexión:
-* [ ] **Arquitectura limpia y modular:** Organizar el código en carpetas claras (`lib/models/`, `lib/data/`, `lib/logic/`, `lib/providers/`, `lib/widgets/`, `lib/screens/`, `lib/theme/`, `lib/layout/`).
-* [ ] **Modelo y lógica (Clase 07):** Crear un modelo tipado (por ejemplo `CartaJuego`) con parseo seguro `fromMap`, `toMap`/`copyWith`, filtros y ordenamientos que no muten la lista base, y carga local asíncrona con `Future` y estados de error explícitos. Como extensión, representar eventos o turnos progresivos con `Stream`.
-* [ ] **Sesión jugable (Clase 08):** Usar estado local para el modo, ronda y carta actual. Implementar acciones inequívocas para completar, pasar y avanzar; pasar no penaliza y las acciones que alteren el marcador se pueden deshacer cuando aplique.
-* [ ] **Estado compartido (Clase 09):** Gestionar con `Provider` el marcador, jugadores/equipos y elementos favoritos que se consultan desde más de una pantalla. Mantener el estado puramente visual en la pantalla y usar `watch`, `read` y `select` según corresponda.
-* [ ] **Cartas y colecciones (Clase 10):** Incluir al menos **30 cartas originales** en JSON local, con campos documentados (id, categoría, consigna y nivel o puntos). Cargar y validar los datos, manejar JSON vacío/inválido y usar `.builder` para explorar y jugar con colecciones.
-* [ ] **Búsqueda y filtros:** Filtrar por texto y categoría; mostrar resultados vacíos con una acción para limpiar o cambiar criterios.
-* [ ] **Componentes reutilizables (Clase 11):** Crear al menos 3 widgets cohesivos (por ejemplo `TarjetaJuego`, `IndicadorRonda`, `MarcadorEquipo`, `EstadoVacioJuego`) con API tipada y sin lógica de carga de datos dentro del componente.
-* [ ] **Calidad:** Ejecutar `flutter analyze` y `flutter test`; incluir pruebas para reglas de puntuación, parseo de JSON o un componente interactivo.
+Realizar al menos una partida con usuarios reales, idealmente con un grupo de 4 a 6 personas. Observar:
 
-#### Fase 4: Evaluación, evidencias y documentación
-* [ ] **Prueba de juego:** Hacer una partida completa con 4–6 personas. Revisar comprensión de turnos, legibilidad, duración, marcador y opción de pasar; registrar observaciones y cambios.
-* [ ] **Pruebas de implementación:** Ejecutar `flutter analyze` y `flutter test`, probar el flujo completo y registrar los casos de reglas, carga JSON y estados vacíos.
-* [ ] **Trabajo en Git:** Mantener al menos **8 commits semánticos** repartidos durante el proyecto, con contribuciones del equipo. El historial debe mostrar implementación (`feat:`), pruebas (`test:`), correcciones hechas tras probar (`fix:`), refactorización (`refactor:`) y documentación (`docs:`); no se aceptan commits vacíos ni un único commit final.
-* [ ] **Repositorio en GitHub:** Público y limpio (sin `build/` ni `.dart_tool/` en el historial del código fuente), con ramas o autores que permitan identificar el trabajo colaborativo.
-* [ ] **APK obligatorio:** Ejecutar `flutter build apk --release`, instalar el APK en Android y probar una partida completa en un dispositivo real o emulador. Verificar configuración, turnos, marcadores, pasar carta, reinicio y estados vacíos.
-* [ ] **Despliegue web:** Ejecutar `flutter build web` y publicar la app en una URL accesible (por ejemplo, GitHub Pages, Firebase Hosting, Netlify o Vercel). Verificar desde la URL el inicio de juego, carga de JSON, navegación y assets como comprobación complementaria.
-* [ ] **`README.md` completo del proyecto:** Debe incluir:
-  1. Integrantes, propósito, público/contexto, modo de juego y reglas de seguridad/inclusión.
-  2. Enlaces al prototipo Figma, repositorio GitHub y deploy funcional.
-  3. Resultados de evaluación UX y prueba de juego, con ajustes realizados.
-  4. Esquema JSON, diagrama de proveedores, componentes reutilizables y decisiones de estado.
-  5. Instrucciones de ejecución y resultados de `flutter analyze`, `flutter test` y pruebas manuales.
-  6. Resumen del historial de commits de implementación, pruebas y correcciones.
-  7. Versión del APK, dispositivo o emulador utilizado, pasos de instalación y resultado de una partida completa en release.
+- Tiempo necesario para iniciar.
+- Comprensión de las reglas.
+- Claridad de turnos.
+- Legibilidad de las actividades.
+- Ritmo y duración.
+- Uso de completar y pasar.
+- Comprensión del marcador.
+- Errores, interrupciones y recuperación.
+
+No es necesario recopilar datos personales. La evidencia puede consistir en una tabla de observaciones, conclusiones y cambios implementados.
+
+### 9.4 Pruebas técnicas
+
+Ejecutar y documentar:
+
+```bash
+flutter analyze
+flutter test
+```
+
+Incluir pruebas unitarias para reglas de turnos y puntuación, parseo de JSON y/o transiciones del estado. Añadir pruebas de widgets para componentes o interacciones relevantes.
 
 ---
 
-### Rúbrica del proyecto (nota máxima de 5.0)
+## 10. Hitos obligatorios por semana
 
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) |
-| ----- | ----- | ----- | ----- | ----- |
-| **1. Concepto y experiencia de juego** | Reglas claras y partida completa; ritmo adecuado para reunión/salida, turnos comprensibles, opción de pasar y juego inclusivo. | El juego funciona, pero hay dudas puntuales en reglas, ritmo o recuperación. | No se entiende cómo iniciar, continuar o terminar una ronda. | No presenta juego. |
-| **2. Gamificación y gestión del estado** | Puntos/progreso aportan al juego; estado local y compartido tienen límites claros y se sincronizan entre vistas. | Mecánicas presentes con alguna inconsistencia o estado redundante. | Marcador desincronizado, puntuación arbitraria o no existe progreso de juego. | No implementa estado jugable. |
-| **3. Datos, listas y componentes** | 30+ cartas propias desde JSON validado, búsqueda/filtros y listas `.builder`; componentes reutilizables con pruebas. | La mayoría funciona, pero falta una validación, filtro, prueba o reutilización clara. | Datos estáticos incrustados en widgets, errores al cargar o listas no funcionales. | No presenta catálogo jugable. |
-| **4. Evaluación, equipo, Git y pruebas** | Prueba documentada con jugadores, responsabilidades visibles, al menos 8 commits semánticos que incluyen implementación/pruebas/correcciones y pruebas automatizadas ejecutadas. | Prueba o historial aceptable, pero faltan commits de pruebas/correcciones o no se distingue el aporte del equipo. | Sin prueba de juego, sin pruebas automatizadas o historial insuficiente/desordenado. | No presenta repositorio ni pruebas. |
-| **5. UX/UI, accesibilidad, Android y documentación** | Prototipo y flujo probados, contraste/etiquetas/controles accesibles, ajustes registrados, APK instalado y probado y README completo. | Evidencias menores faltantes de APK, Figma, pruebas de usuarios o accesibilidad. | No hay instalación Android verificable, prueba útil o prototipo navegable. | No presenta documentación, Android ni flujo probado. |
+Los hitos se entregan progresivamente. Cada entrega debe incluir evidencia verificable en el repositorio o en la documentación.
+
+| Semana | Hito | Evidencias y criterios |
+|---|---|---|
+| **07** | Concepto, reglas y arquitectura del juego | Contexto de uso, referentes, concepto, reglas, mecánicas, User Flow inicial, modelos propuestos y estructura de carpetas. |
+| **08** | Prototipo de interacción | Figma navegable con ciclo completo, configuración, actividad, completar/pasar, turnos y resultado. Evidencia de prueba de comprensión y ajustes. |
+| **09** | Motor de turnos y estado compartido | Modelos principales, reglas separadas de UI, avance de turnos, estado local y Provider para los datos compartidos. Pruebas iniciales. |
+| **10** | Contenido, búsqueda y componentes | JSON local desacoplado, carga y validación, búsqueda/filtros, estados vacíos y al menos tres componentes reutilizables. |
+| **11** | Prueba con usuarios y versión funcional | Partida completa funcional, prueba con usuarios, ajustes derivados de hallazgos, `flutter analyze`, `flutter test`, APK y documentación final. |
+
+### Detalle de los hitos
+
+#### Semana 07 — Concepto, reglas y arquitectura
+
+- [ ] Equipo de 2 a 4 integrantes y distribución de responsabilidades.
+- [ ] Contexto de uso y público definidos.
+- [ ] Dos referentes analizados.
+- [ ] Concepto y modalidad del juego documentados.
+- [ ] Reglas, turnos, puntuación, progreso y cierre definidos.
+- [ ] Opción para pasar descrita.
+- [ ] User Flow inicial.
+- [ ] Modelos y arquitectura inicial propuestos.
+
+#### Semana 08 — Prototipo de interacción
+
+- [ ] Sistema visual y componentes principales.
+- [ ] Prototipo Figma navegable.
+- [ ] Ciclo completo desde configuración hasta resultado.
+- [ ] Interacción para completar y pasar.
+- [ ] Cambio de turno y marcador representados.
+- [ ] Prueba de comprensión con usuarios.
+- [ ] Hallazgos y cambios registrados.
+
+#### Semana 09 — Motor de turnos y estado compartido
+
+- [ ] Proyecto Flutter creado.
+- [ ] Modelos tipados implementados.
+- [ ] Reglas del juego separadas de la interfaz.
+- [ ] Motor de turnos funcional.
+- [ ] Estado local aplicado a interacciones de pantalla.
+- [ ] Provider implementado para estado compartido.
+- [ ] Pruebas iniciales de turnos y puntuación.
+
+#### Semana 10 — Contenido, búsqueda y componentes
+
+- [ ] JSON local creado y registrado en `pubspec.yaml`.
+- [ ] Repositorio o servicio de carga implementado.
+- [ ] Validación y manejo de errores.
+- [ ] Búsqueda y filtros funcionales.
+- [ ] Estado vacío con acción de recuperación.
+- [ ] Al menos tres componentes reutilizables.
+- [ ] Cantidad de contenido justificada según el alcance.
+
+#### Semana 11 — Prueba con usuarios y versión funcional
+
+- [ ] Partida completa funcional en Android.
+- [ ] Prueba de juego con usuarios reales.
+- [ ] Prueba específica de comprensión de reglas.
+- [ ] Prueba de la opción pasar.
+- [ ] Ajustes implementados a partir de hallazgos.
+- [ ] `flutter analyze` y `flutter test` ejecutados.
+- [ ] APK generado e instalado.
+- [ ] README y evidencias completos.
+- [ ] Repositorio actualizado y organizado.
 
 ---
 
-## Tareas Semanales: "El Mapa de tu App" (Clases 07 a 11)
+## 11. Organización del repositorio y documentación
 
-> **Regla de avance semanal:** Cada semana construye sobre tu avance práctico del curso manteniendo **Clean Code**, **UX/UI**, **Evaluación de app** y **Flutter** conectados. Revisa aquí el checklist de cada sesión y marca tu progreso.
+El repositorio de GitHub debe ser público y permitir revisar el proceso de desarrollo.
+
+### Requisitos de Git
+
+- Mantener al menos **8 commits semánticos** distribuidos durante el proyecto.
+- El historial debe mostrar avances reales de implementación, pruebas, correcciones, refactorización y documentación.
+- Usar mensajes descriptivos, por ejemplo: `feat: agregar motor de turnos`, `test: validar puntuacion al completar actividad`, `fix: conservar turno al pasar carta`.
+- No se aceptan commits vacíos ni un único commit final.
+- Identificar la contribución de los integrantes mediante el historial de trabajo.
+- No incluir `build/`, `.dart_tool/`, archivos temporales, credenciales ni secretos en el repositorio.
+
+### Estructura sugerida de documentación
+
+```text
+docs/
+├── investigacion.md
+├── referentes.md
+├── reglas_del_juego.md
+├── user_flow.md
+├── arquitectura.md
+├── pruebas_ux.md
+├── pruebas_tecnicas.md
+└── evidencias/
+```
+
+### Contenido obligatorio del README.md
+
+1. Nombre y descripción del juego.
+2. Integrantes y responsabilidades.
+3. Público, contexto y número de participantes.
+4. Reglas, turnos, puntuación, progreso y condición de cierre.
+5. Explicación de la opción para pasar.
+6. Enlace al prototipo Figma.
+7. User Flow y decisiones de UX/UI.
+8. Estructura de JSON y ejemplo de un elemento.
+9. Arquitectura, modelos, lógica y Provider.
+10. Componentes reutilizables.
+11. Instrucciones para instalar dependencias y ejecutar el proyecto.
+12. Resultados de `flutter analyze` y `flutter test`.
+13. Protocolo, hallazgos y ajustes de las pruebas con usuarios.
+14. Cantidad y organización del contenido, con justificación.
+15. Instrucciones de instalación del APK y evidencia de una partida en Android.
 
 ---
 
-### Clase 07: Dart Avanzado, Colecciones y Programación Asíncrona
-* **Enfoque:** Funciones de orden superior, closures, colecciones (`where`, `map`, `fold`, `reduce`, `sort`), constructores con nombre, `fromMap`/`toMap`/`copyWith`, `extension`, `Future`/`async/await` y `Stream`.
-* **Checklist de verificación:**
-  * [ ] Modelo ampliado con constructor con nombre, `fromMap` seguro, `toMap` y `copyWith`.
-  * [ ] Criterios de filtrado como closures y ordenamiento inmutable (sin mutar la lista original).
-  * [ ] Carga simulada con `Future` (retardo y excepción personalizada) y `Stream` (`async*` / `yield`).
-  * [ ] Scripts ejecutados con `dart run`, `flutter analyze` sin errores y tabla de firmas en el `README.md`.
+## 12. Entrega final
+
+La entrega final debe incluir:
+
+- [ ] **APK** de versión funcional, instalado y probado en Android.
+- [ ] **Repositorio GitHub** público, organizado y con historial de commits.
+- [ ] **Prototipo Figma** navegable y enlace accesible.
+- [ ] **Documentación** de concepto, reglas, User Flow y arquitectura.
+- [ ] **Datos JSON** separados de la lógica del juego.
+- [ ] **Pruebas técnicas** y resultados de análisis.
+- [ ] **Pruebas con usuarios** y cambios realizados.
+- [ ] **Evidencia** de una partida completa, incluida la opción de pasar.
+- [ ] **Sustentación** de decisiones de diseño, mecánicas y arquitectura.
+
+### Construcción e instalación del APK
+
+Como mínimo:
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release
+```
+
+Instalar el APK generado en un dispositivo Android o emulador y verificar el ciclo completo. Documentar el dispositivo o emulador, la versión probada y los resultados.
+
+El despliegue web puede presentarse como evidencia complementaria si el proyecto y sus recursos son compatibles, pero no reemplaza el APK ni la validación en Android.
 
 ---
 
-### Clase 08: Estado Local, `StatefulWidget`, `setState` y UX/UI
-* **Enfoque:** Estado efímero de pantalla, ciclo de vida de `State`, retroalimentación inmediata y redundante, `SnackBar` con *"Deshacer"*, límites de controles y estados vacíos.
-* **Checklist de verificación:**
-  * [ ] Pantalla convertida a `StatefulWidget` mutando estado solo dentro de `setState`.
-  * [ ] Acciones con retroalimentación accesible (ícono relleno/vacío, `tooltip`, *"Deshacer"*, áreas táctiles $\ge 48\text{ dp}$).
-  * [ ] Controles con límites protegidos y estado vacío útil con acción de recuperación.
-  * [ ] Tabla de interacciones UX/UI, prueba con 2 personas, límites documentados y capturas en `docs/`.
+## 13. Rúbrica de evaluación
+
+**Nota máxima: 5.0**
+
+| Criterio | Excelente | Aceptable | Insuficiente |
+|---|---|---|---|
+| **1. Concepto, reglas y experiencia** | Concepto pertinente; reglas, turnos y cierre claros; partida completa y ritmo adecuado al contexto. | El juego funciona, pero existen dudas puntuales o inconsistencias. | No se comprende cómo iniciar, jugar o terminar. |
+| **2. UX/UI, Figma e inclusión** | User Flow completo; prototipo coherente; opción pasar visible; interfaz legible y accesible; pruebas y ajustes documentados. | Prototipo funcional con problemas menores o evidencia parcial. | Flujo incompleto, opción pasar ausente o interfaz difícil de comprender. |
+| **3. Arquitectura y estado** | Modelos claros; reglas desacopladas; estado local y compartido bien delimitados; Provider consistente. | Arquitectura funcional con acoplamientos o redundancias menores. | Lógica dispersa en widgets o estado inconsistente. |
+| **4. JSON, búsqueda y componentes** | Datos externos validados; carga y errores controlados; búsqueda/filtros y componentes reutilizables funcionales. El contenido es suficiente y de calidad. | La mayoría funciona, con validaciones, filtros o reutilización incompletos. | Contenido incrustado en la UI, errores de carga o funciones centrales ausentes. |
+| **5. Pruebas, Android y documentación** | Pruebas técnicas y con usuarios; cambios derivados de hallazgos; APK instalado; README, repositorio y sustentación completos. | Entrega funcional con algunas evidencias faltantes. | Sin validación suficiente, APK verificable o documentación útil. |
+
+La cantidad de cartas se valora según la meta de alcance declarada. **No reemplaza la calidad de las reglas, la interacción, la arquitectura ni las pruebas.** Alcanzar 30 o más actividades puede considerarse un indicador de excelencia cuando el resto del proyecto está resuelto.
 
 ---
 
-### Clase 09: Estado Compartido con `Provider`
-* **Enfoque:** Fuente única de verdad con `ChangeNotifier`, `notifyListeners`, `MultiProvider`, `context.watch`, `context.read`, `context.select` y `Consumer`.
-* **Checklist de verificación:**
-  * [ ] Proveedores `ChangeNotifier` desacoplados de UI y registrados sobre `MaterialApp`.
-  * [ ] Estado compartido sincronizado entre pantallas y estado local conservado donde corresponde.
-  * [ ] Uso justificado de `watch`, `read`, `select` y `Consumer`, más prueba unitaria con `flutter test`.
-  * [ ] Árbol de proveedores, tabla de decisiones, análisis de reconstrucciones y capturas en `docs/`.
+## 14. Sustentación
+
+Cada equipo debe presentar una demostración breve que incluya:
+
+1. Problema, contexto y público del juego.
+2. Referentes investigados y decisiones tomadas.
+3. Explicación de las reglas y mecánicas.
+4. Recorrido por el prototipo Figma.
+5. Demostración de una partida funcional en Flutter.
+6. Ejemplo de completar y pasar una actividad.
+7. Explicación de modelos, JSON, motor de turnos y Provider.
+8. Resultados de pruebas con usuarios y mejoras aplicadas.
+9. Instalación y funcionamiento del APK.
+
+Todos los integrantes deben poder explicar las decisiones principales y reconocer las partes del código en las que participaron.
 
 ---
 
-### Clase 10: Listas Eficientes (`.builder`), Búsqueda y JSON
-* **Enfoque:** Carga y decodificación segura de JSON (`jsonDecode` + `fromMap`), `ListView.builder` / `ListView.separated`, `GridView.builder` y búsqueda filtrable.
-* **Checklist de verificación:**
-  * [ ] Archivo JSON de datos creado, registrado en `pubspec.yaml` y cargado mediante repositorio/servicio.
-  * [ ] Listas y cuadrículas perezosas implementadas con navegación fluida al detalle.
-  * [ ] Búsqueda en tiempo real con botón de limpiar, combinación de filtros y estado vacío ante 0 coincidencias.
-  * [ ] Evaluación de búsqueda/JSON/rendimiento, análisis UX/UI y capturas en `docs/`.
+## 15. Checklist final del equipo
 
----
+- [ ] El juego responde a un contexto de uso concreto.
+- [ ] Las reglas se entienden sin explicación constante.
+- [ ] El User Flow cubre una partida completa.
+- [ ] El prototipo Figma representa los estados principales.
+- [ ] Se puede completar o pasar una actividad.
+- [ ] Pasar no penaliza ni expone a la persona.
+- [ ] El motor de turnos y las reglas están separados de la UI.
+- [ ] Provider administra el estado compartido necesario.
+- [ ] El contenido se carga desde JSON.
+- [ ] La búsqueda, los filtros y los estados vacíos funcionan.
+- [ ] Hay al menos tres componentes reutilizables.
+- [ ] Se realizaron pruebas de comprensión y una partida con usuarios.
+- [ ] Se aplicaron mejoras a partir de los hallazgos.
+- [ ] `flutter analyze` y `flutter test` se ejecutaron.
+- [ ] El APK fue instalado y probado.
+- [ ] El repositorio, README y sustentación están completos.
 
-### Clase 11: Componentes Reutilizables y Arquitectura Limpia de Widgets
-* **Enfoque:** Composición, diseño de API limpia en widgets, reutilización responsable entre vistas, accesibilidad y pruebas de componentes.
-* **Checklist de verificación:**
-  * [ ] Al menos 3 componentes reutilizables cohesivos en `lib/widgets/` aplicados en el flujo de lista a detalle.
-  * [ ] API clara basada en parámetros y *callbacks*, sin lógica de datos acoplada dentro de los widgets.
-  * [ ] Prueba de widget ejecutada con `flutter test` y `flutter analyze` sin errores.
-  * [ ] Catálogo de componentes, criterio sobre cuándo NO extraer un widget, análisis UX/UI y capturas en `docs/`.
+**Principio central del proyecto:** primero debe funcionar y comprenderse una partida completa. La cantidad de contenido, los efectos visuales y las funciones adicionales solo aportan valor cuando fortalecen esa experiencia.

@@ -1,241 +1,582 @@
-# Clase 15: Animaciones implícitas, `Hero` y transiciones entre pantallas
+# Clase 15: Animaciones
 
-En esta sesión el catálogo incorpora movimiento con intención. Se utilizan animaciones implícitas para cambios de estado, `Hero` para conectar visualmente elementos entre pantallas y transiciones para reforzar la continuidad de navegación.
-
-## Contenido
-- [Objetivo](#objetivo)
-- [Tarea](#tarea)
-- [Fundamentos UX/UI](#fundamentos-uxui)
-- [Rúbrica de evaluación](#rúbrica-de-evaluación)
-- [Dinámica de clase](#dinámica-de-clase)
-- [Fundamentos teóricos](#fundamentos-teóricos)
-- [Guía paso a paso](#guía-paso-a-paso)
-- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
-- [Checklist y solución de errores](#checklist-y-solución-de-errores)
-- [Recursos y documentación](#recursos-y-documentación)
-- [Reflexión final](#reflexión-final)
+En esta clase se conservan las animaciones implícitas y el `Hero`, se añaden microinteracciones con propósito y una transición de navegación, y se revisan el rendimiento y la accesibilidad, incluido el movimiento reducido. La pregunta que guía todo el trabajo es: **¿qué comunica esta animación y qué se perdería sin ella?**
 
 ## Objetivo
 
-Aplicar animaciones implícitas y transiciones de navegación para comunicar cambios de estado y mejorar continuidad visual. Se trabajan `AnimatedContainer`, `AnimatedOpacity`, `AnimatedScale`, `AnimatedSwitcher`, `Hero` y transiciones entre rutas, seleccionando duración y curva según la función de cada interacción.
+- **Conservar** `AnimatedContainer`, `AnimatedOpacity` y `Hero`, ligados a cambios de estado reales.
+- **Incorporar microinteracciones con propósito:** feedback de una acción, avance de un progreso, aparición de un mensaje.
+- **Trabajar transiciones de navegación** que mantengan la orientación y el control de regreso.
+- **Revisar el rendimiento** con Flutter DevTools.
+- **Considerar el movimiento reducido y la accesibilidad:** respetar la preferencia del sistema, evitar destellos y bucles, mantener los controles disponibles.
 
-Se integran **UX/UI** (continuidad y feedback), **Flutter** (widgets animados y rutas), **Clean Code** (componentes configurables) y **Evaluación de app** (fluidez, accesibilidad y preferencias de movimiento).
+**Entregable:** animaciones justificadas desde la experiencia de usuario, con un inventario que explique qué comunica cada una (ejercicio asignado: `bienestar_diario`).
 
-### Cambio pedagógico
+> **Requisito técnico:** proyecto nuevo con Flutter 3.35 o superior y Dart 3.x. No se necesitan paquetes adicionales.
 
-No se evalúa la cantidad de animaciones, sino el problema de comunicación o interacción que resuelve cada una. Toda transición debe mantener orientación, control de navegación, rendimiento y una alternativa accesible ante movimiento reducido.
+## Ejercicio asignado: Aplicación de bienestar diario
 
-### Ejercicio asignado: Aplicación de bienestar diario
+Crea desde cero `flutter create bienestar_diario`. La app muestra las actividades del día (caminar, meditar, beber agua, estirar, dormir temprano). La persona abre una actividad, registra su progreso y vuelve al resumen, donde ve el avance del día. Se anima **solo** lo que ayuda en ese recorrido. No se continúa ningún proyecto anterior ni se usan imágenes remotas: cada actividad se representa con un ícono, lo que mantiene el `Hero` independiente de la red.
 
-Esta clase empieza desde cero con `flutter create bienestar_diario`. Anima únicamente acciones útiles de una rutina diaria: seleccionar una actividad, registrar progreso y volver al resumen. No continúes el catálogo local ni reutilices componentes completos de clases anteriores.
+### Requisitos obligatorios
 
-> **Requisito técnico:** Proyecto nuevo con Flutter 3.35 o superior y Dart 3.x. No se requieren paquetes adicionales para los ejemplos principales.
-
-## Tarea
-
-### Una rutina comunica con movimiento
-
-Crea desde cero una aplicación de bienestar diario. Aplica animaciones al registro de una actividad y al recorrido hacia su resumen. El movimiento debe reforzar comprensión y feedback sin retrasar tareas ni ocultar controles.
-
-### Requisitos obligatorios del entregable
-
-1. **Animación implícita:** implementar al menos dos, por ejemplo `AnimatedContainer` y `AnimatedOpacity`, para comunicar cambios reales (selección, favorito o expansión).
-2. **Transición Hero:** conectar portada de tarjeta y detalle mediante `Hero` con etiqueta única y estable.
-3. **Transición entre pantallas:** personalizar al menos una transición de navegación o justificar una transición estándar. Mantener el retroceso.
-4. **Intención y consistencia:** tiempos y curvas coherentes; no animar todo ni bloquear acciones.
-5. **Accesibilidad y rendimiento:** comprobar fluidez, ausencia de saltos y controles disponibles; considerar movimiento reducido cuando sea posible.
-6. **Documentación:** explicar qué comunica cada animación, duración, curva y decisión UX/UI. Guardar `docs/animacion-favorito.png`, `docs/hero-catalogo-detalle.png` y `docs/transicion-detalle.png` (capturas o video corto).
-7. **Git y calidad:** mínimo 3 commits semánticos; ejecutar `flutter analyze` y probar catálogo, detalle y favoritos.
+1. **Animaciones implícitas conservadas:** `AnimatedContainer` y `AnimatedOpacity` ligados a estados reales (actividad completada, mensaje de logro).
+2. **`Hero`:** el ícono de la actividad conecta tarjeta y detalle con una etiqueta única y estable basada en el identificador.
+3. **Dos microinteracciones con propósito** adicionales (por ejemplo `AnimatedSwitcher` para marcar como hecha y `TweenAnimationBuilder` para la barra de progreso), cada una con su ficha: momento, qué comunica y qué se pierde si se elimina.
+4. **Navegación:** una transición personalizada o una estándar justificada. El botón y el gesto de regreso funcionan en las plataformas que usa el equipo.
+5. **Rendimiento:** medición en modo *profile* con DevTools, sin fotogramas lentos en el flujo principal y una tabla con un hallazgo y su ajuste.
+6. **Movimiento reducido y accesibilidad:** todas las animaciones respetan `disableAnimations` desde un solo punto, el `Hero` se desactiva, la transición no se desplaza, no hay bucles ni destellos, y lo invisible no recibe toques ni lecturas. Probado con el ajuste del sistema activado.
+7. **Pruebas:** al menos 3 pruebas de widgets (movimiento reducido, cambio de estado con `AnimatedSwitcher` y navegación con `Hero` sin excepciones).
+8. **Documentación y Git:** inventario de animaciones en el `README.md`, mínimo 3 commits semánticos, `flutter analyze` y `flutter test` sin errores, y capturas o video corto en `docs/`: `animacion-actividad.png`, `hero-lista-detalle.png`, `transicion-detalle.png` y `rendimiento-devtools.png`.
 
 ## Fundamentos UX/UI
 
-- **Feedback:** confirma acciones como marcar favorito o expandir tarjeta.
-- **Continuidad:** Hero ayuda a entender que la imagen es el mismo objeto en ambas pantallas.
-- **Jerarquía:** dirige atención a cambios importantes sin competir con contenido.
-- **Previsibilidad:** una misma acción produce respuesta consistente.
-- **Control:** no impedir retroceder, tocar controles o leer.
-- **Accesibilidad:** evitar destellos, desplazamientos bruscos y movimiento constante.
+- **Feedback:** confirma una acción (actividad registrada) sin obligar a leer.
+- **Continuidad y orientación:** el `Hero` y la transición muestran que la persona va al detalle de *esa* actividad y de dónde viene.
+- **Jerarquía:** el movimiento dirige la atención al cambio importante y no compite con el contenido.
+- **Previsibilidad:** la misma acción produce siempre la misma respuesta.
+- **Control:** el movimiento nunca impide tocar, leer ni volver.
+- **Accesibilidad:** respetar el movimiento reducido, evitar destellos (más de tres por segundo) y no dejar animaciones que se repiten sin parar.
 
 ## Rúbrica de evaluación
 
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Animaciones implícitas** | Dos o más ligadas a estados reales, con tiempos y curvas coherentes. | Funcionales con ajustes mejorables. | Decorativas o sin respuesta clara. | No implementa. | **/ 1.0** |
-| **2. Transición Hero** | Conecta tarjeta y detalle con tag único e imagen consistente. | Funciona con algún salto. | Tags duplicados o transición inestable. | No implementa. | **/ 1.0** |
-| **3. Navegación** | Transición coherente y retorno funcional. | Funciona con detalles visuales mejorables. | Dificulta orientación o retorno. | Rompe navegación. | **/ 1.0** |
-| **4. UX/UI y rendimiento** | Movimiento intencional, controles disponibles y scroll fluido. | Experiencia correcta con pendientes menores. | Animaciones excesivas o lentas. | Interfaz inutilizable. | **/ 1.0** |
-| **5. Clean Code, pruebas y Git** | Código organizado, README y evidencias, ≥3 commits. | Documentación o commits incompletos. | Código repetido o decisiones sin justificar. | No entrega. | **/ 1.0** |
+| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) |
+| --- | --- | --- | --- | --- |
+| **1. Animaciones y microinteracciones con propósito** | `AnimatedContainer`, `AnimatedOpacity` y 2 microinteracciones ligadas a estados reales, con duraciones y curvas coherentes y una ficha de propósito cada una. | Funcionan pero faltan fichas o la coherencia es parcial. | Decorativas o sin relación con una acción. | No implementa. |
+| **2. `Hero` y navegación** | `Hero` con etiqueta única y estable, transición coherente o estándar justificada, y regreso verificado. | Funciona con saltos visuales o regreso sin verificar. | Etiquetas duplicadas o regreso comprometido. | Rompe la navegación. |
+| **3. Rendimiento** | Medición en modo *profile* con DevTools, flujo sin fotogramas lentos y ajuste documentado. | Revisión visual sin mediciones. | Animaciones lentas o entrecortadas. | No revisa. |
+| **4. Movimiento reducido y accesibilidad** | Preferencia respetada desde un punto único, `Hero` y transición con alternativa, sin bucles ni destellos, controles siempre disponibles, probado en el dispositivo. | Respeta la preferencia en parte. | Ignora la preferencia o hay movimiento constante. | Interfaz inutilizable. |
+| **5. Documentación, pruebas y Git** | Inventario completo, 3 pruebas en verde, 4 evidencias, 3 o más commits semánticos y código reutilizable. | Documentación o pruebas incompletas. | Decisiones sin justificar o código repetido. | No entrega. |
 
-## Dinámica de clase
+## Dinámica de clase (120 minutos)
 
-**Duración: 120 minutos. Modalidad:** análisis de referencias, demostración, laboratorio y evaluación entre pares.
-
-1. **Observar antes de animar (10 min):** identificar momentos donde el movimiento aporta claridad.
-2. **Animaciones implícitas (25 min):** estado anterior/nuevo, `duration`, `curve` y propiedades animables.
-3. **Microinteracciones (25 min):** animar favorito, selección o expansión.
-4. **Hero de tarjeta a detalle (25 min):** definir tag estable y conectar imagen.
-5. **Transiciones y evaluación UX (25 min):** personalizar ruta, probar retorno y revisar movimiento excesivo.
-6. **Evidencias y cierre (10 min):** análisis, commits y documentación.
+1. **Observar antes de animar (10 min):** en una app de referencia, quitar mentalmente cada animación y decir qué información se pierde.
+2. **Animaciones implícitas (20 min):** estado anterior y nuevo, `duration`, `curve` y propiedades animables.
+3. **Microinteracciones con propósito (25 min):** marcar como hecha, barra de progreso y mensaje de logro.
+4. **`Hero` y transiciones (25 min):** etiqueta estable, transición de ruta y verificación del regreso.
+5. **Rendimiento (15 min):** modo *profile*, DevTools y propiedades costosas.
+6. **Movimiento reducido y accesibilidad (20 min):** activar el ajuste del sistema, probar la app y corregir.
+7. **Cierre (5 min):** inventario, commits y `flutter analyze`.
 
 ## Fundamentos teóricos
 
-### 1. Animación implícita
+### 1. Movimiento con propósito
 
-Interpola automáticamente entre un valor anterior y uno nuevo cuando cambia una propiedad.
+Una animación se justifica si cumple una función; si no, se quita.
 
-```dart
-AnimatedContainer(
-  duration: const Duration(milliseconds: 250),
-  curve: Curves.easeInOut,
-  padding: EdgeInsets.all(seleccionada ? 20 : 12),
-  decoration: BoxDecoration(
-    color: seleccionada ? Colors.blue : Colors.grey.shade200,
-    borderRadius: BorderRadius.circular(seleccionada ? 20 : 12),
-  ),
-  child: const Text('Película'),
-)
-```
-
-Cuando `seleccionada` cambia y el widget se reconstruye, Flutter anima propiedades compatibles.
-
-### 2. Widgets frecuentes
-
-| Widget | Qué anima | Uso |
+| Función | Pregunta que responde | Ejemplo |
 | --- | --- | --- |
-| `AnimatedContainer` | Decoración, tamaño, padding y alineación | Tarjeta seleccionada |
-| `AnimatedOpacity` | Opacidad | Aparición de metadatos |
-| `AnimatedScale` | Escala | Feedback de selección |
-| `AnimatedSwitcher` | Reemplazo de hijo | Cambiar icono favorito |
-| `AnimatedAlign` | Alineación | Expandir contenido |
-| `AnimatedPadding` | Espaciado | Revelar información |
+| Feedback | ¿Mi acción funcionó? | El check aparece al registrar la actividad |
+| Orientación | ¿A dónde fui y de dónde vengo? | `Hero` y transición al detalle |
+| Atención | ¿Qué cambió? | Aparece el mensaje de logro |
+| Progreso | ¿Cuánto falta? | La barra crece hasta el nuevo valor |
 
-```dart
-AnimatedSwitcher(
-  duration: const Duration(milliseconds: 200),
-  child: esFavorita
-      ? const Icon(Icons.favorite, key: ValueKey('activo'))
-      : const Icon(Icons.favorite_border, key: ValueKey('inactivo')),
-)
-```
+Prueba práctica: *si la elimino, ¿la interfaz sigue siendo clara?* Si la respuesta es sí, probablemente sobra.
 
-Las claves permiten identificar hijos diferentes y ejecutar la transición.
+### 2. Animaciones implícitas
 
-### 3. Duración y curvas
+Interpolan solas entre el valor anterior y el nuevo cuando una propiedad cambia y el widget se reconstruye.
 
-- `Curves.easeIn`: comienza suave y acelera.
-- `Curves.easeOut`: comienza rápido y desacelera.
-- `Curves.easeInOut`: suaviza inicio y final.
-- `Curves.linear`: velocidad constante.
+| Widget | Qué anima | Uso en la app |
+| --- | --- | --- |
+| `AnimatedContainer` | Color, borde, tamaño, padding | Tarjeta completada |
+| `AnimatedOpacity` | Opacidad | Mensaje de logro |
+| `AnimatedScale` | Escala | Feedback de una selección |
+| `AnimatedSwitcher` | Reemplazo de un hijo por otro | Ícono pendiente a hecho |
+| `TweenAnimationBuilder` | Cualquier valor `Tween` | Barra de progreso |
 
-Una microinteracción puede iniciar entre 150 y 300 ms; una transición de pantalla puede requerir más. Son referencias, no reglas universales: prueba en dispositivo y evita esperas innecesarias.
+`AnimatedSwitcher` necesita una `Key` distinta en cada hijo para detectar el cambio. `TweenAnimationBuilder` anima desde el valor anterior al nuevo en cada actualización.
 
-### 4. Transición `Hero`
+### 3. Duración y curvas como tokens
 
-`Hero` conecta dos widgets de rutas distintas que comparten `tag`.
+Define los valores una sola vez para que la app sea coherente:
 
-En la tarjeta:
+| Token | Valor de referencia | Uso |
+| --- | --- | --- |
+| `micro` | 150 a 250 ms | Feedback inmediato |
+| `pantalla` | 300 a 400 ms | Transiciones y barras de progreso |
+| `curva` | `Curves.easeOutCubic` | Entradas que desaceleran |
 
-```dart
-Hero(
-  tag: 'poster-${pelicula.id}',
-  child: Image.network(
-    pelicula.posterUrl ?? '',
-    fit: BoxFit.cover,
-  ),
-)
-```
+Son referencias, no reglas: pruébalas en un dispositivo real y evita esperas innecesarias.
 
-En el detalle debe existir otro `Hero` con exactamente el mismo tag y elemento visual correspondiente.
+### 4. `Hero`
 
-- El tag debe ser único dentro de la ruta y usar ID estable.
-- Ambas rutas deben estar en el mismo `Navigator`.
-- Los elementos deben representar el mismo contenido.
-- Evita tags duplicados.
-- Considera placeholders y errores de imágenes remotas.
+Conecta dos widgets de rutas distintas que comparten `tag`. La etiqueta debe ser **única dentro de la ruta y estable**, derivada del identificador (`'icono-actividad-${actividad.id}'`), y ambos lados deben representar el mismo contenido con proporciones parecidas para evitar saltos.
 
-### 5. Transiciones entre rutas
+### 5. Transiciones de navegación
 
-`PageRouteBuilder` permite definir una transición:
+| Opción | Ventaja | Cuidado |
+| --- | --- | --- |
+| Transición estándar de la plataforma | Conserva el gesto de regreso y los gestos nativos | Menos identidad propia |
+| `PageTransitionsTheme` con un constructor propio | Cambia la transición de todas las rutas y mantiene el gesto de iOS si se conserva el constructor de Cupertino | Hay que definirla por plataforma |
+| `PageRouteBuilder` en una ruta puntual | Control total de una pantalla | No incluye automáticamente el gesto de deslizar para volver en iOS: verifícalo |
 
-```dart
-PageRouteBuilder(
-  pageBuilder: (context, animation, secondaryAnimation) =>
-      DetalleScreen(pelicula: pelicula),
-  transitionsBuilder: (context, animation, secondaryAnimation, child) {
-    final curva = CurvedAnimation(
-      parent: animation,
-      curve: Curves.easeOutCubic,
-    );
-    return FadeTransition(
-      opacity: curva,
-      child: SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(0.04, 0),
-          end: Offset.zero,
-        ).animate(curva),
-        child: child,
-      ),
-    );
-  },
-)
-```
+Una transición estándar bien justificada es una decisión válida. La transición complementa la navegación; no la sustituye.
 
-La transición complementa la navegación, no la sustituye. El botón y gesto de regreso deben seguir funcionando.
+### 6. Rendimiento
 
-### 6. Animación y rendimiento
+Un fotograma debe resolverse en unos 16 ms a 60 Hz y 8 ms a 120 Hz. Las propiedades no cuestan lo mismo:
 
-Evita animaciones costosas en cada reconstrucción o animar listas completas sin necesidad. Comprueba el dispositivo real y revisa frames con DevTools.
+| Qué se anima | Costo | Recomendación |
+| --- | --- | --- |
+| Opacidad y transformaciones (escala, desplazamiento) | Bajo | Preferir cuando sea posible |
+| Tamaño y padding | Medio: obliga a recalcular el layout | Usar con moderación y no en listas largas |
+| Sombras, desenfoques y recortes | Alto: repintado costoso | Evitar o limitar a pocos elementos |
+
+Pasa el contenido que no cambia como `child` (en `TweenAnimationBuilder` y `AnimatedBuilder`) para que no se reconstruya en cada fotograma. Mide siempre en modo *profile* (`flutter run --profile`) y en un dispositivo físico; el modo *debug* y los emuladores distorsionan los resultados.
+
+### 7. Movimiento reducido y accesibilidad
+
+Muchas personas activan en el sistema la opción de reducir o eliminar animaciones porque el movimiento les causa mareo o malestar. Flutter la expone con `MediaQuery.disableAnimationsOf(context)`. Las animaciones implícitas **no** la respetan por sí solas: hay que hacerlo en la app.
+
+| Elemento | Con movimiento normal | Con movimiento reducido |
+| --- | --- | --- |
+| Animaciones implícitas | Duración del token | `Duration.zero`: el cambio ocurre al instante |
+| `Hero` | Vuelo del ícono | Desactivado con `HeroMode` |
+| Transición de ruta | Desvanecer y desplazar | Solo un desvanecimiento breve |
+| Animaciones que se repiten | No usarlas | No usarlas |
+
+Otros cuidados:
+
+- **Invisible no es ausente:** un widget con opacidad 0 sigue recibiendo toques. Envuélvelo en `IgnorePointer` mientras esté oculto. Con opacidad 0, `AnimatedOpacity` sí lo oculta de los lectores de pantalla.
+- **Cambios anunciados:** un mensaje que aparece (como el logro) debe estar en un `Semantics(liveRegion: true)` para que se anuncie.
+- **Destellos y bucles:** nada que parpadee más de tres veces por segundo ni movimiento que empiece solo y dure más de cinco segundos sin forma de detenerlo.
+- **No depender del movimiento:** el estado (completada o pendiente) debe verse y leerse sin necesidad de ver la animación.
 
 ## Guía paso a paso
 
-1. Selecciona tres momentos del catálogo donde el movimiento aporte información.
-2. Define estado, propiedad animada y significado para el usuario.
-3. Implementa `AnimatedContainer` para favorito o selección.
-4. Implementa `AnimatedSwitcher` o `AnimatedOpacity` para otro cambio.
-5. Añade `Hero` a la portada de tarjeta y detalle.
-6. Verifica que cada tag sea único y estable.
-7. Implementa una transición de ruta moderada y conserva retorno.
-8. Prueba imágenes lentas y fallidas.
-9. Revisa scroll, contraste y disponibilidad de controles.
-10. Documenta duración, curva, propósito y evidencias.
+### Paso 1: Crear el proyecto y decidir qué animar
 
-## Alternativas y retos opcionales
+```
+flutter create bienestar_diario
+cd bienestar_diario
+git init
+git add .
+git commit -m "chore: crear proyecto bienestar_diario"
+```
 
-- Animación de entrada escalonada en lista corta.
-- Transición compartida para un segundo elemento.
-- Widget reutilizable `BotonFavoritoAnimado`.
-- Comparar dos curvas con una prueba de usabilidad.
-- Explorar `AnimationController` como extensión.
+Antes de programar, completa el inventario con las animaciones previstas:
 
-## Checklist y solución de errores
+| Animación | Qué comunica | Widget | Duración y curva | Con movimiento reducido | Si se elimina |
+| --- | --- | --- | --- | --- | --- |
+| Tarjeta completada | La actividad ya está hecha | `AnimatedContainer` | `micro`, `curva` | Cambio instantáneo | Se pierde la confirmación visual |
+| Check hecho | Acción registrada | `AnimatedSwitcher` | `micro` | Cambio instantáneo | El cambio pasa inadvertido |
+| Barra de progreso | Cuánto falta | `TweenAnimationBuilder` | `pantalla`, `curva` | Salto directo | Pierde la sensación de avance |
+| Mensaje de logro | Meta cumplida | `AnimatedOpacity` | `micro` | Aparece sin fundido | Mensaje brusco |
+| Ícono compartido | Es la misma actividad | `Hero` | transición de ruta | Desactivado | Se pierde la orientación |
 
-- [ ] Dos animaciones implícitas asociadas a cambios reales.
-- [ ] `Hero` usa mismo tag en tarjeta y detalle.
-- [ ] No hay tags duplicados en una ruta.
-- [ ] Retorno y navegación funcionan.
-- [ ] Duraciones y curvas justificadas.
-- [ ] Movimiento no impide tocar ni leer.
-- [ ] Se probaron imágenes cargando y con error.
-- [ ] Evidencias y decisiones documentadas.
+### Paso 2: Tokens y accesibilidad en un solo lugar
+
+`lib/utils/movimiento.dart`:
+
+```
+import 'package:flutter/widgets.dart';
+
+bool reducirMovimiento(BuildContext context) =>
+    MediaQuery.disableAnimationsOf(context);
+
+Duration duracion(BuildContext context, Duration normal) =>
+    reducirMovimiento(context) ? Duration.zero : normal;
+
+abstract final class Movimiento {
+  static const micro = Duration(milliseconds: 200);
+  static const pantalla = Duration(milliseconds: 350);
+  static const curva = Curves.easeOutCubic;
+}
+```
+
+Todas las animaciones de la app pasan su duración por `duracion(context, ...)`: así la preferencia se respeta en un solo punto.
+
+### Paso 3: Modelo y estado
+
+```
+class Actividad {
+  final int id;
+  final String nombre;
+  final IconData icono;
+  final int meta;
+  final String unidad;
+
+  const Actividad({
+    required this.id,
+    required this.nombre,
+    required this.icono,
+    required this.meta,
+    required this.unidad,
+  });
+}
+
+class RutinaController extends ChangeNotifier {
+  final List<Actividad> actividades = const [
+    Actividad(id: 1, nombre: 'Caminar', icono: Icons.directions_walk, meta: 30, unidad: 'min'),
+    Actividad(id: 2, nombre: 'Meditar', icono: Icons.self_improvement, meta: 10, unidad: 'min'),
+    Actividad(id: 3, nombre: 'Beber agua', icono: Icons.water_drop, meta: 8, unidad: 'vasos'),
+    Actividad(id: 4, nombre: 'Estirar', icono: Icons.accessibility_new, meta: 10, unidad: 'min'),
+  ];
+
+  final Map<int, int> _progreso = {};
+
+  int progresoDe(Actividad a) => _progreso[a.id] ?? 0;
+  bool estaCompleta(Actividad a) => progresoDe(a) >= a.meta;
+  double get avanceDelDia =>
+      actividades.where(estaCompleta).length / actividades.length;
+
+  void registrar(Actividad a, int cantidad) {
+    _progreso[a.id] = (progresoDe(a) + cantidad).clamp(0, a.meta).toInt();
+    notifyListeners();
+  }
+
+  void deshacer(Actividad a) {
+    _progreso[a.id] = 0;
+    notifyListeners();
+  }
+}
+```
+
+### Paso 4: Tarjeta con `AnimatedContainer`, `AnimatedSwitcher` y `Hero`
+
+`lib/widgets/tarjeta_actividad.dart`:
+
+```
+class TarjetaActividad extends StatelessWidget {
+  const TarjetaActividad({
+    super.key,
+    required this.actividad,
+    required this.progreso,
+    required this.onTap,
+  });
+
+  final Actividad actividad;
+  final int progreso;
+  final VoidCallback onTap;
+
+  bool get completa => progreso >= actividad.meta;
+
+  @override
+  Widget build(BuildContext context) {
+    final colores = Theme.of(context).colorScheme;
+    final estado = completa ? 'completada' : 'pendiente';
+
+    return Semantics(
+      button: true,
+      label: '${actividad.nombre}, $progreso de ${actividad.meta} ${actividad.unidad}, $estado',
+      child: ExcludeSemantics(
+        child: AnimatedContainer(
+          key: const ValueKey('fondo-tarjeta'),
+          duration: duracion(context, Movimiento.micro),
+          curve: Movimiento.curva,
+          decoration: BoxDecoration(
+            color: completa ? colores.primaryContainer : colores.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: completa ? colores.primary : Colors.transparent,
+              width: 2,
+            ),
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    HeroMode(
+                      enabled: !reducirMovimiento(context),
+                      child: Hero(
+                        tag: 'icono-actividad-${actividad.id}',
+                        child: CircleAvatar(radius: 28, child: Icon(actividad.icono)),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        actividad.nombre,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    AnimatedSwitcher(
+                      duration: duracion(context, Movimiento.micro),
+                      transitionBuilder: (child, animation) =>
+                          ScaleTransition(scale: animation, child: child),
+                      child: completa
+                          ? Icon(Icons.check_circle, key: const ValueKey('hecha'), color: colores.primary)
+                          : Icon(Icons.radio_button_unchecked, key: const ValueKey('pendiente'), color: colores.outline),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+Tres detalles a observar: el estado se comunica también por ícono y por la etiqueta semántica, no solo por color; el `Material` transparente deja ver el efecto de toque sobre el color animado; y el área táctil de la fila supera los 48 dp.
+
+```
+git add .
+git commit -m "feat: tarjeta de actividad con animaciones implicitas y hero"
+```
+
+### Paso 5: Detalle con progreso y mensaje de logro
+
+En `DetalleActividadScreen`, el ícono grande usa el **mismo** `tag` que la tarjeta. La barra de progreso y el mensaje de logro son las otras dos animaciones:
+
+```
+HeroMode(
+  enabled: !reducirMovimiento(context),
+  child: Hero(
+    tag: 'icono-actividad-${actividad.id}',
+    child: CircleAvatar(radius: 56, child: Icon(actividad.icono, size: 56)),
+  ),
+),
+
+TweenAnimationBuilder<double>(
+  tween: Tween<double>(end: (progreso / actividad.meta).clamp(0.0, 1.0)),
+  duration: duracion(context, Movimiento.pantalla),
+  curve: Movimiento.curva,
+  builder: (context, valor, _) => LinearProgressIndicator(value: valor, minHeight: 12),
+),
+
+IgnorePointer(
+  ignoring: !completa,
+  child: AnimatedOpacity(
+    opacity: completa ? 1 : 0,
+    duration: duracion(context, Movimiento.micro),
+    child: Semantics(
+      liveRegion: true,
+      child: Row(
+        children: [
+          const Text('¡Meta del día completada!'),
+          TextButton(
+            onPressed: () => controller.deshacer(actividad),
+            child: const Text('Deshacer'),
+          ),
+        ],
+      ),
+    ),
+  ),
+),
+```
+
+El botón *Registrar* llama a `controller.registrar(actividad, paso)` y el detalle escucha al controlador con `ListenableBuilder`. El resumen muestra `avanceDelDia` con otro `TweenAnimationBuilder`, de modo que al volver se ve cómo avanzó el día. Observa el uso de `IgnorePointer`: sin él, el botón *Deshacer* seguiría recibiendo toques estando invisible.
+
+### Paso 6: Transición de navegación
+
+Opción A (recomendada): una transición propia para todas las rutas Android y el comportamiento nativo en iOS, que conserva su gesto de regreso.
+
+```
+class TransicionSuave extends PageTransitionsBuilder {
+  const TransicionSuave();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      return FadeTransition(opacity: animation, child: child);
+    }
+    final curva = animation.drive(CurveTween(curve: Movimiento.curva));
+    return FadeTransition(
+      opacity: curva,
+      child: SlideTransition(
+        position: curva.drive(
+          Tween<Offset>(begin: const Offset(0.04, 0), end: Offset.zero),
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+```
+
+```
+MaterialApp(
+  theme: ThemeData(
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: TransicionSuave(),
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      },
+    ),
+  ),
+  home: const ResumenScreen(),
+)
+```
+
+Se navega con `Navigator.push(context, MaterialPageRoute(builder: (_) => ...))` y el `Hero` funciona sin cambios. Opción B: mantener la transición estándar y justificarlo en el README (conserva el gesto predictivo de Android y los gestos nativos). Si usas `PageRouteBuilder`, verifica manualmente el regreso en iOS.
+
+```
+git add .
+git commit -m "feat: transicion de navegacion con alternativa de movimiento reducido"
+```
+
+### Paso 7: Pruebas de widgets
+
+`test/animaciones_test.dart`:
+
+```
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:bienestar_diario/utils/movimiento.dart';
+import 'package:bienestar_diario/widgets/tarjeta_actividad.dart';
+// y los imports del modelo, el controlador y la app
+
+Widget app(Widget hijo, {bool reducir = false}) => MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: reducir),
+        child: child!,
+      ),
+      home: Scaffold(body: hijo),
+    );
+
+const caminar = Actividad(
+  id: 1, nombre: 'Caminar', icono: Icons.directions_walk, meta: 30, unidad: 'min',
+);
+
+void main() {
+  testWidgets('con movimiento reducido las duraciones son cero', (tester) async {
+    await tester.pumpWidget(app(
+      TarjetaActividad(actividad: caminar, progreso: 0, onTap: () {}),
+      reducir: true,
+    ));
+
+    final fondo = tester.widget<AnimatedContainer>(
+      find.byKey(const ValueKey('fondo-tarjeta')),
+    );
+    expect(fondo.duration, Duration.zero);
+  });
+
+  testWidgets('al completar la actividad cambia el ícono', (tester) async {
+    await tester.pumpWidget(app(
+      TarjetaActividad(actividad: caminar, progreso: 0, onTap: () {}),
+    ));
+    expect(find.byKey(const ValueKey('pendiente')), findsOneWidget);
+
+    await tester.pumpWidget(app(
+      TarjetaActividad(actividad: caminar, progreso: 30, onTap: () {}),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('hecha')), findsOneWidget);
+  });
+
+  testWidgets('navegar al detalle con Hero no lanza excepciones', (tester) async {
+    await tester.pumpWidget(AppBienestar(controller: RutinaController()));
+
+    await tester.tap(find.text('Caminar'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.byType(DetalleActividadScreen), findsOneWidget);
+  });
+}
+```
+
+Adapta `AppBienestar` y `DetalleActividadScreen` a los nombres de tu proyecto. Evita animaciones infinitas: `pumpAndSettle` nunca terminaría.
+
+```
+flutter analyze
+flutter test
+git add .
+git commit -m "test: probar movimiento reducido, estados y navegacion con hero"
+```
+
+### Paso 8: Rendimiento con DevTools
+
+1. Ejecuta `flutter run --profile` en un dispositivo físico y abre DevTools.
+2. En **Performance**, graba el recorrido completo: abrir una actividad, registrar progreso hasta completarla y volver al resumen.
+3. Revisa el gráfico de fotogramas: busca barras fuera del presupuesto de 16 ms (o 8 ms a 120 Hz) y anota cuándo ocurren.
+4. Prueba una variante (por ejemplo, la transición con y sin desplazamiento, o una sombra animada) y compara.
+5. Ajusta lo que haga falta y vuelve a medir.
+
+| Momento del flujo | Tiempo de fotograma más alto | Hallazgo | Ajuste | Medición después |
+| --- | --- | --- | --- | --- |
+| Abrir el detalle | ... | ... | ... | ... |
+| Completar la actividad | ... | ... | ... | ... |
+| Volver al resumen | ... | ... | ... | ... |
+
+### Paso 9: Probar con movimiento reducido
+
+Activa en el dispositivo la opción de reducir o quitar animaciones (en Android, *Quitar animaciones* en Accesibilidad; en iOS, *Reducir movimiento*) y recorre el flujo completo.
+
+| Elemento | Resultado esperado | Resultado observado |
+| --- | --- | --- |
+| Tarjeta y check | Cambian al instante | ... |
+| Barra de progreso | Salta al nuevo valor | ... |
+| `Hero` | No hay vuelo del ícono | ... |
+| Transición de pantalla | Solo desvanecimiento | ... |
+| Controles y lectura | Todo disponible y legible | ... |
+
+También verifica con un lector de pantalla (TalkBack o VoiceOver) que la etiqueta de cada tarjeta incluye su estado y que el mensaje de logro se anuncia.
+
+### Paso 10: Documentar y publicar
+
+El `README.md` incluye el inventario completo del Paso 1 con valores reales, la tabla de rendimiento, la tabla de movimiento reducido y las decisiones sobre la transición.
+
+```
+git add .
+git commit -m "docs: documentar inventario de animaciones, rendimiento y accesibilidad"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/bienestar_diario.git
+git push -u origin main
+```
+
+## Retos opcionales
+
+1. **Entrada escalonada** de las tarjetas de la lista, desactivada con movimiento reducido.
+2. **`flightShuttleBuilder`** para personalizar el vuelo del `Hero` (por ejemplo, rotar el ícono) respetando el ajuste del sistema.
+3. **`BotonRegistrarAnimado`** reutilizable con su propia ficha de propósito.
+4. **Prueba de usabilidad:** compara dos curvas o duraciones con tres compañeros y registra cuál entienden mejor.
+5. **Ajuste dentro de la app** para reducir el movimiento, combinado con la preferencia del sistema.
+6. **`AnimationController`** para una animación explícita puntual (por ejemplo, un anillo de progreso) con su ficha y su alternativa.
+
+## Checklist y errores frecuentes
+
+- [ ] `AnimatedContainer`, `AnimatedOpacity` y `Hero` ligados a estados reales.
+- [ ] Dos microinteracciones con ficha de propósito.
+- [ ] `Hero` con etiqueta única y estable en tarjeta y detalle.
+- [ ] Transición personalizada o estándar justificada, con regreso verificado.
+- [ ] Todas las duraciones pasan por `duracion(context, ...)`.
+- [ ] `Hero` y transición con alternativa de movimiento reducido.
+- [ ] Sin bucles ni destellos; lo invisible no recibe toques.
+- [ ] Medición en modo *profile* documentada.
+- [ ] 3 pruebas en verde, inventario completo y 4 evidencias.
 
 | Problema | Causa probable | Acción |
 | --- | --- | --- |
-| Multiple heroes share same tag | Tag duplicado | Usar ID único |
-| Hero no se anima | Tags distintos o Navigator diferente | Verificar rutas y tags |
-| Imagen salta | Tamaño o ajuste distinto | Mantener proporción y `fit` |
-| Switcher no anima | Hijo conserva identidad | Asignar `Key` distinta |
-| Animación no cambia | Estado no se actualiza | Revisar `setState` o Provider |
-| Scroll entrecortado | Demasiados elementos animados | Reducir y medir con DevTools |
+| `There are multiple heroes that share the same tag` | Etiqueta repetida en la misma ruta | Incluir el identificador único en el `tag` |
+| El `Hero` no vuela | Etiquetas distintas o rutas en otro `Navigator` | Comparar etiquetas y navegar con el mismo `Navigator` |
+| El ícono salta durante el vuelo | Tamaño o ajuste distintos en cada lado | Mantener proporciones y estructura iguales |
+| `AnimatedSwitcher` no anima | Los hijos conservan la misma identidad | Asignar una `Key` distinta a cada hijo |
+| `AnimatedContainer` no anima | Cambia el tipo o la clave del widget en cada reconstrucción | Mantener el mismo widget y cambiar solo sus propiedades |
+| El efecto de toque no se ve | El color del contenedor tapa la tinta | Usar `Material(type: MaterialType.transparency)` bajo el contenedor |
+| Un botón invisible sigue funcionando | La opacidad 0 no bloquea toques | Envolver en `IgnorePointer` mientras esté oculto |
+| No se puede volver deslizando en iOS | `PageRouteBuilder` sin gesto nativo | Usar `PageTransitionsTheme` con `CupertinoPageTransitionsBuilder` o la ruta estándar |
+| `pumpAndSettle` agota el tiempo | Hay una animación infinita | Quitar el bucle o usar `pump(Duration)` |
+| El scroll se entrecorta | Demasiados elementos animados o sombras costosas | Reducir, simplificar y medir en modo *profile* |
 
-## Recursos y documentación
+## Recursos
 
-- [Flutter: Implicit animations](https://docs.flutter.dev/ui/animations/implicit-animations)
-- [Flutter: Hero animations](https://docs.flutter.dev/ui/animations/hero-animations)
-- [Flutter: Animation and motion](https://docs.flutter.dev/ui/animations)
-- [API `AnimatedContainer`](https://api.flutter.dev/flutter/widgets/AnimatedContainer-class.html)
-- [API `AnimatedSwitcher`](https://api.flutter.dev/flutter/widgets/AnimatedSwitcher-class.html)
-- [API `PageRouteBuilder`](https://api.flutter.dev/flutter/widgets/PageRouteBuilder-class.html)
+- [Flutter: animaciones implícitas](https://docs.flutter.dev/ui/animations/implicit-animations)
+- [Flutter: animaciones Hero](https://docs.flutter.dev/ui/animations/hero-animations)
+- [Flutter: animaciones y movimiento](https://docs.flutter.dev/ui/animations)
+- [Flutter: accesibilidad](https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility)
+- [API de `MediaQuery.disableAnimationsOf`](https://api.flutter.dev/flutter/widgets/MediaQuery/disableAnimationsOf.html)
+- [API de `PageTransitionsTheme`](https://api.flutter.dev/flutter/material/PageTransitionsTheme-class.html)
+- [Rendimiento en Flutter](https://docs.flutter.dev/perf)
 
 ## Reflexión final
 
-Una animación bien diseñada hace visible una relación, confirma una acción o ayuda a orientarse. Antes de agregar movimiento, pregúntate qué información comunica y si la interfaz sería menos clara sin él.
+- ¿Qué animación elimináste o simplificaste después de preguntarte qué comunicaba, y qué cambió en la experiencia?
+- ¿Qué ve y qué oye una persona que usa la app con movimiento reducido y lector de pantalla, y qué información podría faltarle?
+- Si el flujo fuera más largo, ¿qué medirías primero para saber si el movimiento está costando fluidez?

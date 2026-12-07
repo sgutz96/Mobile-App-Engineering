@@ -1,243 +1,630 @@
-# Clase 13: Persistencia de datos con `shared_preferences` y `sqflite`
+# Clase 13: Persistencia de datos
 
-En esta sesión la aplicación deja de olvidar las decisiones del usuario al cerrarse. Se introducen dos mecanismos de almacenamiento local: preferencias sencillas con `shared_preferences` y datos estructurados con SQLite mediante `sqflite`.
-
-## Contenido
-- [Objetivo](#objetivo)
-- [Tarea](#tarea)
-- [Fundamentos UX/UI](#fundamentos-uxui)
-- [Rúbrica de evaluación](#rúbrica-de-evaluación)
-- [Dinámica de clase](#dinámica-de-clase)
-- [Fundamentos teóricos](#fundamentos-teóricos)
-- [Guía paso a paso](#guía-paso-a-paso)
-- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
-- [Checklist y solución de errores](#checklist-y-solución-de-errores)
-- [Recursos y documentación](#recursos-y-documentación)
-- [Reflexión final](#reflexión-final)
+La app deja de olvidar. En esta clase se decide **qué se guarda y dónde**: las preferencias simples van en `shared_preferences` y los datos estructurados en SQLite con `sqflite`. El laboratorio principal es un CRUD completo que sobrevive al cierre de la aplicación y funciona sin conexión.
 
 ## Objetivo
 
-Implementar persistencia local para conservar información entre ejecuciones. Se diferencian los datos simples de configuración, adecuados para `shared_preferences`, de los datos estructurados que requieren consultas y modificaciones, adecuados para SQLite con `sqflite`.
+- **Diferenciar preferencias y datos estructurados** y justificar cada decisión de almacenamiento.
+- **Mantener `shared_preferences`** para configuración sencilla.
+- **Trabajar SQLite con `sqflite`** como práctica estructurada principal: tabla, clave primaria, restricciones y versión.
+- **Introducir las operaciones CRUD:** crear, leer, actualizar y eliminar.
+- **Trabajar el funcionamiento offline:** la app usa los datos guardados cuando no hay conexión y deja claro sus límites.
 
-Se trabajan **Flutter** (lectura y escritura local), **Clean Code** (servicio/repositorio), **UX/UI** (continuidad y feedback) y **Evaluación de app** (pruebas de cierre, reapertura, actualización y eliminación).
+**Entregable:** una app cuya información persiste después de cerrarla por completo (ejercicio asignado: `agenda_viajes`).
 
-### Cambio pedagógico
+> **Requisito técnico:** Flutter 3.35 o superior y Dart 3.x. `sqflite` soporta Android, iOS y macOS; para web o escritorio Windows y Linux se necesita otra configuración (por ejemplo `sqflite_common_ffi`). Verifica en pub.dev los destinos soportados.
 
-La persistencia se organiza alrededor de necesidades reales: preferencias simples con `shared_preferences` y datos estructurados con SQLite. El laboratorio principal será CRUD, recuperación al abrir y funcionamiento offline limitado a datos existentes. No duplicar ambos sistemas en profundidad: SQLite es la práctica estructurada principal.
+## Ejercicio asignado: Agenda de viajes guardada
 
-### Ejercicio asignado: Agenda de viajes guardada
+Crea desde cero `flutter create agenda_viajes`. La persona registra destinos que quiere visitar, los edita, los marca como visitados y los elimina. Además, la app recuerda cómo prefiere ver la lista. Al cerrar y reabrir, —incluso sin internet— todo sigue ahí.
 
-Esta clase empieza desde cero con `flutter create agenda_viajes`. Guarda una preferencia de unidad o región y destinos favoritos en SQLite. La reapertura debe conservar configuraciones y la lista de destinos; no continúes el proyecto de transporte.
+No se continúa el proyecto de la clase anterior ni se usa una API remota: la agenda es 100 % local, lo que hace natural el trabajo offline.
 
-> **Requisito técnico:** Crear una app nueva con Flutter 3.35 o superior y Dart 3.x. Instalar `shared_preferences` y `sqflite path`. `sqflite` está orientado principalmente a plataformas móviles; verifica los destinos soportados.
+### Requisitos obligatorios
 
-## Tarea
+1. **Clasificación documentada:** tabla en el `README.md` que indique qué dato se guarda en `shared_preferences`, cuál en SQLite y por qué.
+2. **`shared_preferences`:** al menos dos preferencias tipadas (por ejemplo orden de la lista y vista compacta), con valor inicial razonable, restauradas al iniciar.
+3. **SQLite:** tabla `destinos` con clave primaria, restricción `UNIQUE`, versión de base de datos y modelo con `toMap` y `fromMap`.
+4. **CRUD completo:** crear (formulario), leer (lista ordenada según la preferencia), actualizar (nota y estado visitado) y eliminar. Un destino repetido muestra un mensaje claro.
+5. **Separación y estado:** el SQL vive en un repositorio; las pantallas no ejecutan consultas. El estado se maneja con `ChangeNotifier`, con una sola fuente de verdad y confirmación solo después de que la operación termina bien.
+6. **Offline:** la app funciona en modo avión con los datos guardados, indica que son locales y documenta qué no funciona sin conexión.
+7. **Pruebas:** al menos 4 pruebas automatizadas (CRUD en memoria, duplicado, reapertura con archivo y preferencias) más la prueba manual de cierre completo y modo avión.
+8. **Git, documentación y evidencias:** mínimo 3 commits semánticos, `flutter analyze` y `flutter test` sin errores, esquema y operaciones en el `README.md`, y capturas en `docs/`: `destinos-guardados.png`, `preferencias-app.png`, `reapertura-sin-conexion.png` y `agenda-vacia.png`.
 
-### Los destinos guardados deben sobrevivir al cierre
-
-Crea desde cero una agenda de viajes local. Implementa preferencias y una tabla SQLite para que el usuario marque destinos como favoritos, cierre la aplicación y los encuentre nuevamente al abrirla.
-
-### Requisitos obligatorios del entregable
-
-1. **`shared_preferences`:** guardar al menos una preferencia sencilla (vista, orden o tema) y recuperarla al iniciar.
-2. **SQLite:** configurar `sqflite` y crear una tabla `favoritos`. Como mínimo, almacenar identificador estable y campos necesarios para representar el elemento cuando no haya conexión.
-3. **CRUD:** insertar, consultar y eliminar favoritos. Evitar duplicados mediante clave primaria o restricción `UNIQUE`.
-4. **Separación:** encapsular apertura de base de datos y consultas en un servicio/repositorio. Las pantallas no ejecutan SQL.
-5. **Integración con Provider:** cargar favoritos al iniciar y sincronizar almacenamiento y UI al agregar o quitar.
-6. **Prueba de persistencia:** demostrar que los favoritos se conservan después de cerrar completamente y volver a abrir la app. Probar eliminación y lista vacía.
-7. **Documentación:** explicar esquema, claves, operaciones y carga inicial. Guardar `docs/favoritos-guardados.png`, `docs/preferencias-app.png` y `docs/favoritos-reapertura.png`.
-8. **Git y calidad:** mínimo 3 commits semánticos; ejecutar `flutter analyze` y pruebas disponibles. No subir datos privados ni archivos temporales.
-
-**Alcance:** `shared_preferences` es para preferencias simples, no sustituye una base de datos. SQLite almacena favoritos estructurados. El modo sin conexión se limita a la información guardada localmente; no significa que toda la API funcione offline.
+> **Alcance:** `shared_preferences` no sustituye una base de datos. El modo offline se limita a la información guardada localmente. El caché de datos remotos queda como reto opcional.
 
 ## Fundamentos UX/UI
 
-- **Continuidad:** una preferencia debe mantenerse después de reiniciar.
-- **Feedback:** la interfaz refleja si se guardó o quitó un favorito.
-- **Confianza:** no confirmes una operación antes de conocer su resultado.
-- **Estado vacío:** explica cómo agregar el primer favorito y permite volver al catálogo.
-- **Resiliencia:** si la base falla, informa el problema y evita mostrar datos falsos.
-- **Privacidad:** guarda lo necesario; no almacenes credenciales sensibles en preferencias simples.
+- **Continuidad:** la preferencia y los datos se conservan tras reiniciar.
+- **Feedback honesto:** el mensaje de éxito aparece después de guardar, no antes.
+- **Estado vacío útil:** explica cómo agregar el primer destino y ofrece la acción para hacerlo.
+- **Transparencia offline:** una indicación discreta como *Guardado en este dispositivo* evita dudas.
+- **Resiliencia:** si la base falla, se informa y no se muestran datos falsos.
+- **Privacidad:** se guarda lo necesario; nada sensible en preferencias simples y sin cifrar.
 
 ## Rúbrica de evaluación
 
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. `shared_preferences`** | Guarda y recupera preferencia tipada con valor inicial razonable. | Funciona, pero falta recuperación o valor inicial. | Guarda, pero no restaura correctamente. | No implementa. | **/ 1.0** |
-| **2. SQLite y modelo** | Tabla y modelo correctos, ID único y esquema documentado. | Base funcional con validaciones incompletas. | Estructura frágil o datos duplicados. | No crea base. | **/ 1.0** |
-| **3. CRUD e integración** | Agregar, consultar y quitar actualiza almacenamiento y vistas. | Operaciones principales con inconsistencias menores. | UI y base se desincronizan. | No gestiona favoritos. | **/ 1.0** |
-| **4. UX/UI y pruebas** | Evidencia cierre/reapertura, vacío, errores y feedback. | Prueba persistencia básica. | No demuestra reapertura o feedback confuso. | No prueba. | **/ 1.0** |
-| **5. Clean Code, Git y documentación** | Servicio aislado, README y ≥3 commits semánticos. | Documentación o commits incompletos. | SQL mezclado con widgets. | No entrega. | **/ 1.0** |
+| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) |
+| --- | --- | --- | --- | --- |
+| **1. Preferencias y clasificación** | Dos preferencias tipadas con valor inicial, restauradas al iniciar, y tabla que justifica qué va en cada almacenamiento. | Funciona pero falta valor inicial, restauración o justificación. | Guarda sin restaurar o usa preferencias para colecciones. | No implementa. |
+| **2. SQLite y modelo** | Tabla con clave primaria, `UNIQUE`, versión y `toMap`/`fromMap`, esquema documentado. | Base funcional con validaciones incompletas. | Esquema frágil o datos duplicados. | No crea la base. |
+| **3. CRUD y sincronización** | Crear, leer, actualizar y eliminar actualizan base y vista sin desincronizarse; manejo de duplicados. | Operaciones principales con inconsistencias menores o sin actualizar. | La interfaz y la base se desincronizan. | No gestiona datos. |
+| **4. Offline, UX y pruebas** | Reapertura, modo avión, estado vacío, errores y feedback demostrados; 4 pruebas en verde. | Prueba de persistencia básica o pocas pruebas. | No demuestra reapertura o el feedback confunde. | No prueba. |
+| **5. Clean Code, Git y documentación** | Repositorio aislado, README completo, 4 capturas y 3 o más commits semánticos. | Documentación o commits incompletos. | SQL dentro de widgets. | No entrega. |
 
-## Dinámica de clase
+## Dinámica de clase (120 minutos)
 
-**Duración: 120 minutos. Modalidad:** demostración, laboratorio y prueba de reapertura.
-
-1. **¿Qué debe recordar la app? (10 min):** clasificar preferencias, favoritos y datos remotos.
-2. **Preferencias simples (20 min):** instalar `shared_preferences`, guardar una opción y recuperarla al inicio.
-3. **SQLite (25 min):** explicar tabla, columnas, clave primaria, tipos y restricciones.
-4. **Repositorio CRUD (30 min):** insertar, consultar y eliminar; convertir filas en modelos.
-5. **Provider y prueba real (25 min):** integrar persistencia, cerrar y reabrir.
-6. **Revisión (10 min):** duplicados, estados vacíos, análisis estático y evidencias.
+1. **¿Qué debe recordar la app? (10 min):** clasificar preferencias, datos estructurados, datos remotos y credenciales.
+2. **Preferencias simples (15 min):** `shared_preferences`, claves, tipos y valores iniciales.
+3. **SQLite (25 min):** tabla, columnas, clave primaria, `UNIQUE`, versión y modelo con `toMap` y `fromMap`.
+4. **CRUD con repositorio (30 min):** insertar, consultar, actualizar y eliminar con consultas parametrizadas.
+5. **Estado, offline y pruebas (35 min):** `ChangeNotifier`, carga inicial, cierre completo, modo avión y pruebas con base en memoria.
+6. **Cierre (5 min):** análisis estático, evidencias y commits.
 
 ## Fundamentos teóricos
 
-### 1. Elegir el almacenamiento
+### 1. Qué se guarda y dónde
 
-| Tipo de dato | Ejemplo | Solución |
-| --- | --- | --- |
-| Preferencia simple | Vista compacta, orden | `shared_preferences` |
-| Colección estructurada | Favoritos | SQLite (`sqflite`) |
-| Datos remotos | Catálogo del servicio | API / caché |
-| Credencial | Token privado | Almacenamiento seguro especializado |
+| Tipo de dato | Ejemplo | Solución | Por qué |
+| --- | --- | --- | --- |
+| Preferencia simple | Vista compacta, orden de la lista | `shared_preferences` | Pocos valores sueltos y lectura directa por clave |
+| Colección estructurada | Destinos de la agenda | SQLite (`sqflite`) | Varias filas, consultas, orden y modificación |
+| Datos remotos | Respuesta de una API | API y, si hace falta, caché | La fuente de verdad está en el servidor |
+| Credencial o token | Clave privada | Almacenamiento seguro especializado | Las preferencias no están cifradas |
+
+Regla práctica: si es un valor suelto de configuración, preferencias; si son filas que se listan, filtran, editan o eliminan, SQLite.
 
 ### 2. `shared_preferences`
 
-Adecuado para valores sencillos como `bool`, `int`, `double`, `String` y listas de texto. No es una base relacional ni debe almacenar grandes colecciones de objetos.
-
-```dart
-import 'package:shared_preferences/shared_preferences.dart';
-
-class PreferenciasService {
-  Future<void> guardarVistaCompacta(bool valor) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('vista_compacta', valor);
-  }
-
-  Future<bool> obtenerVistaCompacta() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool('vista_compacta') ?? false;
-  }
-}
-```
-
-Las operaciones son asíncronas. La pantalla debe contemplar la lectura inicial y no asumir que el valor ya está disponible en el primer `build`.
+Guarda `bool`, `int`, `double`, `String` y listas de texto, por clave. Es asíncrono: la pantalla debe contemplar la lectura inicial y no asumir que el valor ya está en el primer `build`. (El paquete también ofrece una API más reciente, `SharedPreferencesAsync`; esta clase usa la clásica.)
 
 ### 3. SQLite con `sqflite`
 
-SQLite es una base de datos relacional local. La información se organiza en tablas y filas.
-
-```dart
-import 'package:sqflite/sqflite.dart';
-import 'package:path/path.dart';
-
-Future<Database> abrirBaseDatos() async {
-  final ruta = join(await getDatabasesPath(), 'catalogo.db');
-  return openDatabase(
-    ruta,
-    version: 1,
-    onCreate: (db, version) async {
-      await db.execute('''
-        CREATE TABLE favoritos (
-          id INTEGER PRIMARY KEY,
-          titulo TEXT NOT NULL,
-          poster_url TEXT
-        )
-      ''');
-    },
-  );
-}
-```
-
-El ejemplo guarda una copia mínima para identificar y mostrar el favorito. Adapta columnas y tipos al modelo real. El identificador remoto debe ser estable y único.
+Base de datos relacional local: tablas, filas y columnas. Conceptos que se trabajan: **clave primaria** (identifica cada fila), **`UNIQUE`** (evita duplicados), **`NOT NULL`**, tipos (`INTEGER`, `TEXT`; SQLite no tiene `bool`, se guarda como 0 o 1) y **versión** de la base.
 
 ### 4. CRUD
 
-| Operación | SQL conceptual | Método |
+| Operación | SQL conceptual | Método de `sqflite` |
 | --- | --- | --- |
 | Create | `INSERT` | `db.insert()` |
 | Read | `SELECT` | `db.query()` |
 | Update | `UPDATE` | `db.update()` |
 | Delete | `DELETE` | `db.delete()` |
 
-```dart
-Future<void> guardarFavorito(
-  Database db,
-  Map<String, Object?> fila,
-) async {
-  await db.insert(
-    'favoritos',
-    fila,
-    conflictAlgorithm: ConflictAlgorithm.replace,
-  );
-}
+Usa siempre `where` con `whereArgs` (consultas parametrizadas) y nunca concatenes texto del usuario dentro de una sentencia SQL.
+
+### 5. Estado y fuente única de verdad
+
+La base de datos es la fuente de verdad. El controlador escribe en el repositorio y, **solo si la operación termina bien**, vuelve a leer la lista y notifica. Así la interfaz nunca muestra algo que no se guardó.
+
+### 6. Funcionamiento offline
+
+| Funciona sin conexión | No funciona sin conexión |
+| --- | --- |
+| Ver, crear, editar y eliminar destinos guardados | Cualquier dato que dependa de un servidor |
+| Restaurar preferencias | Sincronizar con otros dispositivos |
+
+En esta app todo es local, por eso es *offline-first* de forma natural. Cuando una app combina API y persistencia, el patrón es: intentar la red, guardar el resultado y, si falla, mostrar lo último guardado con la fecha de actualización (reto opcional).
+
+### 7. Versionado y migraciones
+
+Cuando cambie el esquema, incrementa `version` y define `onUpgrade`. No borres la base de cada persona para agregar una columna:
+
 ```
-
-Utiliza consultas parametrizadas mediante `sqflite`; evita concatenar texto del usuario en sentencias SQL.
-
-### 5. Repositorio y estado
-
-La vista no debe conocer SQL. Un repositorio expone `obtenerFavoritos()`, `agregarFavorito()` y `eliminarFavorito(id)`. Provider coordina el estado visible y delega al repositorio.
-
-```text
-Inicio de la app
-   ↓
-FavoritosProvider
-   ↓ carga inicial
-FavoritosRepository
-   ↓
-SQLite
-   ↓
-Lista de favoritos actualizada
+onUpgrade: (db, versionAnterior, versionNueva) async {
+  if (versionAnterior < 2) {
+    await db.execute('ALTER TABLE destinos ADD COLUMN fecha_viaje TEXT');
+  }
+},
 ```
-
-Al agregar un favorito, espera la operación de almacenamiento antes de confirmar el resultado o gestiona explícitamente el estado de guardado y la recuperación si falla. Mantén una única fuente de verdad.
-
-### 6. Versionado y migraciones
-
-Cuando cambie el esquema, incrementa la versión y define `onUpgrade`. No borres la base de cada usuario para agregar una columna: diseña una migración que conserve los datos.
 
 ## Guía paso a paso
 
-1. Crea desde cero el proyecto `agenda_viajes` con `flutter create` y verifica que compile.
-2. Instala `shared_preferences`, `sqflite` y `path`.
-3. Define una preferencia sencilla y su valor inicial.
-4. Crea `PreferenciasService` y prueba lectura/escritura.
-5. Diseña `favoritos` con identificador estable y campos mínimos.
-6. Crea `DatabaseService` o `FavoritosRepository`.
-7. Implementa conversión entre modelo y fila (`toMap` / `fromMap`).
-8. Integra el repositorio con Provider y carga los registros al iniciar.
-9. Conecta tarjetas y pantalla de favoritos con operaciones persistentes.
-10. Cierra completamente la app, vuelve a abrir y verifica los datos.
-11. Prueba quitar un favorito y abrir la pantalla vacía.
-12. Documenta esquema, pruebas y evidencias; registra commits.
+### Paso 1: Crear el proyecto y dependencias
 
-## Alternativas y retos opcionales
+```
+flutter create agenda_viajes
+cd agenda_viajes
+flutter pub add shared_preferences sqflite path
+flutter pub add --dev sqflite_common_ffi
+git init
+git add .
+git commit -m "chore: crear proyecto agenda_viajes"
+```
 
-- Añadir una tabla de historial de consultas.
-- Persistir tema y orden desde una pantalla de ajustes.
-- Crear migración que agregue una columna sin perder favoritos.
-- Exportar/importar favoritos en JSON.
-- Diseñar caché de detalles para consulta sin conexión.
+### Paso 2: Clasificar los datos y preferencias
 
-## Checklist y solución de errores
+Antes de programar, completa la tabla del requisito 1. Para esta agenda:
 
-- [ ] Se distingue entre preferencias y datos estructurados.
-- [ ] Preferencia se recupera al reiniciar.
-- [ ] Base de datos tiene versión.
-- [ ] Tabla evita identificadores duplicados.
-- [ ] CRUD está encapsulado.
-- [ ] Provider carga y sincroniza favoritos.
-- [ ] Se probó cierre y reapertura.
-- [ ] Se documentan esquema y límites offline.
+| Dato | Almacenamiento | Clave o tabla |
+| --- | --- | --- |
+| Orden de la lista | `shared_preferences` | `orden` (texto) |
+| Vista compacta | `shared_preferences` | `vista_compacta` (bool) |
+| Destinos con nota y estado | SQLite | tabla `destinos` |
+
+`lib/services/preferencias_service.dart`:
+
+```
+import 'package:shared_preferences/shared_preferences.dart';
+
+class PreferenciasService {
+  static const _claveOrden = 'orden';
+  static const _claveVistaCompacta = 'vista_compacta';
+
+  Future<String> obtenerOrden() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_claveOrden) ?? 'nombre';
+  }
+
+  Future<void> guardarOrden(String valor) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_claveOrden, valor);
+  }
+
+  Future<bool> obtenerVistaCompacta() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_claveVistaCompacta) ?? false;
+  }
+
+  Future<void> guardarVistaCompacta(bool valor) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_claveVistaCompacta, valor);
+  }
+}
+```
+
+```
+git add .
+git commit -m "feat: agregar preferencias persistentes"
+```
+
+### Paso 3: Modelo
+
+`lib/models/destino.dart`:
+
+```
+class Destino {
+  final int? id;
+  final String nombre;
+  final String pais;
+  final String nota;
+  final bool visitado;
+
+  const Destino({
+    this.id,
+    required this.nombre,
+    required this.pais,
+    this.nota = '',
+    this.visitado = false,
+  });
+
+  Destino copiarCon({String? nota, bool? visitado}) => Destino(
+        id: id,
+        nombre: nombre,
+        pais: pais,
+        nota: nota ?? this.nota,
+        visitado: visitado ?? this.visitado,
+      );
+
+  Map<String, Object?> toMap() => {
+        'id': id,
+        'nombre': nombre,
+        'pais': pais,
+        'nota': nota,
+        'visitado': visitado ? 1 : 0,
+      };
+
+  factory Destino.fromMap(Map<String, Object?> m) => Destino(
+        id: m['id'] as int?,
+        nombre: (m['nombre'] as String?) ?? '',
+        pais: (m['pais'] as String?) ?? '',
+        nota: (m['nota'] as String?) ?? '',
+        visitado: m['visitado'] == 1,
+      );
+}
+```
+
+### Paso 4: Repositorio SQLite con CRUD
+
+`lib/data/repositorio_destinos.dart`:
+
+```
+import 'package:path/path.dart';
+import 'package:sqflite/sqflite.dart';
+import '../models/destino.dart';
+
+class DestinoDuplicado implements Exception {
+  const DestinoDuplicado();
+}
+
+class RepositorioDestinos {
+  final Database _db;
+  RepositorioDestinos(this._db);
+
+  static Future<RepositorioDestinos> abrir({String? ruta}) async {
+    final db = await openDatabase(
+      ruta ?? join(await getDatabasesPath(), 'agenda_viajes.db'),
+      version: 1,
+      onCreate: (db, version) => db.execute('''
+        CREATE TABLE destinos (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          nombre TEXT NOT NULL,
+          pais TEXT NOT NULL,
+          nota TEXT NOT NULL DEFAULT '',
+          visitado INTEGER NOT NULL DEFAULT 0,
+          UNIQUE (nombre, pais)
+        )
+      '''),
+    );
+    return RepositorioDestinos(db);
+  }
+
+  Future<List<Destino>> obtenerTodos({String orden = 'nombre'}) async {
+    final filas = await _db.query(
+      'destinos',
+      orderBy: orden == 'pais' ? 'pais, nombre' : 'nombre',
+    );
+    return filas.map(Destino.fromMap).toList();
+  }
+
+  Future<int> agregar(Destino destino) async {
+    try {
+      return await _db.insert('destinos', destino.toMap());
+    } on DatabaseException catch (e) {
+      if (e.isUniqueConstraintError()) throw const DestinoDuplicado();
+      rethrow;
+    }
+  }
+
+  Future<void> actualizar(Destino destino) async {
+    await _db.update(
+      'destinos',
+      destino.toMap(),
+      where: 'id = ?',
+      whereArgs: [destino.id],
+    );
+  }
+
+  Future<void> eliminar(int id) async {
+    await _db.delete('destinos', where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<void> cerrar() => _db.close();
+}
+```
+
+```
+git add .
+git commit -m "feat: agregar modelo y repositorio SQLite con CRUD"
+```
+
+### Paso 5: Controlador de estado
+
+`lib/state/agenda_controller.dart` coordina preferencias y repositorio. Escribe primero, relee después y notifica:
+
+```
+import 'package:flutter/foundation.dart';
+import '../data/repositorio_destinos.dart';
+import '../models/destino.dart';
+import '../services/preferencias_service.dart';
+
+enum EstadoCarga { cargando, listo, error }
+
+class AgendaController extends ChangeNotifier {
+  final RepositorioDestinos _repo;
+  final PreferenciasService _prefs;
+  AgendaController(this._repo, this._prefs);
+
+  EstadoCarga estado = EstadoCarga.cargando;
+  List<Destino> destinos = [];
+  String orden = 'nombre';
+  bool vistaCompacta = false;
+  String? mensaje;
+
+  Future<void> iniciar() async {
+    try {
+      orden = await _prefs.obtenerOrden();
+      vistaCompacta = await _prefs.obtenerVistaCompacta();
+      destinos = await _repo.obtenerTodos(orden: orden);
+      estado = EstadoCarga.listo;
+    } catch (_) {
+      estado = EstadoCarga.error;
+    }
+    notifyListeners();
+  }
+
+  Future<bool> agregar(Destino destino) async {
+    try {
+      await _repo.agregar(destino);
+      destinos = await _repo.obtenerTodos(orden: orden);
+      mensaje = null;
+      notifyListeners();
+      return true;
+    } on DestinoDuplicado {
+      mensaje = 'Ese destino ya está en tu agenda.';
+    } catch (_) {
+      mensaje = 'No se pudo guardar. Inténtalo de nuevo.';
+    }
+    notifyListeners();
+    return false;
+  }
+
+  Future<void> alternarVisitado(Destino destino) async {
+    await _repo.actualizar(destino.copiarCon(visitado: !destino.visitado));
+    destinos = await _repo.obtenerTodos(orden: orden);
+    notifyListeners();
+  }
+
+  Future<void> eliminar(Destino destino) async {
+    await _repo.eliminar(destino.id!);
+    destinos = await _repo.obtenerTodos(orden: orden);
+    notifyListeners();
+  }
+
+  Future<void> cambiarOrden(String nuevo) async {
+    await _prefs.guardarOrden(nuevo);
+    orden = nuevo;
+    destinos = await _repo.obtenerTodos(orden: orden);
+    notifyListeners();
+  }
+}
+```
+
+Completa `actualizar` la nota con un método equivalente (`editarNota`) y envuelve `alternarVisitado` y `eliminar` con `try/catch` para informar fallos. Si tu curso ya usa `provider`, el mismo controlador se expone con `ChangeNotifierProvider`.
+
+### Paso 6: Interfaz con todos los estados
+
+En `main`, abre la base antes de iniciar la app y captura el fallo:
+
+```
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    final repo = await RepositorioDestinos.abrir();
+    final controller = AgendaController(repo, PreferenciasService())..iniciar();
+    runApp(AgendaApp(controller: controller));
+  } catch (_) {
+    runApp(const AgendaConError());
+  }
+}
+```
+
+La pantalla principal escucha al controlador y distingue cuatro situaciones: cargando, error, agenda vacía y lista con datos.
+
+```
+ListenableBuilder(
+  listenable: controller,
+  builder: (context, _) {
+    switch (controller.estado) {
+      case EstadoCarga.cargando:
+        return const Center(child: CircularProgressIndicator());
+      case EstadoCarga.error:
+        return const Center(child: Text('No pudimos abrir tu agenda.'));
+      case EstadoCarga.listo:
+        if (controller.destinos.isEmpty) {
+          return const Center(
+            child: Text('Aún no tienes destinos. Toca + para agregar el primero.'),
+          );
+        }
+        return ListView.builder(
+          itemCount: controller.destinos.length,
+          itemBuilder: (context, i) {
+            final d = controller.destinos[i];
+            return ListTile(
+              title: Text(d.nombre),
+              subtitle: Text(controller.vistaCompacta ? d.pais : '${d.pais} · ${d.nota}'),
+              leading: Checkbox(
+                value: d.visitado,
+                onChanged: (_) => controller.alternarVisitado(d),
+              ),
+              trailing: IconButton(
+                tooltip: 'Eliminar ${d.nombre}',
+                icon: const Icon(Icons.delete_outline),
+                onPressed: () => controller.eliminar(d),
+              ),
+            );
+          },
+        );
+    }
+  },
+)
+```
+
+Agrega un formulario (`showDialog` con dos `TextField`) que llame a `controller.agregar` y muestre `controller.mensaje` si devuelve `false`, un menú para cambiar el orden, un `Switch` para la vista compacta y, en el pie, el texto *Guardado en este dispositivo*.
+
+```
+git add .
+git commit -m "feat: interfaz de agenda con estados vacio, error y lista"
+```
+
+### Paso 7: Pruebas automatizadas
+
+`test/repositorio_destinos_test.dart` usa una base en memoria y una base en archivo para simular la reapertura:
+
+```
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'package:agenda_viajes/data/repositorio_destinos.dart';
+import 'package:agenda_viajes/models/destino.dart';
+
+void main() {
+  setUpAll(() {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+  });
+
+  const lisboa = Destino(nombre: 'Lisboa', pais: 'Portugal');
+
+  test('agrega y consulta un destino', () async {
+    final repo = await RepositorioDestinos.abrir(ruta: inMemoryDatabasePath);
+    await repo.agregar(lisboa);
+
+    final todos = await repo.obtenerTodos();
+    expect(todos, hasLength(1));
+    expect(todos.first.nombre, 'Lisboa');
+    await repo.cerrar();
+  });
+
+  test('rechaza un destino duplicado', () async {
+    final repo = await RepositorioDestinos.abrir(ruta: inMemoryDatabasePath);
+    await repo.agregar(lisboa);
+
+    expect(repo.agregar(lisboa), throwsA(isA<DestinoDuplicado>()));
+    await repo.cerrar();
+  });
+
+  test('actualiza y elimina', () async {
+    final repo = await RepositorioDestinos.abrir(ruta: inMemoryDatabasePath);
+    final id = await repo.agregar(lisboa);
+
+    await repo.actualizar(
+      Destino(id: id, nombre: 'Lisboa', pais: 'Portugal', visitado: true),
+    );
+    expect((await repo.obtenerTodos()).first.visitado, isTrue);
+
+    await repo.eliminar(id);
+    expect(await repo.obtenerTodos(), isEmpty);
+    await repo.cerrar();
+  });
+
+  test('los datos sobreviven al cerrar y reabrir la base', () async {
+    final carpeta = Directory.systemTemp.createTempSync('agenda_test');
+    final ruta = p.join(carpeta.path, 'agenda.db');
+
+    final primera = await RepositorioDestinos.abrir(ruta: ruta);
+    await primera.agregar(lisboa);
+    await primera.cerrar();
+
+    final segunda = await RepositorioDestinos.abrir(ruta: ruta);
+    expect((await segunda.obtenerTodos()).single.nombre, 'Lisboa');
+    await segunda.cerrar();
+    carpeta.deleteSync(recursive: true);
+  });
+}
+```
+
+`test/preferencias_test.dart`:
+
+```
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:agenda_viajes/services/preferencias_service.dart';
+
+void main() {
+  test('usa valores iniciales cuando no hay nada guardado', () async {
+    SharedPreferences.setMockInitialValues({});
+    expect(await PreferenciasService().obtenerOrden(), 'nombre');
+  });
+
+  test('recupera una preferencia guardada', () async {
+    SharedPreferences.setMockInitialValues({'orden': 'pais'});
+    expect(await PreferenciasService().obtenerOrden(), 'pais');
+  });
+}
+```
+
+```
+flutter analyze
+flutter test
+git add .
+git commit -m "test: probar CRUD, reapertura y preferencias"
+```
+
+### Paso 8: Prueba real en el dispositivo
+
+| Escenario | Cómo probarlo | Resultado esperado |
+| --- | --- | --- |
+| Persistencia | Agregar 3 destinos, cerrar la app por completo (sacarla de recientes) y reabrir | Los 3 destinos siguen en la lista |
+| Preferencias | Cambiar orden y vista, cerrar y reabrir | Se restauran las dos preferencias |
+| Offline | Activar modo avión, cerrar y reabrir | La agenda funciona y se puede crear, editar y eliminar |
+| Duplicado | Agregar dos veces el mismo destino | Mensaje claro y sin segunda fila |
+| Actualización | Marcar visitado, cerrar y reabrir | El estado se conserva |
+| Vacío | Eliminar todos los destinos | Estado vacío con instrucción para agregar |
+| Fallo de base | Forzar una ruta inválida en `abrir` temporalmente | Pantalla de error, sin datos falsos |
+
+### Paso 9: Documentar y publicar
+
+```
+### Qué se guarda y dónde
+| Dato | Almacenamiento | Por qué |
+| :--- | :--- | :--- |
+| ... | ... | ... |
+
+### Esquema SQLite (versión 1)
+| Columna | Tipo | Restricciones |
+| :--- | :--- | :--- |
+| id | INTEGER | PRIMARY KEY AUTOINCREMENT |
+| nombre | TEXT | NOT NULL |
+| pais | TEXT | NOT NULL |
+| nota | TEXT | NOT NULL, valor por defecto vacío |
+| visitado | INTEGER | NOT NULL, 0 o 1 |
+| (nombre, pais) | | UNIQUE |
+
+### Operaciones CRUD
+| Operación | Método del repositorio | Cuándo se usa |
+| :--- | :--- | :--- |
+| ... | ... | ... |
+
+### Funcionamiento offline
+- Qué funciona sin conexión y qué no.
+
+### Pruebas realizadas
+| Escenario | Resultado |
+| :--- | :--- |
+| ... | ... |
+```
+
+```
+git add .
+git commit -m "docs: documentar persistencia, esquema y pruebas offline"
+git branch -M main
+git remote add origin https://github.com/TU_USUARIO/agenda_viajes.git
+git push -u origin main
+```
+
+## Retos opcionales
+
+1. **Migración a la versión 2** que agregue `fecha_viaje` sin perder los destinos.
+2. **Caché de datos remotos:** guarda el último resultado de una API con su fecha; si la red falla, muestra lo guardado con la leyenda *Última actualización*.
+3. **Edición completa** del destino (nombre y país) manteniendo la restricción `UNIQUE`.
+4. **Deshacer eliminación** con un `SnackBar` que reinserte el destino.
+5. **Exportar e importar** la agenda como JSON.
+6. **Tema claro u oscuro** persistente como tercera preferencia.
+
+## Checklist y errores frecuentes
+
+- [ ] Tabla del README que clasifica qué va en preferencias y qué en SQLite.
+- [ ] Dos preferencias tipadas que se restauran al iniciar.
+- [ ] Base con versión, clave primaria y restricción `UNIQUE`.
+- [ ] CRUD completo encapsulado en el repositorio, sin SQL en widgets.
+- [ ] La interfaz relee desde la base después de cada escritura exitosa.
+- [ ] Cierre completo y modo avión probados.
+- [ ] 4 o más pruebas en verde.
+- [ ] 4 capturas, README completo y 3 o más commits semánticos.
 
 | Problema | Causa probable | Acción |
 | --- | --- | --- |
-| Favoritos desaparecen | Solo se guardaron en memoria | Verificar llamada al repositorio |
-| Registros duplicados | Sin clave única | Usar ID estable y restricción primaria |
-| Pantalla inicia vacía | Consulta asíncrona | Mostrar carga inicial |
-| `no such table` | Tabla no creada o nombre distinto | Revisar `onCreate`, versión y migraciones |
-| Cambios no aparecen | Provider no notifica | Revisar flujo repositorio-proveedor |
-| `sqflite` no funciona en destino | Plataforma no soportada/configurada | Verificar soporte del paquete |
+| Los destinos desaparecen al reiniciar | Solo se guardaron en memoria | Verificar que cada operación llame al repositorio |
+| Registros duplicados | Sin restricción `UNIQUE` | Añadirla; si la base ya existía, subir la versión con migración |
+| `no such table` | `onCreate` no se ejecutó o el nombre difiere | Revisar el esquema; en desarrollo, desinstalar la app para recrear la base |
+| La lista no cambia | No se llamó a `notifyListeners` | Revisar el flujo controlador y `ListenableBuilder` |
+| La pantalla arranca vacía un instante | La consulta es asíncrona | Mostrar el estado de carga inicial |
+| `bool` guardado como texto o número raro | SQLite no tiene `bool` | Convertir con 0 o 1 en `toMap` y `fromMap` |
+| Error de `sqflite` en web o escritorio | Plataforma no soportada por defecto | Usar `sqflite_common_ffi` o limitar el destino |
+| Las pruebas no encuentran SQLite | Falta la librería nativa en el equipo | Instalar SQLite en el sistema o ejecutar en otro entorno |
 
-## Recursos y documentación
+## Recursos
 
 - [Paquete `shared_preferences`](https://pub.dev/packages/shared_preferences)
 - [Paquete `sqflite`](https://pub.dev/packages/sqflite)
-- [Paquete `path`](https://pub.dev/packages/path)
-- [Flutter: Persist data with SQLite](https://docs.flutter.dev/cookbook/persistence/sqlite)
+- [Paquete `sqflite_common_ffi`](https://pub.dev/packages/sqflite_common_ffi)
+- [Flutter: persistir datos con SQLite](https://docs.flutter.dev/cookbook/persistence/sqlite)
 - [SQLite: documentación oficial](https://www.sqlite.org/docs.html)
 
 ## Reflexión final
 
-La persistencia transforma una interacción temporal en una experiencia continua. El reto es elegir el almacenamiento correcto, mantener la interfaz sincronizada y comprobar que la información sobrevive al cierre.
+- ¿Qué dato guardaste en preferencias y cuál en SQLite, y qué habría pasado si hubieras intercambiado los dos?
+- ¿Qué debe ver la persona si la base de datos no se puede abrir?
+- Si la agenda tuviera una parte remota, ¿qué mostrarías sin conexión y cómo evitarías hacer creer que los datos están actualizados?

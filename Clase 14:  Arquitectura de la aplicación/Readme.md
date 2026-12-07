@@ -1,267 +1,583 @@
-# Clase 14: Arquitectura de la aplicación, capas y organización del proyecto
+# Clase 14: Arquitectura de la aplicación
 
-En esta sesión se reorganiza el proyecto para separar responsabilidades. El catálogo, la API, la base de datos, el estado y las vistas pasan a una estructura comprensible, comprobable y ampliable.
-
-## Contenido
-- [Objetivo](#objetivo)
-- [Tarea](#tarea)
-- [Fundamentos UX/UI](#fundamentos-uxui)
-- [Rúbrica de evaluación](#rúbrica-de-evaluación)
-- [Dinámica de clase](#dinámica-de-clase)
-- [Fundamentos teóricos](#fundamentos-teóricos)
-- [Guía paso a paso](#guía-paso-a-paso)
-- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
-- [Checklist y solución de errores](#checklist-y-solución-de-errores)
-- [Recursos y documentación](#recursos-y-documentación)
-- [Reflexión final](#reflexión-final)
+Esta sesión es de **prioridad alta**: el equipo audita y refactoriza su proyecto real para separar **Presentación, Lógica de negocio (dominio) y Datos**. Se introducen servicios y repositorios, se prueban los repositorios y se usa Flutter DevTools para verificar que la refactorización no empeoró la app.
 
 ## Objetivo
 
-Refactorizar la aplicación en capas con responsabilidades definidas: modelos, servicios/repositorios, proveedores y vistas. La interfaz no debe depender directamente de HTTP o SQL; los modelos no contienen lógica visual y el estado compartido coordina las capas.
+- **Introducir la separación Presentation, Domain y Data**, con una dirección de dependencias clara.
+- **Trabajar servicios y repositorios:** el servicio habla con una fuente; el repositorio decide entre fuentes y expone operaciones de dominio.
+- **Separar widgets, modelos y acceso a datos:** ningún widget conoce HTTP o SQL; ningún modelo conoce Flutter.
+- **Incorporar pruebas de repositorios** con servicios falsos, sin red ni base de datos real.
+- **Introducir Flutter DevTools** (Inspector, Performance, Network y Memory) para evaluar el resultado.
 
-Se trabajan **Clean Code** (cohesión y bajo acoplamiento), **Flutter** (organización por capas o funcionalidades), **UX/UI** (consistencia sin alterar flujos) y **Evaluación de app** (análisis estático, DevTools y pruebas de regresión).
+**Entregable:** la refactorización del **proyecto real del equipo**, con la misma funcionalidad, una estructura documentada y pruebas.
 
-### Cambio pedagógico
+> **Requisito técnico:** el proyecto que el equipo ya viene desarrollando, con Flutter 3.35 o superior y Dart 3.x. Esta clase **no empieza desde cero**: se refactoriza lo existente sin cambiar lo que la persona usuaria ve.
 
-Esta sesión audita y refactoriza el producto real del estudiante. Presentación, datos y lógica de negocio deben quedar separados; los modelos no conocen widgets y las vistas no ejecutan HTTP ni SQL. Conserva el flujo funcional mientras documenta dependencias y decisiones.
+## Ejercicio asignado: Refactorizar el proyecto del equipo
 
-### Ejercicio asignado: Catálogo de productos locales
+Cada equipo audita su proyecto, diseña la arquitectura objetivo, mueve las responsabilidades en pasos pequeños y demuestra con pruebas y DevTools que todo sigue funcionando. Los fragmentos de código de esta guía usan un catálogo de `Producto` solo como ejemplo: sustitúyelo por la entidad de tu proyecto.
 
-Esta clase empieza desde cero con `flutter create catalogo_locales`. Implementa primero un flujo pequeño de productos o comercios locales, luego organiza explícitamente modelos, servicios, repositorios, providers y vistas. No reutilices código de agenda de viajes ni automatices la reorganización sin explicar las responsabilidades.
+No se acepta una reorganización automática de carpetas sin explicar las responsabilidades de cada capa.
 
-> **Requisito técnico:** Proyecto nuevo con Flutter 3.35 o superior, Dart 3.x y `provider`. Esta clase reorganiza esa aplicación desde su propio diseño de arquitectura.
+### Requisitos obligatorios
 
-## Tarea
-
-### De un proyecto que funciona a uno mantenible
-
-Crea desde cero el proyecto `catalogo_locales`. Diseña el flujo principal y luego reorganiza el código desde el inicio para separar API o datos locales, persistencia si aplica, estado y pantallas.
-
-### Requisitos obligatorios del entregable
-
-1. **Estructura por capas:** organizar como mínimo `models/`, `services/` o `data/`, `providers/` y `screens/` o `views/`. Se permite organizar por funcionalidades si las responsabilidades son claras.
-2. **Modelos independientes:** representan datos y conversiones; no importan widgets ni ejecutan HTTP o SQL.
-3. **Servicios y repositorios:** encapsulan API y base de datos. Las vistas no ejecutan `http.get`, `openDatabase` ni sentencias SQL.
-4. **Estado compartido:** Provider coordina datos y acciones delegando en servicios/repositorios. No duplicar fuentes de verdad.
-5. **Vistas enfocadas:** componen widgets, presentan estados y envían acciones; no contienen lógica de infraestructura en `build`.
-6. **Diagrama y documentación:** incluir árbol de carpetas, diagrama de dependencias, responsabilidad por capa, dos decisiones de arquitectura y un límite conocido.
-7. **Verificación:** ejecutar `flutter analyze`, `flutter test` si hay pruebas y recorrer catálogo, detalle, favoritos, persistencia y errores de API. Guardar `docs/estructura-proyecto.png`, `docs/flujo-catalogo.png` y `docs/devtools-inspector.png`.
-8. **Git:** mínimo 3 commits semánticos. Separar estructura, movimiento de responsabilidades y correcciones; evitar un único commit masivo.
+1. **Diagnóstico inicial:** árbol de carpetas actual, «olores» detectados con evidencia (búsquedas de código o capturas), lista de flujos de regresión y resultado de `flutter analyze` antes de empezar.
+2. **Estructura en tres capas:** `presentation/` (pantallas, widgets, providers), `domain/` (modelos, interfaces de repositorio, reglas de negocio) y `data/` (servicios y repositorios concretos). Se permite organizar por funcionalidades si las capas siguen siendo reconocibles dentro de cada una.
+3. **Dominio puro:** modelos y reglas de negocio sin imports de Flutter, HTTP ni SQL. Al menos una regla extraída a una función o caso de uso con su prueba.
+4. **Datos encapsulados:** servicios para API, base de datos o preferencias, y una implementación del repositorio. Ningún widget ni provider importa `http`, `sqflite` ni `rootBundle`.
+5. **Presentación desacoplada:** los providers dependen de la interfaz del repositorio, inyectada por constructor; las pantallas solo presentan estados y envían acciones. Una sola fuente de verdad por dato.
+6. **Pruebas:** al menos 4 pruebas de repositorio con fakes y 1 de la regla de negocio, todas en verde, y `flutter analyze` sin errores.
+7. **DevTools:** uso del Inspector y de Performance (y Network si hay API) sobre el proyecto. Documenta 2 hallazgos y qué se hizo con ellos, con una comparación antes y después.
+8. **Documentación, Git y trabajo en equipo:** árbol, diagrama de dependencias, responsabilidad por capa, 2 decisiones de arquitectura, 1 límite conocido y reparto del equipo. Mínimo 6 commits semánticos que separen estructura, movimiento de responsabilidades y correcciones, y al menos un *pull request* revisado por otra persona. Capturas en `docs/`: `estructura-antes-despues.png`, `devtools-inspector.png`, `devtools-rendimiento.png` y `pruebas-repositorio.png`.
 
 ## Fundamentos UX/UI
 
-- **Consistencia:** cambios en favoritos se reflejan en catálogo, detalle y favoritos.
-- **Menos regresiones:** cambiar API sin rehacer la interfaz.
-- **Estados explícitos:** carga, error y vacío conservan lenguaje visual coherente.
-- **Mantenibilidad:** nombres y carpetas predecibles facilitan el trabajo en equipo.
-- **Accesibilidad:** no eliminar etiquetas, semántica, áreas táctiles ni foco durante la refactorización.
+- **Cero regresiones visibles:** la refactorización no cambia el flujo ni el aspecto; si algo cambia, es un defecto.
+- **Consistencia de estado:** un cambio (por ejemplo marcar un favorito) se refleja igual en todas las pantallas porque hay una sola fuente de verdad.
+- **Estados explícitos:** carga, error, vacío y datos guardados mantienen el mismo lenguaje visual.
+- **Accesibilidad intacta:** mover código no debe eliminar etiquetas semánticas, áreas táctiles ni foco.
+- **Mantenibilidad:** nombres y carpetas predecibles permiten que cualquier integrante encuentre dónde cambiar algo.
 
 ## Rúbrica de evaluación
 
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Organización por capas** | Estructura coherente y árbol documentado; responsabilidades claras. | Organización funcional con algunas mezclas. | Archivos grandes y estructura difícil de seguir. | No reorganiza. | **/ 1.0** |
-| **2. Separación de dependencias** | Vistas sin HTTP/SQL; servicios sin widgets; modelos independientes. | Separa la mayoría de dependencias. | Infraestructura y UI acopladas. | No separa. | **/ 1.0** |
-| **3. Estado y flujo de datos** | Provider delega en repositorios y mantiene fuente de verdad. | Funciona con duplicación puntual. | Estado desincronizado o lógica duplicada. | Se rompen funciones. | **/ 1.0** |
-| **4. Calidad y evaluación** | Analyze, pruebas y DevTools documentados; flujos verificados. | Verificación parcial sin errores críticos. | No prueba regresiones. | La app no compila. | **/ 1.0** |
-| **5. Documentación y Git** | Diagrama, árbol, decisiones y ≥3 commits semánticos. | Documentación o historial incompleto. | Refactorización sin explicar decisiones. | No entrega. | **/ 1.0** |
+| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) |
+| --- | --- | --- | --- | --- |
+| **1. Diagnóstico y capas** | Auditoría con evidencia y estructura Presentation, Domain y Data coherente, con árbol documentado. | Organización funcional con algunas mezclas o diagnóstico parcial. | Archivos grandes y estructura difícil de seguir. | No reorganiza. |
+| **2. Dirección de dependencias** | Dominio sin Flutter, HTTP ni SQL; widgets y providers sin infraestructura; verificado con comandos. | Separa la mayoría de dependencias. | Infraestructura y UI acopladas. | No separa. |
+| **3. Repositorios, dominio y estado** | Interfaz en dominio, implementación en datos, regla de negocio extraída y provider con fuente única de verdad. | Funciona con duplicación puntual o sin interfaz. | Estado desincronizado o lógica duplicada. | Se rompen funciones. |
+| **4. Pruebas, DevTools y regresión** | 5 pruebas en verde, uso documentado de DevTools con comparación y todos los flujos verificados. | Pruebas o DevTools parciales, sin errores críticos. | No prueba regresiones. | La app no compila. |
+| **5. Documentación, Git y equipo** | Diagrama, árbol, decisiones, reparto, 6 o más commits semánticos y un PR revisado. | Documentación o historial incompletos. | Refactorización sin explicar decisiones. | No entrega. |
 
-## Dinámica de clase
+## Dinámica de clase (120 minutos)
 
-**Duración: 120 minutos. Modalidad:** auditoría, diseño de arquitectura y refactorización guiada.
-
-1. **Diagnóstico (15 min):** localizar HTTP, SQL, modelos, Provider y widgets; detectar archivos con múltiples responsabilidades.
-2. **Diseñar capas (20 min):** crear diagrama de dependencias y decidir qué pertenece a cada carpeta.
-3. **Refactorizar servicios (25 min):** mover API y persistencia fuera de pantallas.
-4. **Refactorizar Provider y vistas (25 min):** hacer que Provider coordine repositorios y las pantallas presenten datos y acciones.
-5. **DevTools y regresión (25 min):** inspeccionar árbol, reconstrucciones, errores y rendimiento; recorrer flujos.
-6. **Documentación (10 min):** revisar diagrama, árbol, commits y `flutter analyze`.
+1. **Diagnóstico (20 min):** localizar HTTP, SQL, modelos, estado y widgets con búsquedas de código; detectar archivos con varias responsabilidades.
+2. **Diseño de capas (20 min):** cada equipo dibuja su diagrama de dependencias, decide qué va en cada carpeta y reparte el trabajo.
+3. **Capa de datos (25 min):** extraer servicios y escribir el repositorio concreto.
+4. **Dominio y presentación (20 min):** modelos puros, interfaz del repositorio, regla de negocio y providers desacoplados.
+5. **Pruebas de repositorio (15 min):** fakes, casos de éxito, fallo y caché.
+6. **DevTools (15 min):** Inspector, Performance y comparación antes y después.
+7. **Cierre (5 min):** regresión, `flutter analyze` y commits.
 
 ## Fundamentos teóricos
 
-### 1. ¿Por qué separar responsabilidades?
+### 1. Por qué separar
 
-Cuando una pantalla realiza HTTP, ejecuta SQL, transforma JSON y construye widgets, cualquier cambio puede afectar varias partes. Separar responsabilidades reduce acoplamiento y facilita probar cada capa.
+Cuando una pantalla hace la petición HTTP, ejecuta SQL, transforma JSON y construye widgets, cualquier cambio puede romper varias cosas y nada se puede probar de forma aislada. Separar responsabilidades reduce el acoplamiento y hace posible probar cada parte.
 
-Estructura de referencia:
+### 2. Las tres capas
 
-```text
-lib/
-├── main.dart
-├── models/
-│   └── pelicula.dart
-├── services/
-│   ├── api/
-│   │   └── pelicula_api_service.dart
-│   └── local/
-│       ├── database_service.dart
-│       └── preferencias_service.dart
-├── repositories/
-│   └── peliculas_repository.dart
-├── providers/
-│   ├── catalogo_provider.dart
-│   └── favoritos_provider.dart
-├── screens/
-│   ├── home_screen.dart
-│   ├── detalle_screen.dart
-│   └── favoritos_screen.dart
-├── widgets/
-│   ├── tarjeta_pelicula.dart
-│   └── estado_catalogo.dart
-└── utils/
-```
-
-Es una referencia, no una obligación literal. También puede organizarse por funcionalidades (`features/catalogo`, `features/favoritos`) manteniendo responsabilidades claras.
-
-### 2. Responsabilidad de cada capa
-
-| Capa | Responsabilidad | No debería hacer |
+| Capa | Qué contiene | Qué no debe hacer |
 | --- | --- | --- |
-| `models` | Representar entidades y conversiones | Construir pantallas o llamar APIs |
-| `services` | Comunicarse con API, SQLite o preferencias | Decidir apariencia |
-| `repositories` | Coordinar fuentes y exponer operaciones de dominio | Renderizar widgets |
-| `providers` | Mantener y notificar estado compartido | Ejecutar SQL en `build` |
-| `screens` / `views` | Componer pantallas y presentar estados | Conocer detalles HTTP/SQL |
-| `widgets` | Componentes reutilizables | Ser una capa de persistencia |
+| **Presentation** | Pantallas, widgets reutilizables, providers (estado de la interfaz) | Llamar a APIs o ejecutar SQL |
+| **Domain** | Modelos, reglas de negocio e interfaces de repositorio (Dart puro) | Importar Flutter, `http` o `sqflite` |
+| **Data** | Servicios (API, SQLite, preferencias) e implementación de repositorios | Decidir cómo se ve la interfaz |
 
-### 3. Dirección de dependencias
-
-```text
-Screen / View
-     │ acciones y estado
-     ▼
-Provider
-     │ operaciones de dominio
-     ▼
-Repository
-   ┌─┴──────────┐
-   ▼            ▼
-API Service   Local DB Service
-   │            │
-   ▼            ▼
-Red           SQLite
+```
+lib/
+  main.dart
+  presentation/
+    screens/
+    widgets/
+    providers/
+  domain/
+    models/
+    repositories/      (interfaces)
+    usecases/          (reglas de negocio, solo si aportan)
+  data/
+    services/
+      api/
+      local/
+    repositories/      (implementaciones)
 ```
 
-La dirección evita que un servicio importe una pantalla o que un modelo dependa de Material. Evita ciclos entre capas.
+Es una referencia: también puede organizarse por funcionalidades (`features/catalogo/` con sus tres capas dentro).
 
-### 4. Ejemplo de separación
+### 3. Dirección de las dependencias
 
-Servicio:
-
-```dart
-class PeliculaApiService {
-  Future<List<Pelicula>> obtenerPeliculas() async {
-    // HTTP, validación y transformación JSON.
-    throw UnimplementedError();
-  }
-}
+```
+Presentation  --->  Domain  <---  Data
+(screens,           (modelos,      (servicios,
+ providers)          reglas,        repositorios
+                     interfaces)    concretos)
 ```
 
-Repositorio:
+Presentation y Data dependen de Domain; Domain no depende de nadie. La capa de datos **implementa** las interfaces que define el dominio, así el provider conoce `ProductosRepository` (interfaz) y no `ProductosRepositoryImpl`, y en las pruebas se puede sustituir por un falso. Esto evita ciclos entre capas.
 
-```dart
-class PeliculasRepository {
-  PeliculasRepository(this.apiService);
-  final PeliculaApiService apiService;
+### 4. Servicio y repositorio
 
-  Future<List<Pelicula>> cargarCatalogo() {
-    return apiService.obtenerPeliculas();
-  }
-}
-```
+| Pieza | Responsabilidad | Ejemplo |
+| --- | --- | --- |
+| **Servicio** | Hablar con una sola fuente | `ProductoApiService`, `ProductoLocalService` |
+| **Repositorio** | Combinar fuentes y exponer operaciones de dominio | Intentar la red, guardar el resultado y recurrir al caché si falla |
 
-Proveedor:
+El repositorio es donde viven políticas como *qué mostrar si no hay red*. Por eso es la pieza que más vale la pena probar.
 
-```dart
-class CatalogoProvider extends ChangeNotifier {
-  CatalogoProvider(this.repository);
-  final PeliculasRepository repository;
+### 5. Lógica de negocio
 
-  List<Pelicula> _peliculas = [];
-  bool _cargando = false;
-  String? _error;
+Las reglas de la app (filtrar, calcular, validar) viven en el dominio como funciones puras o casos de uso, no dentro de `build()` ni dentro del provider. No toda línea necesita un caso de uso: extrae solo las reglas que se repiten, que son difíciles de leer o que conviene probar.
 
-  List<Pelicula> get peliculas => List.unmodifiable(_peliculas);
-  bool get cargando => _cargando;
-  String? get error => _error;
+### 6. Refactorizar sin romper
 
-  Future<void> cargar() async {
-    _cargando = true;
-    _error = null;
-    notifyListeners();
-    try {
-      _peliculas = await repository.cargarCatalogo();
-    } catch (_) {
-      _error = 'No fue posible cargar el catálogo.';
-    } finally {
-      _cargando = false;
-      notifyListeners();
-    }
-  }
-}
-```
+- Antes de tocar nada: rama nueva, etiqueta Git del estado actual y lista de flujos que deben seguir funcionando.
+- Pasos pequeños, cada uno con la app compilando y un commit.
+- Mover primero (con `git mv`), cambiar comportamiento después: nunca mezclar ambas cosas en el mismo commit.
+- Tras cada paso: `flutter analyze` y recorrer los flujos de regresión.
 
-El ejemplo es ilustrativo. Adapta inyección y manejo de errores; durante depuración conserva registros técnicos seguros.
+### 7. Flutter DevTools
 
-### 5. DevTools
+| Pestaña | Para qué sirve en esta clase |
+| --- | --- |
+| **Inspector** | Ver el árbol de widgets, las restricciones de layout y qué se reconstruye |
+| **Performance** | Detectar fotogramas lentos y trabajo excesivo en la interfaz |
+| **Network** | Revisar las peticiones HTTP (estado, tiempo y tamaño) |
+| **Memory** | Observar el crecimiento de memoria y objetos retenidos |
+| **Logging** | Ver excepciones y mensajes |
 
-- **Flutter Inspector:** jerarquía, constraints y problemas de layout.
-- **Performance:** frames lentos y trabajo excesivo en UI.
-- **Memory:** crecimiento de memoria y objetos retenidos.
-- **Logging:** excepciones y trazas.
-
-DevTools complementa pruebas y análisis estático, no los reemplaza.
+DevTools complementa las pruebas y el análisis estático, no los reemplaza. Para medir rendimiento ejecuta la app en modo *profile* (`flutter run --profile`) y en un dispositivo real: el modo *debug* distorsiona los resultados.
 
 ## Guía paso a paso
 
-1. Crea una rama Git y confirma que la app funciona.
-2. Dibuja el flujo actual: API, modelos, Provider, base de datos y pantallas.
-3. Crea carpetas de destino y mueve primero modelos.
-4. Extrae HTTP a `services/api/` y SQLite a `services/local/`.
-5. Crea o ajusta repositorios con operaciones de dominio.
-6. Refactoriza proveedores para depender de repositorios.
-7. Actualiza pantallas para consumir Provider y presentar estados.
-8. Revisa imports y elimina dependencias circulares.
-9. Ejecuta `flutter analyze` y pruebas; recorre los flujos.
-10. Abre DevTools e inspecciona árbol, layout o reconstrucciones.
-11. Documenta árbol, diagrama y decisiones; registra commits pequeños.
+### Paso 1: Preparar la refactorización
 
-## Alternativas y retos opcionales
+```
+git checkout -b refactor/arquitectura
+git tag pre-refactor
+flutter analyze
+flutter test
+```
 
-- Organizar por funcionalidades.
-- Introducir interfaces de repositorios para pruebas con implementaciones falsas.
-- Crear pruebas unitarias del repositorio.
-- Añadir inyección de dependencias sin paquete adicional.
-- Documentar decisiones mediante ADR (*Architecture Decision Record*).
+Registra el resultado y define los **flujos de regresión** del equipo (por ejemplo: abrir el catálogo, ver detalle, marcar y quitar favorito, cerrar y reabrir, error de red). Acordad en el equipo una pausa de funcionalidades nuevas mientras dure el refactor.
 
-## Checklist y solución de errores
+### Paso 2: Auditar el proyecto
 
-- [ ] Modelos no importan `material.dart`.
-- [ ] Pantallas no realizan HTTP ni SQL.
-- [ ] Servicios no conocen widgets.
-- [ ] Provider coordina estado y repositorios.
-- [ ] No hay dos fuentes de verdad para favoritos.
-- [ ] Árbol y diagrama coinciden con el código.
-- [ ] `flutter analyze` se ejecuta correctamente.
-- [ ] Catálogo, detalle, favoritos y persistencia funcionan.
+Busca las dependencias que no deberían estar en cada capa:
+
+```
+grep -rn "package:http\|package:sqflite\|rootBundle" lib/screens lib/widgets lib/providers
+grep -rn "package:flutter\|package:http\|package:sqflite" lib/models
+wc -l lib/**/*.dart | sort -n | tail
+```
+
+Registra en una tabla cada olor: archivo, problema, capa a la que debe pasar y riesgo.
+
+| Archivo | Olor detectado | Destino | Riesgo |
+| --- | --- | --- | --- |
+| `home_screen.dart` | Hace `http.get` y filtra la lista dentro de `build` | `data/services/api` y `domain/usecases` | Medio |
+| ... | ... | ... | ... |
+
+### Paso 3: Diseñar la arquitectura objetivo y repartir
+
+Dibuja el árbol objetivo y el diagrama de dependencias de tu proyecto. Reparte el trabajo por capa para evitar conflictos:
+
+| Tarea | Responsable | Rama | Revisor |
+| --- | --- | --- | --- |
+| Mover y limpiar el dominio | ... | `refactor/domain` | ... |
+| Extraer servicios y repositorio | ... | `refactor/data` | ... |
+| Desacoplar providers y pantallas | ... | `refactor/presentation` | ... |
+
+```
+git commit -m "docs: documentar auditoria y arquitectura objetivo"
+```
+
+### Paso 4: Capa de dominio
+
+`lib/domain/models/producto.dart` (Dart puro):
+
+```
+class Producto {
+  final int id;
+  final String nombre;
+  final String categoria;
+  final double precio;
+  final bool favorito;
+
+  const Producto({
+    required this.id,
+    required this.nombre,
+    required this.categoria,
+    required this.precio,
+    this.favorito = false,
+  });
+
+  Producto copiarCon({bool? favorito}) => Producto(
+        id: id,
+        nombre: nombre,
+        categoria: categoria,
+        precio: precio,
+        favorito: favorito ?? this.favorito,
+      );
+}
+```
+
+`lib/domain/repositories/productos_repository.dart` define el contrato:
+
+```
+import '../models/producto.dart';
+
+class ResultadoCatalogo {
+  final List<Producto> productos;
+  final bool desdeCache;
+  const ResultadoCatalogo(this.productos, {required this.desdeCache});
+}
+
+abstract class ProductosRepository {
+  Future<ResultadoCatalogo> obtenerCatalogo();
+  Future<void> alternarFavorito(Producto producto);
+}
+```
+
+Una regla de negocio como función pura, `lib/domain/usecases/filtrar_productos.dart`:
+
+```
+import '../models/producto.dart';
+
+List<Producto> filtrarProductos(
+  List<Producto> origen, {
+  String consulta = '',
+  bool soloFavoritos = false,
+}) {
+  final termino = consulta.trim().toLowerCase();
+  return origen.where((p) {
+    if (soloFavoritos && !p.favorito) return false;
+    return termino.isEmpty || p.nombre.toLowerCase().contains(termino);
+  }).toList();
+}
+```
+
+La conversión JSON o SQL (`fromMap`, `toMap`) puede quedarse en el modelo o moverse a un *mapper* en `data/`. Decide una opción y justifícala en las decisiones de arquitectura: lo importante es que el modelo no importe Flutter ni SQL.
+
+```
+git commit -m "refactor: mover modelos y reglas a la capa de dominio"
+```
+
+### Paso 5: Capa de datos
+
+Mueve la lógica de red y de base de datos a servicios (`data/services/api/` y `data/services/local/`). Cada servicio habla con una sola fuente; la base se abre de forma perezosa dentro del servicio. El repositorio concreto, `lib/data/repositories/productos_repository_impl.dart`, combina ambas:
+
+```
+import '../../domain/models/producto.dart';
+import '../../domain/repositories/productos_repository.dart';
+import '../services/api/producto_api_service.dart';
+import '../services/local/producto_local_service.dart';
+
+class ProductosRepositoryImpl implements ProductosRepository {
+  ProductosRepositoryImpl({required this.api, required this.local});
+
+  final ProductoApiService api;
+  final ProductoLocalService local;
+
+  @override
+  Future<ResultadoCatalogo> obtenerCatalogo() async {
+    final favoritos = await local.obtenerIdsFavoritos();
+    try {
+      final remotos = await api.obtenerProductos();
+      await local.guardarCatalogo(remotos);
+      return ResultadoCatalogo(_marcar(remotos, favoritos), desdeCache: false);
+    } catch (_) {
+      final guardados = await local.obtenerCatalogo();
+      if (guardados.isEmpty) rethrow;
+      return ResultadoCatalogo(_marcar(guardados, favoritos), desdeCache: true);
+    }
+  }
+
+  @override
+  Future<void> alternarFavorito(Producto producto) async {
+    if (producto.favorito) {
+      await local.quitarFavorito(producto.id);
+    } else {
+      await local.agregarFavorito(producto.id);
+    }
+  }
+
+  List<Producto> _marcar(List<Producto> items, Set<int> favoritos) => [
+        for (final p in items) p.copiarCon(favorito: favoritos.contains(p.id)),
+      ];
+}
+```
+
+```
+git commit -m "refactor: extraer servicios y repositorio a la capa de datos"
+```
+
+### Paso 6: Capa de presentación
+
+El provider depende de la **interfaz** y es la única fuente de verdad de la lista. `lib/presentation/providers/catalogo_provider.dart`:
+
+```
+import 'package:flutter/foundation.dart';
+import '../../domain/models/producto.dart';
+import '../../domain/repositories/productos_repository.dart';
+
+enum EstadoCatalogo { cargando, listo, vacio, error }
+
+class CatalogoProvider extends ChangeNotifier {
+  CatalogoProvider(this._repo);
+  final ProductosRepository _repo;
+
+  EstadoCatalogo estado = EstadoCatalogo.cargando;
+  bool desdeCache = false;
+  List<Producto> _productos = [];
+
+  List<Producto> get productos => List.unmodifiable(_productos);
+
+  Future<void> cargar() async {
+    estado = EstadoCatalogo.cargando;
+    notifyListeners();
+    try {
+      final resultado = await _repo.obtenerCatalogo();
+      _productos = resultado.productos;
+      desdeCache = resultado.desdeCache;
+      estado = _productos.isEmpty ? EstadoCatalogo.vacio : EstadoCatalogo.listo;
+    } catch (_) {
+      estado = EstadoCatalogo.error;
+    }
+    notifyListeners();
+  }
+
+  Future<void> alternarFavorito(Producto producto) async {
+    await _repo.alternarFavorito(producto);
+    _productos = [
+      for (final p in _productos)
+        p.id == producto.id ? p.copiarCon(favorito: !p.favorito) : p,
+    ];
+    notifyListeners();
+  }
+}
+```
+
+La composición se hace en un solo lugar, `main.dart`; ninguna otra clase crea servicios ni repositorios:
+
+```
+void main() {
+  final ProductosRepository repo = ProductosRepositoryImpl(
+    api: ProductoApiService(),
+    local: ProductoLocalService(),
+  );
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => CatalogoProvider(repo)..cargar()),
+      ],
+      child: const App(),
+    ),
+  );
+}
+```
+
+Las pantallas leen el estado con `context.watch` o `context.select` (para limitar reconstrucciones), llaman a `filtrarProductos` para obtener lo visible y muestran un aviso cuando `desdeCache` es verdadero. Ninguna pantalla importa `http`, `sqflite` ni `rootBundle`.
+
+```
+git commit -m "refactor: desacoplar providers y pantallas del acceso a datos"
+```
+
+### Paso 7: Pruebas de repositorio
+
+Los servicios concretos pueden sustituirse con *fakes* usando `implements`. `test/productos_repository_test.dart`:
+
+```
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mi_app/data/repositories/productos_repository_impl.dart';
+import 'package:mi_app/data/services/api/producto_api_service.dart';
+import 'package:mi_app/data/services/local/producto_local_service.dart';
+import 'package:mi_app/domain/models/producto.dart';
+
+Producto producto(int id) =>
+    Producto(id: id, nombre: 'P$id', categoria: 'Frutas', precio: 1000);
+
+class ApiFalsa implements ProductoApiService {
+  ApiFalsa({this.productos = const [], this.falla = false});
+  final List<Producto> productos;
+  final bool falla;
+
+  @override
+  Future<List<Producto>> obtenerProductos() async {
+    if (falla) throw Exception('sin red');
+    return productos;
+  }
+}
+
+class LocalFalso implements ProductoLocalService {
+  List<Producto> catalogo = [];
+  final Set<int> favoritos = {};
+
+  @override
+  Future<Set<int>> obtenerIdsFavoritos() async => {...favoritos};
+
+  @override
+  Future<void> guardarCatalogo(List<Producto> productos) async {
+    catalogo = productos;
+  }
+
+  @override
+  Future<List<Producto>> obtenerCatalogo() async => catalogo;
+
+  @override
+  Future<void> agregarFavorito(int id) async {
+    favoritos.add(id);
+  }
+
+  @override
+  Future<void> quitarFavorito(int id) async {
+    favoritos.remove(id);
+  }
+}
+
+void main() {
+  test('con red devuelve datos remotos y los guarda', () async {
+    final local = LocalFalso();
+    final repo = ProductosRepositoryImpl(
+      api: ApiFalsa(productos: [producto(1), producto(2)]),
+      local: local,
+    );
+
+    final r = await repo.obtenerCatalogo();
+
+    expect(r.desdeCache, isFalse);
+    expect(r.productos, hasLength(2));
+    expect(local.catalogo, hasLength(2));
+  });
+
+  test('sin red usa el catálogo guardado', () async {
+    final local = LocalFalso()..catalogo = [producto(1)];
+    final repo = ProductosRepositoryImpl(api: ApiFalsa(falla: true), local: local);
+
+    final r = await repo.obtenerCatalogo();
+
+    expect(r.desdeCache, isTrue);
+    expect(r.productos.single.id, 1);
+  });
+
+  test('sin red y sin datos guardados propaga el error', () async {
+    final repo = ProductosRepositoryImpl(
+      api: ApiFalsa(falla: true),
+      local: LocalFalso(),
+    );
+
+    expect(repo.obtenerCatalogo(), throwsException);
+  });
+
+  test('marca los favoritos y alternarFavorito los persiste', () async {
+    final local = LocalFalso()..favoritos.add(2);
+    final repo = ProductosRepositoryImpl(
+      api: ApiFalsa(productos: [producto(1), producto(2)]),
+      local: local,
+    );
+
+    final r = await repo.obtenerCatalogo();
+    expect(r.productos.firstWhere((p) => p.id == 2).favorito, isTrue);
+
+    await repo.alternarFavorito(r.productos.first);
+    expect(local.favoritos, contains(1));
+  });
+}
+```
+
+Añade una prueba de `filtrarProductos` (búsqueda en mayúsculas, solo favoritos y lista vacía) y ejecuta:
+
+```
+flutter analyze
+flutter test
+git commit -m "test: agregar pruebas de repositorio y regla de filtrado"
+```
+
+Adapta los nombres de los métodos del fake a los de tus servicios: si alguno falta, el compilador lo señala.
+
+### Paso 8: DevTools
+
+1. Ejecuta `flutter run --profile` en un dispositivo físico y abre DevTools con el enlace que imprime la consola o desde tu IDE.
+2. **Inspector:** localiza un widget que se reconstruye más de lo necesario (por ejemplo, la lista completa al marcar un favorito) y revisa un problema de layout si existe. Si tu versión lo ofrece, activa el conteo de reconstrucciones.
+3. **Performance:** graba una sesión de scroll y de marcado de favoritos; anota fotogramas lentos.
+4. **Network:** confirma que la carga del catálogo hace una sola petición y no una por reconstrucción.
+5. Aplica una mejora (por ejemplo `context.select` o extraer un widget) y mide de nuevo.
+
+| Hallazgo | Pestaña | Medición antes | Cambio aplicado | Medición después |
+| --- | --- | --- | --- | --- |
+| ... | ... | ... | ... | ... |
+
+### Paso 9: Regresión y verificación de dependencias
+
+Recorre todos los flujos del Paso 1 y verifica la dirección de las dependencias con comandos que no deben devolver ningún resultado:
+
+```
+grep -rn "package:flutter\|package:http\|package:sqflite" lib/domain
+grep -rn "package:http\|package:sqflite\|rootBundle" lib/presentation
+grep -rn "presentation/" lib/domain lib/data
+```
+
+| Flujo | Antes | Después | Resultado |
+| --- | --- | --- | --- |
+| Abrir catálogo | ... | ... | ... |
+| Marcar y quitar favorito | ... | ... | ... |
+| Cerrar y reabrir | ... | ... | ... |
+| Error o falta de red | ... | ... | ... |
+
+### Paso 10: Documentar y publicar
+
+El `README.md` debe incluir: árbol antes y después, diagrama de dependencias, tabla de responsabilidad por capa, **dos decisiones de arquitectura** y **un límite conocido**.
+
+```
+### Decisión 1: <título>
+- Contexto:
+- Decisión:
+- Alternativa descartada:
+- Consecuencias:
+
+### Límite conocido
+- Qué no se resolvió y por qué.
+```
+
+Abre un *pull request* de cada rama hacia `main` y pide revisión a otra persona del equipo con este criterio: la app compila, `flutter analyze` y `flutter test` pasan, los flujos de regresión funcionan y ninguna dependencia viola la dirección de las capas.
+
+```
+git commit -m "docs: documentar arquitectura, decisiones y resultados de devtools"
+git push -u origin refactor/arquitectura
+```
+
+## Retos opcionales
+
+1. **Interfaces para los servicios** y repositorios totalmente intercambiables.
+2. **Mappers** entre modelo de dominio y modelo de datos (DTO).
+3. **Casos de uso** como clases (`ObtenerCatalogo`, `AlternarFavorito`) cuando la lógica crezca.
+4. **Prueba de arquitectura:** un test que lea los archivos de `lib/domain` y falle si importan Flutter, `http` o `sqflite`.
+5. **Registro de decisiones (ADR)** como archivos en `docs/adr/`.
+6. **Organización por funcionalidades** (`features/`) manteniendo las tres capas dentro de cada una.
+
+## Checklist y errores frecuentes
+
+- [ ] Diagnóstico inicial, etiqueta `pre-refactor` y flujos de regresión definidos.
+- [ ] Dominio sin imports de Flutter, `http` ni `sqflite` (verificado con `grep`).
+- [ ] Widgets y providers sin `http`, `sqflite` ni `rootBundle`.
+- [ ] Providers dependen de la interfaz del repositorio, inyectada en `main`.
+- [ ] Una sola fuente de verdad por dato.
+- [ ] 5 o más pruebas en verde y `flutter analyze` sin errores.
+- [ ] DevTools usado con 2 hallazgos y comparación antes y después.
+- [ ] Árbol, diagrama, decisiones y límite conocido en el README.
+- [ ] 6 o más commits semánticos y un PR revisado.
 
 | Problema | Causa probable | Acción |
 | --- | --- | --- |
-| `Target of URI doesn't exist` | Import incorrecto tras mover archivos | Actualizar rutas y mayúsculas |
-| Dependencia circular | Dos capas se importan mutuamente | Revisar dirección de dependencias |
-| Provider no encontrado | Proveedor fuera del árbol | Revisar `MultiProvider` |
-| App deja de cargar | Enlace proveedor-repositorio roto | Seguir el flujo desde la vista |
-| Estado duplicado | Pantalla y Provider mantienen copias | Definir fuente de verdad |
-| Muchas reconstrucciones | Suscripción demasiado amplia | Revisar `watch`, `select` y alcance |
+| `Target of URI doesn't exist` | Import roto al mover archivos | Actualizar rutas y revisar mayúsculas; mover con `git mv` |
+| Dependencia circular | Dos capas se importan entre sí | Revisar la dirección y mover el contrato al dominio |
+| `Could not find the correct Provider` | Provider fuera del árbol o creado en otro lugar | Revisar `MultiProvider` en `main` |
+| La app deja de cargar | Enlace provider-repositorio roto | Seguir el flujo desde la pantalla hasta el servicio |
+| El fake no compila | Faltan métodos del servicio | Implementar todos los métodos públicos del servicio |
+| Estado duplicado | La pantalla y el provider guardan copias | Dejar la lista solo en el provider |
+| Muchas reconstrucciones | Suscripción demasiado amplia | Usar `context.select` o extraer widgets |
+| Conflictos de Git constantes | Todos movieron los mismos archivos | Repartir por capa y mezclar ramas con frecuencia |
+| Rendimiento distinto al esperado | Se midió en modo debug o en emulador | Repetir en modo profile y en dispositivo físico |
 
-## Recursos y documentación
+## Recursos
 
-- [Flutter: arquitectura recomendada](https://docs.flutter.dev/app-architecture)
+- [Flutter: arquitectura de aplicaciones](https://docs.flutter.dev/app-architecture)
 - [Flutter DevTools](https://docs.flutter.dev/tools/devtools)
 - [Flutter Inspector](https://docs.flutter.dev/tools/devtools/inspector)
-- [Dart: Effective Dart](https://dart.dev/effective-dart)
-- [Provider](https://pub.dev/packages/provider)
+- [Rendimiento en Flutter](https://docs.flutter.dev/perf)
+- [Effective Dart](https://dart.dev/effective-dart)
+- [Paquete `provider`](https://pub.dev/packages/provider)
 
 ## Reflexión final
 
-Una aplicación mantenible no se define por la cantidad de carpetas, sino por la claridad de sus responsabilidades y dependencias. La arquitectura debe ayudar a entender, probar y ampliar el proyecto sin alterar lo que ya funciona.
+- ¿Qué olor de código fue el más difícil de separar en vuestro proyecto y por qué?
+- ¿Qué decisión de arquitectura defenderíais ante alguien que solo ve carpetas y no responsabilidades?
+- ¿Qué os dio más confianza de que la refactorización no rompió nada: las pruebas, DevTools o recorrer los flujos?

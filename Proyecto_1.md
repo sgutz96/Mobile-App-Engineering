@@ -1,184 +1,383 @@
-# 🚀 Primer Corte: Desarrollo de Aplicaciones Móviles con Flutter
+# Proyecto 1. Réplica y mejora de una aplicación
 
-Bienvenido al espacio central del **Primer Corte (Clases 01 a 06)**. Aquí encontrarás las tareas semanales y el proyecto integrador: **replicar en Flutter un flujo de una aplicación de referencia y mejorar cuatro de sus componentes**, aplicando Dart, widgets, temas, diseño adaptable, navegación y formularios.
+## Primer corte: Desarrollo de aplicaciones móviles con Flutter
 
-Usa este documento como tu **lista de verificación (checklist)** cada semana para saber exactamente qué llevas avanzado y qué te falta por entregar.
+## 1. Descripción del proyecto
 
-### Condición transversal de evaluación
+Seleccionar una aplicación móvil de referencia, reproducir en Flutter un flujo acotado de **3 a 4 pantallas** y mejorar **exactamente cuatro componentes de interfaz** que presenten problemas de usabilidad, comprensión, accesibilidad o eficiencia.
 
-No basta con que el código tenga una función: debe utilizarse correctamente. La entrega debe mostrar decisiones de UX/UI justificadas, un flujo completo, contraste y etiquetas accesibles, pruebas con usuarios y una sustentación clara. El APK instalado es evidencia obligatoria de uso móvil; el despliegue web es complementario.
+El proyecto integra los contenidos de las Clases 01 a 06: fundamentos de Dart, widgets, identidad visual, temas, diseño adaptable, navegación, paso de datos y formularios.
 
-### Metodología UX obligatoria
+La réplica se limita a la estructura y al comportamiento necesarios para el flujo seleccionado. No se busca reconstruir toda la aplicación original ni copiar su código, logotipos, textos extensos o recursos protegidos. Se debe utilizar una identidad propia y recursos creados por el estudiante o con licencia adecuada.
 
-La intervención debe seguir una secuencia visible:
+> **Condición central:** el propósito de la intervención es mejorar la usabilidad y la experiencia de uso, no solamente cambiar la apariencia visual. Cada modificación debe responder a un problema identificado y comprobarse mediante pruebas.
 
-1. **Investigar:** delimitar usuarios, tarea principal y problemas observables.
-2. **Sintetizar:** documentar hallazgos y priorizar exactamente cuatro componentes.
-3. **Idear y prototipar:** justificar cambios y crear estados navegables en Figma.
-4. **Evaluar:** probar con 2–3 personas y registrar éxitos, dudas y errores.
-5. **Iterar:** aplicar al menos un ajuste derivado de la evaluación.
-6. **Comprobar:** volver a probar el flujo final en Android y documentar criterios de éxito.
+## 2. Objetivo general
 
-Cada evidencia debe indicar qué decisión produjo y qué dato la sustentó.
+Analizar una aplicación móvil existente, identificar oportunidades de mejora en cuatro componentes de interfaz y diseñar e implementar una propuesta en Flutter que optimice la usabilidad de un flujo concreto, sustentando las decisiones mediante investigación, benchmark, prototipado, pruebas con usuarios y evaluación comparativa.
 
----
+## 3. Alcance y restricciones
 
-## 📋 Tablero de Control Rápido: ¿Qué debes entregar?
+- Seleccionar una aplicación móvil de referencia.
+- Delimitar una tarea principal y un flujo de **3 a 4 pantallas**.
+- Seleccionar y mejorar **exactamente cuatro componentes**.
+- Comparar la aplicación seleccionada con al menos **dos aplicaciones de referencia** para identificar patrones y oportunidades.
+- Elaborar wireframes y un prototipo navegable de alta fidelidad en Figma.
+- Validar el prototipo con 2–3 personas.
+- Implementar el flujo y las cuatro mejoras en Flutter.
+- Evaluar la propuesta frente a la experiencia original o su recorrido equivalente.
+- Entregar APK, repositorio, prototipo y memoria de diseño.
 
-| Entregable | Enfoque | Dominio / Temática | Estado |
-| :--- | :--- | :--- | :---: |
-| **Clase 01** | Entorno, Git y Dart básico | Inventario de Videojuegos / Gadgets | [ ] |
-| **Clase 02** | Widgets básicos, logo y tipografía | Cartelera de Eventos Culturales | [ ] |
-| **Clase 03** | Tema propio (`ThemeData`), color y modo oscuro | Directorio de Cafeterías Locales | [ ] |
-| **Clase 04** | Layouts responsivos y rejilla (4, 8, 12) | Catálogo de Cursos / Talleres | [ ] |
-| **Clase 05** | Navegación, rutas y paso de datos | Guía Turística de la Ciudad | [ ] |
-| **Clase 06** | Formularios, controladores y validaciones | Buscador de Adopción o Biblioteca | [ ] |
-| **Proyecto del corte** | **Réplica de un flujo + mejora de 4 componentes** | **App de referencia elegida por el estudiante** | [ ] |
+No se amplía el alcance para rediseñar una aplicación completa. La restricción de cuatro componentes permite profundizar en el diagnóstico, la justificación y la validación de cada mejora.
 
----
+## 4. Metodología de trabajo
 
-## 🏆 Proyecto del Primer Corte: Réplica y mejora de una App
+El proyecto seguirá una secuencia de investigación, diseño, implementación y evaluación:
 
-### Objetivo
-Seleccionar una aplicación móvil de referencia, reproducir en Flutter **un flujo acotado de 3 a 4 pantallas** y mejorar **exactamente cuatro componentes de interfaz** que presenten problemas de usabilidad o claridad. El proyecto integra las bases de las Clases 01 a 06: Dart, widgets, identidad visual, tema claro/oscuro, adaptación a distintos tamaños, navegación y formularios.
+1. **Investigar:** identificar usuarios, contexto de uso, tarea principal y dificultades observables.
+2. **Comparar:** analizar al menos dos aplicaciones de referencia y reconocer patrones de interacción.
+3. **Diagnosticar:** documentar problemas y priorizar exactamente cuatro componentes.
+4. **Idear y prototipar:** producir wireframes y un prototipo de alta fidelidad en Figma.
+5. **Evaluar:** probar el prototipo con 2–3 personas y registrar éxitos, dudas y errores.
+6. **Implementar:** desarrollar el flujo y las mejoras en Flutter.
+7. **Comprobar e iterar:** probar la implementación, comparar resultados y realizar al menos un ajuste derivado de la evaluación.
 
-La réplica se limita a la estructura y al comportamiento necesarios para el flujo elegido. No copies código, logotipos, textos extensos ni recursos protegidos de la aplicación original: usa una identidad propia y recursos creados por ti o con licencia adecuada. Documenta cuál fue la referencia y qué decisiones cambiaste.
-
-**Ejemplo de cuatro componentes a mejorar:** navegación/encabezado, tarjeta de contenido, formulario de búsqueda/filtros y acción o ficha de detalle. Puedes elegir otros cuatro si justificas su relación con el problema detectado.
+Cada evidencia debe indicar qué decisión produjo y qué dato u observación la sustentó.
 
 ---
 
-### Fases y checklist del proyecto
+## 5. Fases y checklist del proyecto
 
-#### Fase 1: Selección de referencia y diagnóstico
-Delimita un flujo concreto y encuentra cuatro oportunidades de mejora; el objetivo no es reconstruir toda la aplicación.
-- [ ] **Selección y alcance:** Identificar la aplicación de referencia, su público y una tarea principal que pueda representarse en 3–4 pantallas.
-- [ ] **Réplica de referencia:** Registrar el flujo original mediante capturas propias o enlaces públicos y un diagrama breve de navegación.
-- [ ] **Auditoría de cuatro componentes:** Documentar exactamente cuatro componentes a mejorar. Para cada uno, registrar el problema observado, el cambio propuesto y cómo se comprobará la mejora.
-- [ ] **Validación breve:** Pedir a 2–3 personas que intenten completar la tarea en la referencia o en un recorrido equivalente. Anotar dudas y errores observables; no recopilar datos personales.
-- [ ] **Criterios de éxito:** Definir al menos 3 criterios comprobables (por ejemplo, encontrar una opción, completar el formulario sin errores y regresar al listado sin perder el contexto).
-- [ ] **Síntesis:** Añadir al README la referencia, alcance, los cuatro componentes y los hallazgos de la prueba.
+### Fase 1. Selección, investigación y diagnóstico UX
 
-#### Fase 2: Prototipo y diseño de los cuatro componentes
-- [ ] **Sistema visual:** Definir paleta, jerarquía tipográfica y espaciado; verificar que texto normal tenga contraste suficiente (WCAG AA, 4.5:1 como referencia).
-- [ ] **Diseño adaptable:** Mostrar cómo se reorganiza el flujo en teléfono y tableta; usar la rejilla y los puntos de quiebre trabajados en Clase 04.
-- [ ] **Prototipo de 3–4 pantallas:** Incluir las vistas necesarias para completar la tarea elegida (por ejemplo, inicio/listado, detalle, búsqueda/resultados).
-- [ ] **Comparación de componentes:** Presentar para cada uno de los cuatro componentes una versión de referencia y una propuesta mejorada, con una justificación breve.
-- [ ] **Prototipo navegable en Figma:** Enlazar las pantallas del flujo principal y los estados clave; entregar el enlace de visualización en el README.
-- [ ] **Prueba del prototipo:** Pedir a 2–3 personas que realicen la tarea y registrar al menos un ajuste derivado de sus observaciones.
+**Objetivo:** comprender el funcionamiento de la aplicación de referencia, identificar necesidades de los usuarios y justificar la selección de cuatro componentes que requieren mejora.
 
-#### Fase 3: Implementación en Flutter
-Implementa el flujo y las cuatro mejoras con las herramientas vistas en las Clases 01–06:
-- [ ] **Estructura de carpetas organizada:** `lib/models/`, `lib/data/`, `lib/theme/`, `lib/layout/`, `lib/screens/`, `lib/utils/`.
-- [ ] **Identidad y assets:** Logo propio integrado, ícono de app configurado (`flutter_launcher_icons`) y 2 familias tipográficas locales en `pubspec.yaml`.
-- [ ] **Tema global (`AppTheme`):** `ThemeData` claro y oscuro (`ThemeMode.system`) con `ColorScheme`, `TextTheme` y temas de componente. Los componentes mejorados usan el tema en lugar de duplicar estilos.
-- [ ] **Adaptabilidad real:** Escala `Espacio` (múltiplos de 4) y clase `Rejilla` (4, 8 y 12 columnas) con `LayoutBuilder` y `MediaQuery`. Sin franjas amarillas de *overflow* en vertical, horizontal ni con texto aumentado.
-- [ ] **Navegación completa:** Rutas organizadas, validación de argumentos (`is!`), flujo de retorno con `Navigator.pop` y confirmación visual con `SnackBar`.
-- [ ] **Formulario funcional:** Mínimo 4 campos de filtro/búsqueda, `TextEditingController` liberados en `dispose()`, teclados adecuados, al menos 3 validadores (uno cruzado entre campos) y pantalla de resultados con estado vacío.
-- [ ] **Cuatro mejoras verificables:** Implementar las cuatro mejoras escogidas, enlazarlas al flujo principal y documentar su antes/después. No se evalúa añadir funciones ajenas al alcance.
-- [ ] **Calidad básica:** Ejecutar `flutter analyze` y `flutter test`; incluir pruebas para validadores, navegación o los componentes mejorados. Revisar claro/oscuro, teléfono/tableta y teclado abierto cuando corresponda.
+#### 5.1. Selección y delimitación
 
-#### Fase 4: Pruebas, Git, despliegue y documentación
-- [ ] **Pruebas de implementación:** Ejecutar `flutter analyze` y `flutter test`; probar además el flujo completo en emulador o dispositivo y registrar resultados de casos exitosos y errores.
-- [ ] **Historial Git:** Mantener al menos **6 commits semánticos**, hechos durante el desarrollo. El historial debe incluir cambios de implementación (`feat:`), pruebas (`test:`), correcciones derivadas de pruebas (`fix:`) y documentación (`docs:`); no se aceptan commits vacíos o agrupados al final.
-- [ ] **Repositorio:** GitHub público, sin `build/` ni `.dart_tool/`; incluye el código y los archivos de prueba.
-- [ ] **APK obligatorio:** Compilar `flutter build apk --release`, instalar el APK en Android y probar el flujo completo en una pantalla real o emulador. Documentar navegación, validaciones, claro/oscuro, adaptación y teclado.
-- [ ] **Despliegue web:** Ejecutar `flutter build web` y publicar la app en una URL accesible (por ejemplo, GitHub Pages, Firebase Hosting, Netlify o Vercel). La versión web complementa la entrega y permite compartirla, pero no sustituye la comprobación en Android.
-- [ ] **Documento de release:** Registrar versión, identificador, pasos de build e instalación, dispositivo usado, resultados de pruebas y cualquier limitación conocida sin publicar claves o credenciales.
-- [ ] **README final:** Incluir enlace al deploy y al prototipo de Figma; referencia y alcance; diagrama de navegación; tabla de los cuatro componentes (problema, mejora y evidencia); resultados de pruebas funcionales/automatizadas y criterios de éxito.
-- [ ] **Evidencias:** Capturas comparativas de la referencia y la app implementada, pantallas del prototipo, evidencia de instalación Android y evidencia de que el deploy web funciona.
+- [ ] Identificar la aplicación móvil de referencia, su público objetivo y su propósito.
+- [ ] Definir una tarea principal que pueda representarse en un flujo de 3–4 pantallas.
+- [ ] Registrar el recorrido original mediante capturas propias, enlaces públicos o un diagrama de navegación.
+- [ ] Describir el contexto en el que una persona realizaría la tarea.
+- [ ] Explicar por qué se seleccionó ese flujo y qué problema se quiere resolver.
 
----
+#### 5.2. Ficha de observación de usuarios
 
-### Rúbrica del proyecto (nota máxima: 5.0)
+Realizar una observación breve con **2–3 personas**. Solicitarles que completen una tarea concreta en la aplicación de referencia o que recorran un flujo equivalente. Registrar comportamientos observables, sin recopilar datos personales innecesarios.
 
-| Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) |
-| :--- | :--- | :--- | :--- | :--- |
-| **1. Réplica y diagnóstico** | El flujo de referencia está delimitado y reproducido en 3–4 pantallas; identifica problemas concretos y criterios de éxito. | El flujo se entiende, pero la referencia o los problemas están descritos superficialmente. | La app no guarda relación verificable con una referencia o intenta cubrirla completa sin foco. | No presenta el flujo. |
-| **2. Mejora de cuatro componentes** | Mejora exactamente 4 componentes, justifica cada cambio y presenta comparación antes/después con evidencia de prueba. | Presenta cuatro componentes, pero alguna mejora o su justificación no es clara. | Hay menos de cuatro mejoras verificables o cambios cosméticos sin resolver problemas. | No presenta mejoras. |
-| **3. Diseño, accesibilidad y usabilidad** | Prototipo probado, tema coherente, contraste ≥4.5:1, etiquetas y controles accesibles, adaptación y ajustes documentados. | Funciona con inconsistencias menores de contraste, etiquetas, adaptación o evidencia de prueba. | Interfaz confusa, inaccesible o con desbordamientos que impiden completar la tarea. | No presenta diseño funcional. |
-| **4. Implementación Flutter** | Usa las bases de Dart, widgets, `ThemeData`, diseño adaptable, navegación y formularios según el alcance elegido; pruebas y análisis sin errores críticos. | Funciona con faltantes puntuales en validación, tema, navegación o adaptabilidad. | No compila o el flujo principal no se puede completar. | No presenta código. |
-| **5. Evaluación, Android, Git y documentación** | APK instalado y probado, al menos 6 commits semánticos, pruebas documentadas, deploy web complementario y README completo. | APK, web o historial presentes, pero falta una prueba, evidencia o parte de la documentación. | No hay comprobación Android verificable, pruebas rastreables o historial suficiente. | No entrega el repositorio, APK ni documentación. |
+**Ficha de observación**
 
----
+| Campo | Registro |
+|---|---|
+| Código del participante | P1 / P2 / P3 |
+| Fecha de observación | |
+| Aplicación y flujo observado | |
+| Tarea solicitada | |
+| Contexto de uso | |
+| ¿Completó la tarea? | Sí / Parcialmente / No |
+| Tiempo aproximado | |
+| Dudas o pausas observadas | |
+| Errores o retrocesos | |
+| Elementos que generaron confusión | |
+| Comentarios del participante | |
+| Oportunidades de mejora | |
 
-## 📅 Tareas Semanales: "Desde Cero y Acumulando"
+**Instrucciones para la observación:**
 
-> **Regla de oro semanal:** Para fijar lo aprendido y desarrollar memoria muscular en Flutter, **cada tarea semanal se crea desde cero (`flutter create`)** con una temática distinta. **No está permitido copiar y pegar carpetas de semanas anteriores**; debes volver a construir las capas previas integrando el nuevo tema de la semana.
+- Dar la misma tarea a cada participante.
+- Evitar explicar cómo utilizar la interfaz durante la prueba.
+- Observar dónde toca, dónde duda, qué interpreta y dónde se equivoca.
+- Registrar hechos observables y separar las observaciones de las opiniones.
+- No solicitar ni almacenar contraseñas, datos personales o información sensible.
 
----
+#### 5.3. Benchmark: comparación de aplicaciones
 
-### Semana 1: Entorno, Git y Fundamentos de Dart
-* **Temática del proyecto:** Inventario de Videojuegos o Gadgets (`clase01_flutter`).
-* **Qué construyes:** Configuración de entorno, personalización completa de la app contador de ejemplo y resolución de los 6 ejercicios de Dart (*variables, null safety, listas, mapas, funciones y clases*).
-* **Checklist de verificación:**
-  - [ ] Captura `docs/flutter-doctor.png` con Flutter, Android toolchain e IDE en `[✓]`.
-  - [ ] Captura `docs/app-ejecutando.png` en emulador o dispositivo físico.
-  - [ ] Mínimo 4 cambios en `lib/main.dart` (título, color, texto, ícono) sin textos de plantilla.
-  - [ ] 6 ejercicios en `ejercicios_dart/` ejecutándose con `dart run` y sección *"Tu turno"* resuelta.
-  - [ ] Repositorio público en GitHub con mínimo 3 commits desde terminal.
+Comparar la aplicación principal con **al menos dos aplicaciones de referencia** que resuelvan una tarea similar o presenten patrones de interacción relevantes.
 
----
+| Aspecto | Aplicación principal | Referencia 1 | Referencia 2 |
+|---|---|---|---|
+| Organización de la información | | | |
+| Navegación | | | |
+| Claridad de acciones | | | |
+| Formularios o filtros | | | |
+| Retroalimentación del sistema | | | |
+| Accesibilidad | | | |
+| Fortalezas observadas | | | |
+| Oportunidades de mejora | | | |
 
-### Semana 2: Widgets Básicos e Identidad Visual
-* **Temática del proyecto:** Cartelera de Eventos Culturales o Conciertos (`clase02_flutter`).
-* **Reconstruyes desde cero:** Proyecto nuevo, estructura de carpetas (`models/`, `data/`, `screens/`), clase modelo con constructor `const` y lista de mínimo 6 eventos.
-* **Integras nuevo:** Árbol de widgets (`Text`, `Container`, `Row`, `Column`, `Stack`, `Image`, `Icon`), logo propio en `AppBar`, ícono adaptable del dispositivo y 2 familias tipográficas locales.
-* **Checklist de verificación:**
-  - [ ] Uso con sentido de los 7 widgets básicos sin franjas de *overflow*.
-  - [ ] Ícono propio instalado en el dispositivo (sin ícono de Flutter) y nombre de app actualizado.
-  - [ ] 2 tipografías locales declaradas en `pubspec.yaml` con jerarquía clara y tildes/`ñ` visibles.
-  - [ ] `README.md` con árbol de widgets, justificación tipográfica y capturas (`inicio.png`, `icono-app.png`).
-  - [ ] Repositorio limpio con mínimo 3 commits semánticos.
+El benchmark debe identificar patrones útiles y explicar cuáles se podrían adaptar al proyecto. No consiste en copiar visualmente las otras aplicaciones.
 
----
+#### 5.4. Diagnóstico de los cuatro componentes
 
-### Semana 3: Temas (`ThemeData`), Color y Modo Oscuro
-* **Temática del proyecto:** Directorio de Cafeterías o Restaurantes Locales (`clase03_flutter`).
-* **Reconstruyes desde cero:** Proyecto nuevo, modelo/datos de cafeterías, pantalla con los 7 widgets básicos, logo y 2 fuentes locales.
-* **Integras nuevo:** Archivo `lib/theme/app_theme.dart` con `AppTheme.claro` y `AppTheme.oscuro`, `ColorScheme` propio, `TextTheme`, mínimo 3 temas de componente (`AppBarThemeData`, `CardThemeData`, `FilledButtonThemeData`) y cero colores/fuentes escritos a mano en las pantallas.
-* **Checklist de verificación:**
-  - [ ] `MaterialApp` configurado con `theme`, `darkTheme` y `themeMode: ThemeMode.system`.
-  - [ ] Búsqueda en pantallas sin `Color(0x...)` ni `fontFamily` escritos a mano (salvo texto sobre imagen).
-  - [ ] Capturas `docs/modo-claro.png` y `docs/modo-oscuro.png` con todo legible (incluido el logo).
-  - [ ] `README.md` con paleta por roles, 4 pares de contraste verificados ($\ge 4.5:1$), 3 adjetivos de marca y justificación psicológica.
-  - [ ] Repositorio limpio con mínimo 3 commits semánticos.
+Seleccionar exactamente cuatro componentes. Para cada uno, documentar el problema, la evidencia, la propuesta de cambio y el resultado que se espera comprobar.
 
----
+| Componente | Problema observado y evidencia | Cambio propuesto | Mejora de usabilidad esperada | Cómo se comprobará |
+|---|---|---|---|---|
+| 1. | | | | |
+| 2. | | | | |
+| 3. | | | | |
+| 4. | | | | |
 
-### Semana 4: Layouts Responsivos y Rejilla (4, 8 y 12 Columnas)
-* **Temática del proyecto:** Catálogo de Cursos o Talleres Creativos (`clase04_flutter`).
-* **Reconstruyes desde cero:** Proyecto nuevo, modelo/datos de cursos, widgets básicos, identidad visual y `AppTheme` claro/oscuro.
-* **Integras nuevo:** `lib/theme/espaciado.dart` (múltiplos de 4 y 8) y `lib/layout/rejilla.dart` (4 columnas compacta, 8 media, 12 expandida) usando `LayoutBuilder`, `MediaQuery`, `Expanded`, `Flexible` y `Wrap`.
-* **Checklist de verificación:**
-  - [ ] La lista reorganiza tarjetas a **1, 2 y 3 columnas** según el ancho; en expandida la destacada usa **8 + 4 columnas**.
-  - [ ] Todos los márgenes y espacios son múltiplos de 4.
-  - [ ] Cero desbordamientos en vertical, horizontal, tableta y con tamaño de fuente aumentado.
-  - [ ] Capturas `telefono-vertical.png`, `telefono-horizontal.png`, `tableta.png` y `rejilla.png` + tabla de rejilla en `README.md`.
-  - [ ] Repositorio limpio con mínimo 3 commits semánticos.
+Ejemplos de componentes posibles:
+
+- Encabezado o navegación.
+- Tarjeta de contenido.
+- Búsqueda y filtros.
+- Formulario.
+- Acción principal.
+- Ficha de detalle.
+- Mensajes de error o confirmación.
+
+Los ejemplos no aumentan el alcance: se deben escoger solamente cuatro.
+
+#### 5.5. Criterios de éxito
+
+Definir al menos tres criterios observables y medibles para el flujo. Por ejemplo:
+
+- La persona encuentra la opción solicitada sin ayuda.
+- La persona completa el formulario sin errores.
+- La persona identifica cómo regresar al listado y conserva el contexto.
+- La persona comprende el resultado de una acción.
+- La persona completa la tarea con menos dudas o retrocesos.
+
+**Entregable intermedio 1:** diagnóstico UX y benchmark, con ficha(s) de observación, delimitación del flujo, comparación de aplicaciones y matriz de los cuatro componentes.
 
 ---
 
-### Semana 5: Navegación, Rutas y Paso de Datos
-* **Temática del proyecto:** Guía Turística de Lugares de la Ciudad (`clase05_flutter`).
-* **Reconstruyes desde cero:** Proyecto nuevo, modelo/datos turísticos, identidad visual, `AppTheme` claro/oscuro y `Rejilla` adaptable.
-* **Integras nuevo:** Mínimo 3 pantallas (`Inicio`, `Detalle`, `Acerca de` + `NoEncontrada`), rutas organizadas, envío de objeto y validación (`is!`), retorno con `Navigator.pop` devolviendo mensaje y `SnackBar` con `context.mounted`.
-* **Checklist de verificación:**
-  - [ ] Tocar cualquier tarjeta o botón principal abre el detalle de **ese** lugar específico.
-  - [ ] Pantalla de detalle adaptable (columna en móvil, 4 + 8 columnas en tableta horizontal) y con tema claro/oscuro.
-  - [ ] Botón en detalle regresa con `pop` y dispara un `SnackBar` en el inicio sin duplicar pantallas en la pila.
-  - [ ] Capturas `inicio.png`, `detalle.png` y `detalle-tableta.png` + diagrama de rutas en `README.md`.
-  - [ ] Repositorio limpio con mínimo 3 commits semánticos.
+### Fase 2. Diseño UX/UI y prototipo en Figma
+
+**Objetivo:** traducir los hallazgos del diagnóstico en una propuesta de interfaz, justificar cada modificación y validar el flujo antes de implementarlo.
+
+#### 5.6. Wireframes
+
+- [ ] Elaborar wireframes de las 3–4 pantallas del flujo.
+- [ ] Mostrar jerarquía de información, distribución y acciones principales.
+- [ ] Representar los cuatro componentes seleccionados.
+- [ ] Identificar los estados necesarios: inicial, carga, vacío, error o confirmación, según corresponda.
+- [ ] Verificar que el recorrido permita completar la tarea principal.
+
+#### 5.7. Sistema visual y accesibilidad
+
+- [ ] Definir paleta de color y roles de color.
+- [ ] Definir jerarquía tipográfica y espaciado.
+- [ ] Verificar contraste suficiente; utilizar WCAG AA como referencia, con una relación de 4.5:1 para texto normal.
+- [ ] Definir tamaños y áreas táctiles adecuados.
+- [ ] Incluir etiquetas y nombres comprensibles para los elementos interactivos.
+- [ ] Evitar que la información dependa exclusivamente del color.
+- [ ] Mostrar cómo se adapta el flujo a teléfono y tableta.
+
+#### 5.8. Prototipo de alta fidelidad
+
+- [ ] Diseñar las 3–4 pantallas finales en Figma.
+- [ ] Crear un prototipo navegable con enlaces entre pantallas.
+- [ ] Incluir los estados clave del flujo.
+- [ ] Mostrar los cuatro componentes antes y después, con una explicación de cada mejora.
+- [ ] Mantener coherencia entre componentes, tipografía, color, espaciado e iconografía.
+- [ ] Compartir el enlace de visualización del archivo de Figma.
+
+#### 5.9. Protocolo de prueba del prototipo
+
+Probar el prototipo con 2–3 personas. Todas deben recibir las mismas tareas y criterios de observación.
+
+**Protocolo de prueba**
+
+| Elemento | Definición |
+|---|---|
+| Objetivo de la prueba | Verificar si la propuesta permite completar el flujo con claridad y facilidad. |
+| Participantes | 2–3 personas representativas del público objetivo. |
+| Material | Prototipo navegable de Figma. |
+| Tarea 1 | |
+| Tarea 2 | |
+| Tarea 3 | |
+| Criterio de éxito por tarea | |
+| Errores que se registrarán | |
+| Dudas o solicitudes de ayuda | |
+| Observaciones finales | |
+
+**Criterios de registro:**
+
+- **Éxito:** completa la tarea sin ayuda.
+- **Éxito parcial:** completa la tarea con dudas, errores o ayuda.
+- **No éxito:** no consigue completar la tarea.
+- Registrar pasos incorrectos, retrocesos, dudas y comentarios relevantes.
+- Identificar al menos un ajuste que se derive de los resultados.
+
+**Entregable intermedio 2:** archivo Figma con wireframes y prototipo de alta fidelidad, enlace navegable y evidencia de validación con usuarios. Debe incluir los ajustes realizados a partir de la prueba.
 
 ---
 
-### Semana 6: Inputs, Formularios y Validaciones (Cierre de Corte)
-* **Temática del proyecto:** Buscador de Adopción de Mascotas o Biblioteca (`clase06_flutter`).
-* **Reconstruyes desde cero:** Proyecto nuevo, modelo/datos, identidad visual, `AppTheme` claro/oscuro, `Rejilla` adaptable y navegación Inicio ↔ Detalle con `SnackBar`.
-* **Integras nuevo:** Pantalla de búsqueda con `Form`, mínimo 4 campos (texto, `DropdownButtonFormField`, rango numérico y calificación/edad), `TextEditingController` liberados en `dispose()`, al menos 3 validadores (uno comparando dos campos) y pantalla de resultados con estado vacío.
-* **Checklist de verificación:**
-  - [ ] Controladores creados en `State` y liberados correctamente en `dispose()`.
-  - [ ] Validaciones con mensajes accionables (incluyendo validación cruzada entre dos campos).
-  - [ ] Botón "Limpiar" reinicia formulario, controladores y estado visual; botón "Buscar" filtra y navega a resultados.
-  - [ ] Pantalla de resultados maneja el estado vacío ("sin coincidencias") y permite abrir el detalle.
-  - [ ] Sin *overflow* con el teclado abierto y capturas `formulario.png`, `errores.png` y `resultados.png` en `docs/`.
+### Fase 3. Implementación en Flutter
+
+**Objetivo:** construir el flujo seleccionado y reproducir en Flutter las decisiones aprobadas en el prototipo.
+
+#### 5.10. Correspondencia entre Figma y Flutter
+
+- [ ] Implementar las mismas 3–4 pantallas del prototipo.
+- [ ] Mantener la jerarquía, distribución, tipografía, colores y espaciados definidos.
+- [ ] Implementar los cuatro componentes mejorados.
+- [ ] Conservar los estados y las interacciones principales del prototipo.
+- [ ] Documentar cualquier diferencia entre el diseño y la implementación, explicando su motivo.
+- [ ] Incluir capturas comparativas de Figma y Flutter.
+
+La implementación no debe ser una interpretación visual sin relación con el prototipo: debe existir correspondencia verificable entre ambos.
+
+#### 5.11. Requisitos técnicos
+
+- [ ] Organizar el proyecto, por ejemplo, en `lib/models/`, `lib/data/`, `lib/theme/`, `lib/layout/`, `lib/screens/` y `lib/utils/`.
+- [ ] Integrar identidad y recursos propios.
+- [ ] Configurar `ThemeData` claro y oscuro, con `ThemeMode.system`.
+- [ ] Utilizar `ColorScheme`, `TextTheme` y temas de componentes.
+- [ ] Implementar diseño adaptable con `LayoutBuilder`, `MediaQuery` y los recursos vistos en clase.
+- [ ] Implementar navegación y paso de datos entre pantallas.
+- [ ] Implementar el formulario o los controles que requiera el flujo seleccionado.
+- [ ] Verificar que los controladores se liberen en `dispose()` cuando corresponda.
+- [ ] Ejecutar `flutter analyze` y `flutter test`.
+- [ ] Corregir errores críticos y problemas de desbordamiento.
+
+#### 5.12. Accesibilidad en Flutter
+
+- [ ] Verificar contraste de texto y componentes.
+- [ ] Añadir etiquetas semánticas a iconos y controles que lo requieran.
+- [ ] Comprobar tamaños de texto y áreas táctiles.
+- [ ] Verificar que los elementos interactivos tengan nombres comprensibles.
+- [ ] Comprobar el comportamiento con texto aumentado.
+- [ ] Revisar navegación y lectura mediante herramientas de accesibilidad disponibles.
+- [ ] No comunicar estados únicamente mediante color.
+
+---
+
+### Fase 4. Pruebas y evaluación comparativa
+
+**Objetivo:** comprobar que las mejoras implementadas resuelven los problemas identificados y comparar la experiencia original con la propuesta.
+
+#### 5.13. Protocolo de evaluación final
+
+Aplicar tareas equivalentes a las utilizadas en la observación inicial. Cuando sea posible, utilizar los mismos criterios y condiciones para que los resultados puedan compararse.
+
+| Tarea | Criterio de éxito | Resultado original | Resultado de la propuesta |
+|---|---|---|---|
+| Tarea 1 | | | |
+| Tarea 2 | | | |
+| Tarea 3 | | | |
+
+Registrar para cada versión:
+
+- Si la tarea se completó.
+- Tiempo aproximado de ejecución.
+- Errores y retrocesos.
+- Dudas o solicitudes de ayuda.
+- Comentarios del participante.
+- Problemas que todavía persisten.
+
+No se deben afirmar mejoras que no estén respaldadas por observaciones o resultados. Si una modificación no produce el efecto esperado, se debe documentar.
+
+#### 5.14. Comparación antes y después
+
+| Componente | Problema original | Solución implementada | Evidencia | Resultado de evaluación |
+|---|---|---|---|---|
+| 1. | | | | |
+| 2. | | | | |
+| 3. | | | | |
+| 4. | | | | |
+
+- [ ] Comparar la versión original y la propuesta utilizando las mismas tareas o tareas equivalentes.
+- [ ] Revisar los criterios de éxito definidos en la Fase 1.
+- [ ] Identificar qué problemas se resolvieron y cuáles permanecen.
+- [ ] Realizar al menos un ajuste derivado de las pruebas.
+- [ ] Documentar las limitaciones de la evaluación.
+
+**Entregable intermedio 3:** implementación Flutter funcional, pruebas del flujo, comparación antes/después y evidencias de la evaluación final.
+
+---
+
+## 6. Entrega final
+
+La entrega debe reunir los siguientes elementos:
+
+| Elemento | Contenido requerido |
+|---|---|
+| **APK** | Aplicación compilada en Release, instalada y comprobada en Android. |
+| **Repositorio GitHub** | Código fuente organizado, archivos de prueba e historial de commits. |
+| **Prototipo Figma** | Wireframes, prototipo de alta fidelidad y navegación del flujo. |
+| **Memoria de diseño** | Investigación, benchmark, diagnóstico, decisiones UX/UI y justificación de los cuatro componentes. |
+| **Evidencias de pruebas** | Fichas de observación, protocolos, resultados y comparación original/propuesta. |
+| **README.md** | Descripción, alcance, instrucciones, enlaces, capturas y resultados. |
+
+### 6.1. Estructura sugerida del README
+
+1. Nombre y descripción del proyecto.
+2. Aplicación de referencia y público objetivo.
+3. Tarea principal y alcance del flujo.
+4. Diagrama de navegación.
+5. Resultados de investigación y ficha de observación.
+6. Benchmark de las dos aplicaciones de referencia.
+7. Diagnóstico de los cuatro componentes.
+8. Wireframes y enlace al prototipo Figma.
+9. Justificación de las mejoras UX/UI.
+10. Instrucciones para ejecutar el proyecto Flutter.
+11. Enlace o instrucciones para instalar el APK.
+12. Resultados de las pruebas con usuarios.
+13. Comparación de la versión original y la propuesta.
+14. Limitaciones y conclusiones.
+
+### 6.2. Requisitos del repositorio
+
+- Repositorio público en GitHub, salvo que se indique otro medio.
+- Código fuente y pruebas incluidos.
+- No incluir carpetas `build/` ni `.dart_tool/`.
+- No publicar contraseñas, claves privadas ni credenciales.
+- Mantener un historial de al menos 6 commits semánticos realizados durante el desarrollo.
+- Incluir capturas y documentación en una carpeta `docs/`.
+
+## 7. Rúbrica de evaluación
+
+**Nota máxima: 5,0**
+
+| Criterio | Excelente (1,0) | Aceptable (0,6) | Insuficiente (0,2) | No entrega (0,0) |
+|---|---|---|---|---|
+| **1. Investigación y diagnóstico UX** | Observación documentada, benchmark de dos aplicaciones y diagnóstico sustentado de cuatro componentes. | Investigación y benchmark presentes, pero con análisis parcial. | Diagnóstico superficial o sin evidencia de usuarios. | No presenta diagnóstico. |
+| **2. Prototipo y diseño** | Wireframes y prototipo de alta fidelidad navegable, coherente y validado con usuarios. | Prototipo funcional con validación o estados incompletos. | Diseño parcial, sin navegación clara o sin validación. | No presenta prototipo. |
+| **3. Mejora de cuatro componentes** | Mejora exactamente cuatro componentes y justifica cada cambio con evidencia de usabilidad. | Presenta cuatro componentes, pero alguna mejora o justificación es débil. | Cambios principalmente cosméticos o cantidad distinta de cuatro. | No presenta mejoras. |
+| **4. Implementación y accesibilidad** | Implementación Flutter coherente con Figma, funcional, adaptable y con criterios de accesibilidad revisados. | Implementación funcional con inconsistencias menores. | Flujo incompleto, diferencias importantes con el prototipo o problemas de accesibilidad. | No presenta implementación. |
+| **5. Evaluación y entrega** | Compara original y propuesta, documenta pruebas, entrega APK, repositorio, Figma y memoria completa. | Entrega funcional con evidencias o documentación parcial. | Faltan artefactos importantes o no hay evaluación verificable. | No presenta la entrega. |
+
+## 8. Entregas intermedias
+
+El proyecto se desarrollará mediante tres entregas parciales y una entrega final.
+
+| Entrega | Momento | Productos que se revisan |
+|---|---|---|
+| **1. Diagnóstico UX y benchmark** | Después de la Fase 1 | Aplicación seleccionada, flujo delimitado, ficha de observación, benchmark de dos referencias y diagnóstico de cuatro componentes. |
+| **2. Prototipo Figma y validación** | Después de la Fase 2 | Wireframes, prototipo de alta fidelidad, enlace navegable, protocolo y resultados de prueba con usuarios. |
+| **3. Implementación Flutter y evaluación final** | Después de las Fases 3 y 4 | Aplicación funcional, correspondencia con Figma, pruebas, comparación antes/después y evidencias. |
+| **Entrega final** | Cierre del proyecto | APK, repositorio, prototipo Figma, memoria de diseño y sustentación. |
+
+## 9. Sustentación
+
+El estudiante deberá presentar:
+
+1. La aplicación de referencia y el flujo seleccionado.
+2. Los hallazgos de la observación y el benchmark.
+3. Los cuatro problemas identificados y la justificación de cada mejora.
+4. Los wireframes y el prototipo navegable en Figma.
+5. La aplicación implementada en Flutter.
+6. La comparación entre la versión original y la propuesta.
+7. Los resultados de las pruebas y los ajustes realizados.
+
+La demostración debe mostrar el flujo funcionando en Android. No es suficiente presentar únicamente capturas o el prototipo.
+
+## 10. Condiciones generales
+
+- Se deben mejorar exactamente cuatro componentes.
+- El flujo debe limitarse a 3–4 pantallas.
+- Las mejoras deben responder a problemas de usabilidad, no solamente a preferencias estéticas.
+- El benchmark debe incluir al menos dos aplicaciones de referencia.
+- La investigación y las pruebas deben registrar observaciones reales, sin inventar resultados.
+- El prototipo Figma y la implementación Flutter deben corresponderse.
+- La entrega debe incluir un APK instalado y probado en Android.
+- La aplicación original se utiliza como referencia: no se debe copiar código ni reutilizar recursos protegidos sin autorización.
+
+## 11. Reflexión final
+
+Una réplica no consiste en reproducir visualmente una aplicación. El reto consiste en comprender cómo las personas utilizan un producto, reconocer dónde encuentran dificultades y proponer cambios que mejoren su experiencia.
+
+El valor del proyecto estará en la relación entre evidencia, decisión de diseño, implementación y evaluación. Cada uno de los cuatro componentes deberá demostrar qué problema resuelve y cómo se comprobó el resultado.
