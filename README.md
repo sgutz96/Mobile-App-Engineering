@@ -1,58 +1,81 @@
-# Desarrollo Móvil en Flutter - Curso Multimedia
+# Mobile App Engineering - Flutter
 
-Este repositorio contiene los materiales y ejercicios del curso de Desarrollo Móvil en Flutter. El curso recorre los conceptos fundamentales del desarrollo de aplicaciones móviles, desde los principios básicos hasta la gestión de estado, el consumo de APIs, la persistencia de datos y la entrega de una aplicación compilada.
+Este repositorio contiene los materiales, ejercicios prácticos y guías del curso de **Mobile App Engineering** enfocado en el desarrollo de aplicaciones móviles con **Flutter** y **Dart**. El programa recorre los fundamentos del desarrollo móvil, desde la configuración del entorno y la construcción de interfaces adaptables hasta la gestión de estado, el consumo de APIs RESTful, la persistencia local, la arquitectura en capas, las animaciones y la compilación para entrega.
 
-A lo largo de las 16 clases se construye un único proyecto integrador que crece clase a clase, de modo que cada tema se aplica sobre una aplicación real y no sobre ejercicios aislados.
+A lo largo de las 16 semanas se desarrolla un proyecto integrador progresivo que evoluciona en cada corte académico, permitiendo aplicar cada concepto sobre una aplicación funcional y escalable en lugar de ejercicios aislados.
 
 ---
 
 ## Contenido
 
-1. [Proyecto integrador](#proyecto-integrador)
-2. [Cortes y evaluación](#cortes-y-evaluación)
-3. [Lista completa de clases](#lista-completa-de-clases)
-4. [Primer corte: clases 01 a 06](#primer-corte-clases-01-a-06-30)
-5. [Segundo corte: clases 07 a 11](#segundo-corte-clases-07-a-11-30)
-6. [Tercer corte: clases 12 a 16](#tercer-corte-clases-12-a-16-40)
-7. [Temas complementarios](#temas-complementarios)
-8. [Estructura del repositorio](#estructura-del-repositorio)
-9. [Requisitos](#requisitos)
-10. [Instalación](#instalación)
+1. [Objetivo y resultados de aprendizaje](#objetivo-y-resultados-de-aprendizaje)
+2. [Tecnología del curso](#tecnología-del-curso)
+3. [Proyectos integradores por corte](#proyectos-integradores-por-corte)
+4. [Cortes y evaluación](#cortes-y-evaluación)
+5. [Lista completa de clases](#lista-completa-de-clases)
+6. [Primer corte: semanas 01 a 06 (30%)](#primer-corte-semanas-01-a-06-30)
+7. [Segundo corte: semanas 07 a 11 (30%)](#segundo-corte-semanas-07-a-11-30)
+8. [Tercer corte: semanas 12 a 16 (40%)](#tercer-corte-semanas-12-a-16-40)
+9. [Bibliografía](#bibliografía)
+10. [Estructura del repositorio](#estructura-del-repositorio)
+11. [Requisitos](#requisitos)
+12. [Instalación](#instalación)
 
 ---
 
-## Proyecto integrador
+## Objetivo y resultados de aprendizaje
 
-**Catálogo de películas.** Aplicación móvil que consume una API pública de películas, permite explorar el catálogo, ver el detalle de cada título, marcar favoritos y conservar esos favoritos en el dispositivo.
+### Objetivo general
+Formar al estudiante en el diseño, desarrollo, estructuración y despliegue de aplicaciones móviles multiplataforma con Flutter y Dart, aplicando buenas prácticas de interfaz de usuario, manejo de estado, consumo de servicios web, persistencia local y organización arquitectónica.
 
-El proyecto evoluciona durante el curso:
+### Resultados de aprendizaje (RA)
+Al finalizar el curso, el estudiante estará en capacidad de:
 
-| Corte | Clases | Resultado |
-|-------|--------|-----------|
-| Primer corte | 01 a 06 | Pantallas con tema propio, diseño adaptable, navegación y formulario de búsqueda |
-| Segundo corte | 07 a 11 | Interacción real: filtros, favoritos, estado compartido con Provider, listas y componentes propios |
-| Tercer corte | 12 a 16 | Datos desde una API, persistencia local, arquitectura por capas, animaciones y APK firmado |
+- **RA1 — Entorno y fundamentos:** Configurar el entorno de desarrollo Flutter/Dart y emplear estructuras de datos, *null safety*, programación orientada a objetos y asincronía (`Future`, `Stream`, `async/await`).
+- **RA2 — Diseño de interfaz y navegación:** Construir interfaces visuales coherentes con `ThemeData`, adaptables a distintos tamaños y orientaciones de pantalla, con navegación entre vistas y formularios validados.
+- **RA3 — Estado, colecciones y modularidad:** Gestionar estado local y compartido (`ChangeNotifier` / `Provider`), renderizar colecciones dinámicas de forma eficiente y extraer componentes UI reutilizables.
+- **RA4 — Datos externos, persistencia y arquitectura:** Integrar APIs RESTful con manejo de estados de red y errores, persistir datos localmente (`shared_preferences` y `sqflite`), estructurar el proyecto por capas y aplicar animaciones y compilación final.
+
+---
+
+## Tecnología del curso
+
+- **Framework y lenguaje:** Flutter (3.35+) y Dart (3.x) con *null safety*.
+- **Interfaz y diseño adaptativo:** `ThemeData`, `Flex`, `Expanded`, `Flexible`, `LayoutBuilder`, `MediaQuery`, `Navigator` / `go_router`, `AnimatedContainer`, `AnimatedOpacity` y `Hero`.
+- **Gestión de estado y listas:** `StatefulWidget` (`setState`), `ChangeNotifier`, `ChangeNotifierProvider`, `Consumer`, `ListView.builder` y `GridView.builder` (con mención complementaria a Riverpod).
+- **Redes, datos y persistencia:** Paquete `http`, serialización JSON, `FutureBuilder`, `StreamBuilder`, `shared_preferences` y `sqflite`.
+- **Calidad, depuración y despliegue:** Flutter DevTools, pruebas unitarias y de widgets (complementario), generación de APK/AAB firmado y flujo demostrativo de publicación en tiendas.
+
+---
+
+## Proyectos integradores por corte
+
+El eje práctico del curso es una aplicación de **Catálogo de películas** que consume una API pública, permite explorar títulos, consultar detalles, gestionar favoritos y conservarlos en el dispositivo. Cada corte consolida un hito funcional sobre la misma base de código:
+
+| Corte | Semanas | Proyecto integrador: hito y entregables |
+|-------|---------|----------------------------------------|
+| **Primer corte** | 01 a 06 | **Base visual y navegable:** pantallas con tema propio (`ThemeData`), diseño adaptable a teléfono y tableta, navegación entre lista y detalle de película, y formulario de búsqueda y filtros con validación. |
+| **Segundo corte** | 07 a 11 | **Interactividad y estado compartido:** lógica de filtrado/ordenamiento y carga asíncrona simulada, acciones interactivas (favoritos y votos), estado compartido con `Provider` entre lista, detalle y favoritos, vistas en lista y cuadrícula con *builders*, y biblioteca de widgets reutilizables. |
+| **Tercer corte** | 12 a 16 | **Aplicación conectada, persistente y compilada:** consumo de API pública con `http` y `FutureBuilder` (estados de carga, vacío y error), persistencia local de favoritos con `shared_preferences` y `sqflite`, reorganización por capas (modelos, servicios, providers y vistas), animaciones y transiciones `Hero`, y compilación de APK firmado con sustentación final. |
 
 ---
 
 ## Cortes y evaluación
 
-| Corte | Clases | Peso en la nota final |
-|-------|--------|-----------------------|
-| Primer corte | 01 a 06 | 30% |
-| Segundo corte | 07 a 11 | 30% |
-| Tercer corte | 12 a 16 | 40% |
+| Corte | Semanas | Peso en la nota final | Enfoque de evaluación |
+|-------|---------|-----------------------|----------------------|
+| Primer corte | 01 a 06 | 30% | Entorno funcional, ejercicios de Dart, tema global, layout responsivo, navegación y formulario validado del catálogo. |
+| Segundo corte | 07 a 11 | 30% | Lógica de colecciones/asincronía, estado local y con `Provider`, listas/cuadrículas dinámicas y biblioteca de componentes reutilizables. |
+| Tercer corte | 12 a 16 | 40% | Integración de API y manejo de errores, persistencia local, arquitectura por capas, animaciones, APK firmado y sustentación del proyecto final. |
 
-El tercer corte tiene el mayor peso porque concentra la integración de todo lo aprendido: consumo de API, persistencia, arquitectura y entrega del proyecto final.
-
-Cada corte se evalúa con los entregables del proyecto integrador correspondientes a sus clases. El tercer corte incluye además la entrega del proyecto final completo y su sustentación.
+El tercer corte concentra el mayor porcentaje (40%) porque integra todos los componentes del sistema en un producto completo, mantenible y listo para su entrega.
 
 ---
 
 ## Lista completa de clases
 
-| Clase | Tema principal | Corte |
-|-------|----------------|-------|
+| Semana / Clase | Tema principal | Corte |
+|----------------|----------------|-------|
 | 01 | Entorno y Dart básico | Primero (30%) |
 | 02 | Widgets básicos | Primero (30%) |
 | 03 | Temas y estilizado | Primero (30%) |
@@ -72,46 +95,46 @@ Cada corte se evalúa con los entregables del proyecto integrador correspondient
 
 ---
 
-## Primer corte: clases 01 a 06 (30%)
+## Primer corte: semanas 01 a 06 (30%)
 
-Objetivo del corte: que el estudiante conozca el entorno, escriba Dart con soltura y construya interfaces completas, adaptables y navegables.
+Objetivo del corte: que el estudiante configure el entorno, escriba Dart con soltura y construya interfaces completas, adaptables y navegables sobre el proyecto integrador.
 
-### Clase 01. Entorno y Dart básico
+### Semana 01. Entorno y Dart básico
 
-- **Qué es:** sesión de arranque. Se instala y configura Flutter, se crea el primer proyecto y se recorre su estructura de carpetas. Se introduce el lenguaje Dart: variables, tipos, null safety, listas, mapas, funciones simples y clases.
+- **Qué es:** sesión de arranque. Se instala y configura Flutter, se crea el primer proyecto y se recorre su estructura de carpetas. Se introduce el lenguaje Dart: variables, tipos, *null safety*, listas, mapas, funciones simples y clases.
 - **Cómo es:** práctica guiada. Cada estudiante deja su entorno funcionando, ejecuta la app de ejemplo y modifica pequeños fragmentos de código para ver el resultado.
-- **Para qué sirve:** sin un entorno estable y sin bases de Dart, el resto del curso se vuelve lento. Desde la clase 02 el estudiante ya escribe Dart en cada widget.
+- **Para qué sirve:** sin un entorno estable y sin bases de Dart, el resto del curso se vuelve lento. Desde la semana 02 el estudiante ya escribe Dart en cada widget.
 - **Entregable:** app de ejemplo ejecutándose en emulador o dispositivo, y ejercicios cortos de Dart resueltos.
 
-### Clase 02. Widgets básicos
+### Semana 02. Widgets básicos
 
 - **Qué es:** introducción a la idea central de Flutter: todo es un widget. Se trabajan `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` y `Icon`.
 - **Cómo es:** se arma paso a paso la pantalla de inicio del catálogo con datos estáticos, combinando widgets y observando cómo se anidan.
 - **Para qué sirve:** da el vocabulario visual con el que se construye cualquier pantalla y enseña a leer el árbol de widgets.
 - **Entregable:** pantalla de inicio del catálogo con datos fijos.
 
-### Clase 03. Temas y estilizado
+### Semana 03. Temas y estilizado
 
 - **Qué es:** personalización de la apariencia mediante `ThemeData`, paleta de colores, tipografías, estilos de texto y modo claro y oscuro.
 - **Cómo es:** el estudiante define un tema propio y lo aplica globalmente, en lugar de dar estilo widget por widget.
-- **Para qué sirve:** garantiza coherencia visual y evita repetir estilos. Es una habilidad especialmente relevante para estudiantes de Multimedia.
+- **Para qué sirve:** garantiza coherencia visual y evita repetir estilos. Es una habilidad especialmente relevante para el diseño y la experiencia multimedia.
 - **Entregable:** tema propio (colores y tipografías) aplicado a toda la app.
 
-### Clase 04. Layouts responsivos
+### Semana 04. Layouts responsivos
 
 - **Qué es:** creación de interfaces que se adaptan a distintos tamaños y orientaciones de pantalla con `Flex`, `Expanded`, `Flexible`, `LayoutBuilder` y `MediaQuery`.
 - **Cómo es:** se prueba la misma pantalla en distintos tamaños de emulador y se corrigen desbordamientos y proporciones.
 - **Para qué sirve:** una app real se usa en teléfonos y tabletas de tamaños muy distintos; este tema evita interfaces rotas.
 - **Entregable:** pantalla de inicio adaptable a teléfono y tableta.
 
-### Clase 05. Navegación
+### Semana 05. Navegación
 
 - **Qué es:** manejo de rutas y navegación entre pantallas con `Navigator`, el parámetro `routes` de `MaterialApp` y paso de datos entre pantallas. Se introduce `go_router` como opción moderna.
 - **Cómo es:** se divide la app en varias pantallas y se conecta la lista con el detalle de cada película.
 - **Para qué sirve:** casi ninguna app cabe en una sola pantalla; la navegación estructura el flujo del usuario.
 - **Entregable:** navegación funcional entre lista y detalle de película.
 
-### Clase 06. Inputs y formularios
+### Semana 06. Inputs y formularios
 
 - **Qué es:** captura de datos del usuario con `TextField`, `Form`, `TextFormField`, `DropdownButton`, validaciones y controladores.
 - **Cómo es:** se construye un formulario de búsqueda y filtros, con mensajes de error claros cuando los datos no son válidos.
@@ -120,39 +143,39 @@ Objetivo del corte: que el estudiante conozca el entorno, escriba Dart con soltu
 
 ---
 
-## Segundo corte: clases 07 a 11 (30%)
+## Segundo corte: semanas 07 a 11 (30%)
 
-Objetivo del corte: dar vida a la interfaz con lógica, estado compartido, listas dinámicas y componentes propios.
+Objetivo del corte: dar vida a la interfaz con lógica, estado compartido, listas dinámicas y componentes reutilizables.
 
-### Clase 07. Dart avanzado y async/await
+### Semana 07. Dart avanzado y async/await
 
 - **Qué es:** profundización en Dart: funciones de orden superior, manejo de colecciones (`map`, `where`, `reduce`), clases y constructores con nombre, y programación asíncrona con `Future`, `Stream` y `async/await`.
 - **Cómo es:** ejercicios de lógica sobre la lista de películas: filtrar, ordenar y simular una carga de datos con retardo.
 - **Para qué sirve:** la lógica de la app y, más adelante, el consumo de APIs dependen de dominar colecciones y asincronía.
 - **Entregable:** funciones de filtrado y ordenamiento, y una simulación de carga asíncrona.
 
-### Clase 08. Estado local
+### Semana 08. Estado local
 
 - **Qué es:** gestión del estado dentro de un widget con `StatefulWidget` y `setState`, y ciclo de vida básico de un widget con estado.
 - **Cómo es:** se agregan elementos interactivos: botón de favorito, contador de votos y cambio de vista.
 - **Para qué sirve:** es la primera forma de hacer que la interfaz reaccione a las acciones del usuario, y prepara la necesidad de un estado compartido.
 - **Entregable:** botón de favorito y contador funcionales en el catálogo.
 
-### Clase 09. Provider
+### Semana 09. Provider
 
 - **Qué es:** patrón de gestión de estado con `ChangeNotifier`, `ChangeNotifierProvider` y `Consumer`. Se menciona Riverpod como siguiente paso para quienes quieran profundizar.
 - **Cómo es:** se traslada el estado de favoritos a un proveedor central que varias pantallas consultan y modifican.
 - **Para qué sirve:** resuelve el problema de compartir estado entre pantallas sin pasar datos manualmente por todo el árbol de widgets.
 - **Entregable:** favoritos compartidos entre la lista, el detalle y una pantalla de favoritos.
 
-### Clase 10. Listas y builders
+### Semana 10. Listas y builders
 
 - **Qué es:** listas dinámicas y eficientes con `ListView`, `GridView`, `ListView.builder` y `GridView.builder`.
 - **Cómo es:** el catálogo deja de armarse a mano y se genera a partir de una colección de datos, con alternancia entre vista de lista y de cuadrícula.
-- **Para qué sirve:** casi toda app muestra colecciones de elementos; los builders construyen solo lo visible y mantienen buen rendimiento con muchos datos.
+- **Para qué sirve:** casi toda app muestra colecciones de elementos; los *builders* construyen solo lo visible y mantienen buen rendimiento con muchos datos.
 - **Entregable:** catálogo en lista y en cuadrícula generado desde datos.
 
-### Clase 11. Componentes reutilizables
+### Semana 11. Componentes reutilizables
 
 - **Qué es:** creación de widgets propios y reutilizables: tarjeta de película, botones, encabezados y estados vacíos.
 - **Cómo es:** se refactoriza el código de las clases anteriores, extrayendo piezas repetidas a widgets con parámetros.
@@ -161,39 +184,39 @@ Objetivo del corte: dar vida a la interfaz con lógica, estado compartido, lista
 
 ---
 
-## Tercer corte: clases 12 a 16 (40%)
+## Tercer corte: semanas 12 a 16 (40%)
 
 Objetivo del corte: conectar la app con datos reales, hacerla persistente, ordenarla con una arquitectura clara y entregarla compilada.
 
-### Clase 12. APIs, FutureBuilder y manejo de errores
+### Semana 12. APIs, FutureBuilder y manejo de errores
 
 - **Qué es:** consumo de APIs RESTful con el paquete `http`, conversión de JSON a modelos de datos, y uso de `FutureBuilder` y `StreamBuilder`. Incluye el manejo de errores y los estados de carga, vacío y fallo.
 - **Cómo es:** el catálogo deja de usar datos locales y pasa a leer películas de una API pública, mostrando indicadores de carga y mensajes claros cuando algo falla.
 - **Para qué sirve:** es el paso de una app de práctica a una app con datos reales, y enseña a diseñar la interfaz pensando en que la red puede fallar.
 - **Entregable:** catálogo alimentado desde la API, con estados de carga y error.
 
-### Clase 13. Persistencia de datos
+### Semana 13. Persistencia de datos
 
 - **Qué es:** almacenamiento local con `shared_preferences` para datos simples y `sqflite` para datos estructurados.
 - **Cómo es:** los favoritos se guardan en el dispositivo y se recuperan al abrir la app.
 - **Para qué sirve:** permite que la información del usuario sobreviva al cierre de la app y que parte del contenido esté disponible sin conexión.
 - **Entregable:** favoritos que se conservan al cerrar y volver a abrir la app.
 
-### Clase 14. Arquitectura de la aplicación
+### Semana 14. Arquitectura de la aplicación
 
 - **Qué es:** separación del código en capas (modelos, servicios, providers y vistas), organización de carpetas y depuración con DevTools.
 - **Cómo es:** se reorganiza el proyecto completo, moviendo el acceso a la API y a la base de datos a servicios independientes de la interfaz.
 - **Para qué sirve:** un proyecto ordenado es más fácil de depurar, probar y ampliar; es la diferencia entre un ejercicio y una aplicación mantenible.
 - **Entregable:** proyecto reorganizado por capas, con un diagrama o descripción breve de su estructura.
 
-### Clase 15. Animaciones
+### Semana 15. Animaciones
 
 - **Qué es:** animaciones implícitas (`AnimatedContainer`, `AnimatedOpacity` y similares), transiciones con `Hero` y transiciones entre pantallas.
 - **Cómo es:** se añaden animaciones al catálogo, por ejemplo una transición de la portada de la película desde la lista hasta el detalle.
-- **Para qué sirve:** mejora la experiencia de usuario y el acabado visual de la app, un aspecto clave en el perfil de Multimedia.
+- **Para qué sirve:** mejora la experiencia de usuario y el acabado visual de la app, un aspecto clave en la presentación y el diseño interactivo.
 - **Entregable:** transiciones y animaciones aplicadas al catálogo.
 
-### Clase 16. Compilación y entrega
+### Semana 16. Compilación y entrega
 
 - **Qué es:** generación de APK y AAB firmado, configuración de nombre e icono de la app, y revisión demostrativa del proceso de publicación en Google Play Store y Apple App Store.
 - **Cómo es:** cada estudiante compila su proyecto final, lo instala en un dispositivo y lo presenta. La publicación en las tiendas se explica de forma demostrativa, ya que requiere cuentas de desarrollador de pago y, para iOS, un equipo Mac.
@@ -202,22 +225,28 @@ Objetivo del corte: conectar la app con datos reales, hacerla persistente, orden
 
 ---
 
-## Temas complementarios
+## Bibliografía
 
-Estos temas no forman parte de la secuencia principal, pero pueden trabajarse como ampliación o proyecto final:
+### Documentación oficial y guías de referencia
+- **Flutter Documentation:** [https://docs.flutter.dev/](https://docs.flutter.dev/) — Guía oficial de widgets, layouts, navegación, animaciones, rendimiento y compilación.
+- **Dart Language Documentation:** [https://dart.dev/guides](https://dart.dev/guides) — Referencia del lenguaje Dart, *null safety*, colecciones y programación asíncrona.
+- **Flutter Architectural Overview & App Architecture:** [https://docs.flutter.dev/app-architecture](https://docs.flutter.dev/app-architecture) — Lineamientos oficiales para estructurar aplicaciones Flutter en capas.
+- **Flutter Cookbook:** [https://docs.flutter.dev/cookbook](https://docs.flutter.dev/cookbook) — Recetas prácticas para formularios, redes, persistencia y animaciones.
 
-- Acceso a recursos del dispositivo: cámara, galería y geolocalización.
-- Riverpod como alternativa a Provider.
-- Pruebas de widgets y pruebas unitarias.
+### Libros y recursos formativos recomendados
+- Windmill, E. (2020). *Flutter in Action*. Manning Publications.
+- Napoli, M. L. (2022). *Beginning Flutter: A Hands On Guide to App Development* (2.ª ed.). Wiley.
+- Sneath, T. (2023). *Flutter Apprentice* (3.ª ed.). Kodeco.
+- Paquetes clave del ecosistema: `http`, `provider`, `shared_preferences`, `sqflite` y `go_router` en [https://pub.dev/](https://pub.dev/).
 
 ---
 
 ## Estructura del repositorio
 
-El repositorio está organizado en carpetas, una por clase, más una carpeta de talleres:
+El repositorio está organizado en carpetas, una por clase/semana, más una carpeta de talleres y temas complementarios:
 
-```
-USBAcademic_MultimediaMoviles/
+```text
+Mobile-App-Engineering/
 ├── Talleres/
 ├── clase-01-entorno-dart-basico/
 ├── clase-02-widgets-basicos/
@@ -237,17 +266,17 @@ USBAcademic_MultimediaMoviles/
 └── clase-16-compilacion-entrega/
 ```
 
-Cada carpeta contiene el código de la clase, los ejercicios propuestos y, cuando aplica, la solución de referencia.
+Cada carpeta contiene el código de referencia de la sesión, los ejercicios propuestos y, cuando aplica, la solución base.
 
 ---
 
 ## Requisitos
 
-- **Flutter:** versión 3.35 o superior
-- **Dart:** versión 3.x (incluida con Flutter)
-- **IDE recomendado:** Android Studio o VS Code con las extensiones de Flutter y Dart
-- **Dispositivo de pruebas:** emulador de Android o dispositivo físico con depuración USB activada
-- **Para compilar en iOS:** equipo Mac con Xcode y cuenta de desarrollador de Apple (opcional; el curso se trabaja con Android)
+- **Flutter:** versión 3.35 o superior.
+- **Dart:** versión 3.x (incluida con Flutter).
+- **IDE recomendado:** Android Studio o VS Code con las extensiones oficiales de Flutter y Dart.
+- **Dispositivo de pruebas:** emulador de Android o dispositivo físico con depuración USB activada.
+- **Para compilar en iOS:** equipo Mac con Xcode y cuenta de desarrollador de Apple (opcional; el curso se trabaja con Android).
 
 Para verificar que el entorno está listo, ejecuta:
 
@@ -264,13 +293,13 @@ Para comenzar a trabajar con el código, sigue estos pasos:
 1. Clona este repositorio:
 
    ```bash
-   git clone https://github.com/sgutz96/USBAcademic_MultimediaMoviles.git
+   git clone https://github.com/sgutz96/Mobile-App-Engineering.git
    ```
 
 2. Entra en la carpeta del repositorio y luego en la clase que quieras ejecutar:
 
    ```bash
-   cd USBAcademic_MultimediaMoviles/clase-01-entorno-dart-basico
+   cd Mobile-App-Engineering/clase-01-entorno-dart-basico
    ```
 
 3. Instala las dependencias:
