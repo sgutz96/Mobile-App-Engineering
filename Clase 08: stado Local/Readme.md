@@ -1,5 +1,22 @@
 # Clase 08: Estado Local, `StatefulWidget`, `setState` y su Efecto en la Experiencia de Usuario
 
+En esta clase la interfaz responde a acciones del usuario mediante estado local con `StatefulWidget` y `setState`. Se implementan favoritos, votos, cambios de vista y estados vacíos, con retroalimentación accesible y opciones para deshacer acciones.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Lograr que la interfaz **reaccione de forma predecible, accesible y limpia a las acciones del usuario**. Se trabajan `StatefulWidget`, `setState`, el **ciclo de vida** de un widget con estado y el principio declarativo central de Flutter: **la interfaz es una función del estado** ($UI = f(\text{estado})$).
@@ -10,7 +27,9 @@ Desde los ejes del curso, la sesión conecta **Clean Code** (separar el estado m
 
 > **Requisito de versión:** Flutter 3.35 o superior.
 
-## Tarea: De la Lista al Detalle
+## Tarea
+
+### De la Lista al Detalle
 
 Partirás del **proyecto de la Clase 07**. La pantalla de inicio (`HomeScreen`) evoluciona de `StatelessWidget` a `StatefulWidget` para gestionar interacciones locales, manteniendo intacta la navegación hacia la pantalla de detalle y evidenciando los alcances y límites del estado efímero entre pantallas.
 
@@ -25,7 +44,17 @@ Partirás del **proyecto de la Clase 07**. La pantalla de inicio (`HomeScreen`) 
 
 > **Alcance arquitectónico:** El estado vive **dentro de `HomeScreen`** y se pierde al cerrar la aplicación o al navegar a pantallas hermanas que no reciban el dato. Compartir estado global entre pantallas corresponde a la **Clase 09 (`Provider`)** y persistirlo en almacenamiento local a la **Clase 13**. Documentar explícitamente esta frontera forma parte de la evaluación.
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+La clase aplica principios de interacción que ayudan a que el estado local sea comprensible y controlable:
+
+- **Feedback inmediato:** cada acción debe producir un cambio visible y coherente con la intención.
+- **Prevención y recuperación:** limita los votos a cero, permite deshacer favoritos y ofrece una salida útil al estado vacío.
+- **Accesibilidad:** comunica selección con forma e ícono además del color, añade etiquetas y respeta áreas táctiles adecuadas.
+- **Consistencia:** el cambio de vista no debe ocultar el estado ni quitar el acceso a las acciones importantes.
+- **Prueba con personas:** observa si los controles y mensajes se entienden sin explicar previamente cómo usarlos.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -35,7 +64,9 @@ Partirás del **proyecto de la Clase 07**. La pantalla de inicio (`HomeScreen`) 
 | **4. Cambio de vista, filtro y estado vacío** | Ambas vistas respetan la rejilla responsiva, el filtro opera sin mutar datos base y el estado vacío ofrece mensaje claro y salida. | Falta una de las vistas o el estado vacío no incluye acción de recuperación. | Muestra pantalla en blanco cuando no hay favoritas. | No implementa cambio de vista. | **/ 1.0** |
 | **5. Evaluación UX/UI, Git y evidencias** | Tabla de 4 interacciones bien argumentada, prueba con 2 personas, límites documentados, 3 capturas y $\ge 3$ commits semánticos. | Análisis superficial o falta una evidencia documental/captura. | Archivos subidos manualmente sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** |
 
-## Dinámica de clase: "El Mapa de tu App"
+## Dinámica de clase
+
+### "El Mapa de tu App"
 
 * **Duración sugerida:** 120 minutos
 * **Modalidad:** Demostración guiada + laboratorio incremental + evaluación entre pares en aula
@@ -55,7 +86,7 @@ Partirás del **proyecto de la Clase 07**. La pantalla de inicio (`HomeScreen`) 
 6. **Bloque 6: Análisis estático, Git y cierre (10 min)**
    * Ejecución de `flutter analyze`, commits semánticos y revisión del checklist.
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### 1. ¿Qué es el estado y cómo piensa Flutter?
 
@@ -616,20 +647,20 @@ Ejecuta esta matriz de verificación sobre tu aplicación antes de capturar evid
 Guarda las capturas `docs/favoritos.png`, `docs/vista-compacta.png` y `docs/estado-vacio.png`, ejecuta `flutter analyze` y añade estas secciones al `README.md` de tu repositorio:
 
 ```markdown
-## Análisis UX/UI de las interacciones
+### Análisis UX/UI de las interacciones
 | Acción | Respuesta del sistema | Retroalimentación | Qué pasaría si faltara |
 | :--- | :--- | :--- | :--- |
 | Tocar el corazón | Alterna favorita en `_favoritas` | Ícono relleno, vibración leve y `SnackBar` | El usuario repetiría el toque pensando que el botón no funciona |
 | Restar con 0 votos | Acción bloqueada (`onPressed: null`) | Ícono atenuado sin respuesta táctil | Aparecerían votos negativos inconsistentes |
 | ... | ... | ... | ... |
 
-## Prueba de usabilidad (2 personas)
+### Prueba de usabilidad (2 personas)
 | Participante | Tarea asignada | Qué ocurrió | Qué cambiaría en la UI |
 | :--- | :--- | :--- | :--- |
 | Persona 1 | Marcar dos favoritas y deshacer una | ... | ... |
 | Persona 2 | Filtrar por favoritas y volver al catálogo | ... | ... |
 
-## Límites del estado local
+### Límites del estado local
 - **Pérdida al reiniciar:** Al cerrar la app se pierden favoritas y votos (se resuelve en Clase 13).
 - **Desincronización entre pantallas:** La pantalla de detalle y búsqueda no comparten `_favoritas` (se resuelve en Clase 09 con `Provider`).
 ```
@@ -643,7 +674,7 @@ git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
 ```
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia
 
@@ -667,7 +698,7 @@ En **CineMóvil**, el estado local convierte una vitrina estática en una interf
 3. **Experimento de *Prop Drilling*:** Pasa `esFavorita` y `onAlternar` por constructor hasta `DetalleScreen` para comprobar por qué escalar esto hacia búsqueda y filtros requiere `Provider` (Clase 09).
 4. **Auditoría con lector de pantalla:** Navega toda la pantalla con TalkBack o VoiceOver activo y documenta qué elementos se anuncian bien y cuáles requieren mejoras semánticas.
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -691,3 +722,23 @@ En **CineMóvil**, el estado local convierte una vitrina estática en una interf
 * **Los `SnackBar` se acumulan uno tras otro:** Llama a `ScaffoldMessenger.of(context)..hideCurrentSnackBar()..showSnackBar(...)` antes de mostrar la nueva notificación.
 * **"Deshacer" vuelve a alternar en lugar de restaurar:** El callback de `SnackBarAction` debe fijar explícitamente el estado previo (`_fijarFavorita(id, eraFavorita)`), no volver a invertirlo.
 * **TalkBack no anuncia los cambios del contador:** Asegúrate de envolver el `Text` del contador en `Semantics(liveRegion: true)` con su `semanticsLabel`.
+
+## Recursos y documentación
+
+- [Flutter: crear interfaces con estado](https://docs.flutter.dev/ui)
+- [API de `StatefulWidget`](https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html)
+- [API de `Semantics`](https://api.flutter.dev/flutter/widgets/Semantics-class.html)
+- [Material Design: accesibilidad](https://m3.material.io/foundations/accessible-design/overview)
+- Registra en el README del proyecto las interacciones, observaciones de usabilidad y límites del estado local.
+
+## Ejemplos en la industria
+
+- **Aplicaciones de música:** actualizan al instante el estado visual de reproducción, favoritos y controles de volumen.
+- **Aplicaciones de votación o reseñas:** aplican límites y deshabilitan controles cuando la acción ya no es válida.
+- **Interfaces de filtros:** muestran un estado vacío cuando no hay coincidencias y permiten borrar o modificar los filtros fácilmente.
+
+## Reflexión final
+
+- ¿Qué interacción de tu pantalla ofrece una confirmación más clara y cuál podría generar dudas?
+- ¿Qué estado solo pertenece a una pantalla y qué información necesitará compartirse con otras vistas?
+- ¿Qué cambio harías después de observar a una persona usando la interfaz sin instrucciones?

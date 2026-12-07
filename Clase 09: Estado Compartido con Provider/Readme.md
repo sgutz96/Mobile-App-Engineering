@@ -1,5 +1,22 @@
 # Clase 09: Estado Compartido con Provider, `ChangeNotifier`, `watch`, `read` y `select`
 
+En esta clase el estado que necesitan varias pantallas se centraliza con `Provider` y `ChangeNotifier`. Favoritos y votos se sincronizan entre catálogo, detalle y búsqueda, mientras se eligen suscripciones que eviten reconstrucciones innecesarias.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Superar la frontera arquitectónica de la Clase 08: el favorito marcado en la lista **no se reflejaba** en la pantalla de detalle ni en los resultados de búsqueda porque el estado vivía encapsulado dentro de un único widget. En esta sesión trasladamos los favoritos y los votos a una **única fuente de verdad** (`ChangeNotifier`) accesible desde cualquier ruta de la aplicación mediante `Provider`.
@@ -10,7 +27,9 @@ Se trabajan `ChangeNotifier`, `notifyListeners`, `ChangeNotifierProvider`, `Mult
 
 ---
 
-## Tarea: De la Lista al Detalle
+## Tarea
+
+### De la Lista al Detalle
 
 Partirás del **proyecto de la Clase 08**. El estado de favoritos y votos deja de residir en `HomeScreen` y pasa a proveedores centrales que mantienen sincronizadas todas las vistas del flujo **lista $\rightarrow$ detalle $\rightarrow$ búsqueda $\rightarrow$ favoritas**.
 
@@ -28,7 +47,17 @@ Partirás del **proyecto de la Clase 08**. El estado de favoritos y votos deja d
 
 ---
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+El estado compartido evita que la misma acción tenga resultados distintos según la pantalla:
+
+- **Consistencia:** favoritos y votos deben coincidir en inicio, detalle, búsqueda y la vista de favoritas.
+- **Feedback y reversibilidad:** confirma cambios y ofrece deshacer cuando sea posible.
+- **Rendimiento percibido:** suscribe cada componente solo a los datos que necesita para reducir reconstrucciones innecesarias.
+- **Responsabilidad clara:** decide qué estado debe persistir entre pantallas y qué estado es temporal de una sola vista.
+- **Evaluación:** prueba el flujo entre rutas y comunica estados vacíos, actualizaciones y fallos de forma comprensible.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -40,7 +69,9 @@ Partirás del **proyecto de la Clase 08**. El estado de favoritos y votos deja d
 
 ---
 
-## Dinámica de clase: "El Mapa de tu App"
+## Dinámica de clase
+
+### "El Mapa de tu App"
 
 * **Duración sugerida:** 120 minutos
 * **Modalidad:** Demostración guiada + refactorización incremental + auditoría de rendimiento en aula
@@ -62,7 +93,7 @@ Partirás del **proyecto de la Clase 08**. El estado de favoritos y votos deja d
 
 ---
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### 1. El problema: estado transversal entre rutas
 
@@ -631,13 +662,13 @@ git commit -m "feat: sincronizar estado entre pantallas y crear FavoritosScreen"
 Guarda las capturas `docs/favorito-inicio.png`, `docs/favorito-detalle.png` y `docs/pantalla-favoritas.png`, ejecuta `flutter analyze` y añade estas secciones al `README.md` de tu repositorio:
 
 ```markdown
-## Árbol de proveedores y suscriptores
+### Árbol de proveedores y suscriptores
 MultiProvider (sobre MaterialApp)
 ├── FavoritosProvider  → escuchan: BotonFavorito (select), Badge (Consumer),
 │                         FavoritosScreen (watch), HomeScreen (watch, select)
 └── VotosProvider      → escuchan: ControlVotos (select)
 
-## Decisiones de estado: ¿compartido o local?
+### Decisiones de estado: ¿compartido o local?
 | Estado | Ubicación | Justificación |
 | :--- | :--- | :--- |
 | Favoritos | `FavoritosProvider` | Se consulta y modifica en 4 pantallas y en el `Badge` |
@@ -645,7 +676,7 @@ MultiProvider (sobre MaterialApp)
 | Vista (`detallada`/`compacta`) | `HomeScreen` (local) | Preferencia visual exclusiva de la pantalla principal |
 | Filtro *"Favoritas"* | `HomeScreen` (local) | Estado efímero de visualización en el inicio |
 
-## Justificación de `watch`, `read`, `select` y `Consumer`
+### Justificación de `watch`, `read`, `select` y `Consumer`
 | Archivo | Llamada | Justificación técnica |
 | :--- | :--- | :--- |
 | `boton_favorito.dart` | `context.select` | Solo reconstruye el botón cuya película cambió su booleano |
@@ -653,7 +684,7 @@ MultiProvider (sobre MaterialApp)
 | `home_screen.dart` | `Consumer` | Aísla el `Badge` del `AppBar` preservando el `Icon` en `child` |
 | `favoritos_screen.dart` | `context.watch` | Necesita reconstruir la lista completa al agregar o quitar elementos |
 
-## Límites vigentes
+### Límites vigentes
 - Los favoritos y votos viven en memoria y se reinician al cerrar la aplicación (se resuelve en la Clase 13).
 ```
 
@@ -668,7 +699,7 @@ git push -u origin main
 
 ---
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia
 
@@ -719,7 +750,7 @@ void main() {
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -744,3 +775,22 @@ void main() {
 * **`The method 'watch' isn't defined for the type 'BuildContext'`:** Falta `import 'package:provider/provider.dart';` en el archivo del widget.
 * **Los cambios internos en la clase del proveedor no surten efecto:** *Hot reload* no recrea instancias ya montadas en `MultiProvider`. Ejecuta *hot restart* (`R`).
 * **Una colección interna muta sin notificar:** Evita devolver `_ids` o `_votos` directamente; expón getters inmutables o copias (`[...lista]`) y muta exclusivamente mediante métodos del proveedor.
+
+## Recursos y documentación
+
+- [Paquete Provider](https://pub.dev/packages/provider)
+- [Flutter: gestión del estado](https://docs.flutter.dev/data-and-backend/state-mgmt)
+- [API de `ChangeNotifier`](https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html)
+- Documenta el árbol de proveedores y suscriptores, la decisión entre estado local/compartido y el uso de `watch`, `read` y `select`.
+
+## Ejemplos en la industria
+
+- **Carrito de compras:** el mismo contenido se refleja en el catálogo, el detalle del producto y el resumen del carrito.
+- **Listas de favoritos:** una selección hecha en una vista permanece sincronizada en resultados y perfil.
+- **Aplicaciones colaborativas:** varios componentes reaccionan a una única fuente de datos compartida para evitar estados contradictorios.
+
+## Reflexión final
+
+- ¿Qué datos de tu app realmente necesitan vivir fuera de una pantalla?
+- ¿Qué componentes se reconstruyen cuando cambia un favorito y cómo podrías acotar esas actualizaciones?
+- ¿Qué comportamiento debería mantenerse si más adelante agregas persistencia local?

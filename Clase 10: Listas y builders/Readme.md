@@ -1,5 +1,22 @@
 # Clase 10: Listas Eficientes (`ListView.builder` / `GridView.builder`), Búsqueda y Datos desde JSON
 
+En esta clase el catálogo se prepara para colecciones extensas mediante listas y cuadrículas que construyen elementos bajo demanda. También se cargan películas desde JSON y se integran búsqueda, filtros, estados vacíos y manejo de datos inválidos.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Escalar el catálogo para que maneje **colecciones extensas y datos externos estructurados en JSON** sin sacrificar fluidez visual ni claridad arquitectónica. Se trabajan `ListView.builder`, `ListView.separated`, `GridView.builder`, `SliverList` / `SliverGrid` (vía `CustomScrollView`), **búsqueda reactiva con filtros combinables** y **decodificación segura de JSON** (`jsonDecode` + `Pelicula.fromMap`) conectada con el flujo desde la lista hasta el detalle de cada elemento.
@@ -8,7 +25,9 @@ Desde los pilares del curso, la sesión enfatiza **Clean Code** (separar el pars
 
 > **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x) y paquete `provider` heredado de la Clase 09.
 
-## Tarea: De la Lista al Detalle
+## Tarea
+
+### De la Lista al Detalle
 
 Partirás del **proyecto de la Clase 09**. El catálogo migra de colecciones estáticas en memoria y `Wrap` completos hacia **constructores `.builder` / `.separated`** alimentados por un **archivo JSON local (`assets/data/peliculas.json`)** y equipados con **búsqueda en tiempo real** que conduce limpiamente a la pantalla de detalle.
 
@@ -28,7 +47,17 @@ Partirás del **proyecto de la Clase 09**. El catálogo migra de colecciones est
 
 > **Alcance de la sesión:** En esta clase se carga el catálogo desde JSON local y se habilita la búsqueda en el flujo de lista a detalle. La integración con servicios remotos asincrónicos (`FutureBuilder` / `StreamBuilder`) y estados de carga en red se profundiza en la **Clase 12**, y la persistencia de favoritos/votos en **Clase 13**.
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+Para una lista extensa, rendimiento y orientación son parte de la experiencia:
+
+- **Fluidez:** construye los elementos bajo demanda para que el desplazamiento siga respondiendo al crecer el catálogo.
+- **Feedback de búsqueda:** deja claro qué consulta está activa y permite limpiarla con facilidad.
+- **Estados completos:** diferencia carga, error de datos, consulta sin resultados y lista disponible.
+- **Contenido resiliente:** valida JSON externo para que campos inesperados no interrumpan la navegación.
+- **Continuidad:** conserva filtros y acceso al detalle de cada elemento, también al cambiar entre lista y cuadrícula.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje | 
 | ----- | ----- | ----- | ----- | ----- | ----- | 
@@ -38,7 +67,9 @@ Partirás del **proyecto de la Clase 09**. El catálogo migra de colecciones est
 | **4. Clean Code y modularidad** | Servicio de datos separado, lógica de búsqueda limpia, `TextEditingController` liberado en `dispose()` y `flutter analyze` sin errores. | Código funcional pero con lógica de búsqueda/JSON mezclada en `build` o sin `dispose()` del controlador. | Código duplicado o desordenado que dificulta su lectura y prueba. | No cumple criterios básicos de Clean Code. | **/ 1.0** | 
 | **5. Evaluación, Git y evidencias** | $\ge 3$ commits semánticos, 3 capturas en `docs/`, pruebas de búsqueda/JSON documentadas y análisis UX/UI completo en el README. | Commits genéricos o falta una captura/prueba documentada. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** | 
 
-## Dinámica de clase: "El Mapa de tu App"
+## Dinámica de clase
+
+### "El Mapa de tu App"
 
 * **Duración sugerida:** 120 minutos
 
@@ -70,7 +101,7 @@ Partirás del **proyecto de la Clase 09**. El catálogo migra de colecciones est
 
    * Ejecución de `flutter analyze`, registro de commits semánticos y revisión del checklist.
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### 1. Construcción perezosa (*Lazy*) vs. construcción ansiosa (*Eager*)
 
@@ -422,14 +453,14 @@ Ejecuta estas verificaciones antes de tomar las evidencias:
 Guarda las capturas `docs/lista-builder.png`, `docs/busqueda-activa.png` y `docs/json-sin-resultados.png`, corre `flutter analyze` y agrega estas secciones al `README.md` de tu repositorio:
 
 ```
-## Evaluación de listas, búsqueda y JSON
+### Evaluación de listas, búsqueda y JSON
 | Aspecto evaluado | Comportamiento observado | Mejora o hallazgo |
 | :--- | :--- | :--- |
 | Construcción perezosa (`.builder` / `.separated`) | ... | ... |
 | Búsqueda + filtro *"Favoritas"* | ... | ... |
 | Resiliencia ante JSON incompleto o sin resultados | ... | ... |
 
-## Análisis UX/UI de la búsqueda
+### Análisis UX/UI de la búsqueda
 | Interacción | Respuesta del sistema | Retroalimentación | Qué pasaría si faltara |
 | :--- | :--- | :--- | :--- |
 | Escribir término de búsqueda | Filtra coincidencias en vivo | Lista actualizada + conteo visible | El usuario no sabría si el filtro actúa |
@@ -448,7 +479,7 @@ git push -u origin main
 
 ```
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia
 
@@ -478,7 +509,7 @@ En **CineMóvil**, migrar a JSON y constructores `.builder` prepara el catálogo
 
 4. **Migración a `CustomScrollView`:** Reemplaza el contenedor principal por un `CustomScrollView` usando `SliverToBoxAdapter` y `SliverList` / `SliverGrid`.
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -507,3 +538,23 @@ En **CineMóvil**, migrar a JSON y constructores `.builder` prepara el catálogo
 * **No aparecen resultados al escribir en mayúsculas:** Normaliza tanto la consulta como los campos de texto con `.toLowerCase()`.
 
 * **La búsqueda no se limpia al tocar el chip *"Restablecer filtros"*:** Asegúrate de limpiar tanto `_busquedaController.clear()` como `_consultaBusqueda = ''` dentro de `setState`.
+
+## Recursos y documentación
+
+- [Flutter: listas largas con `ListView.builder`](https://docs.flutter.dev/cookbook/lists/long-lists)
+- [API de `GridView.builder`](https://api.flutter.dev/flutter/widgets/GridView/GridView.builder.html)
+- [Dart: codificación y decodificación JSON](https://dart.dev/libraries/dart-convert)
+- [Flutter: agregar assets](https://docs.flutter.dev/ui/assets/assets-and-images)
+- Documenta los resultados de rendimiento, casos de JSON inválido y el comportamiento de búsqueda.
+
+## Ejemplos en la industria
+
+- **Catálogos de streaming:** cargan carátulas conforme el usuario se desplaza para manejar colecciones extensas.
+- **Tiendas en línea:** combinan búsqueda, filtros y cuadrículas de productos manteniendo el estado de selección.
+- **Aplicaciones de noticias:** procesan datos estructurados de servicios externos y distinguen carga, error y ausencia de contenido.
+
+## Reflexión final
+
+- ¿Qué diferencia percibiste entre construir todos los elementos y construirlos bajo demanda?
+- ¿Qué debería ver la persona usuaria cuando el JSON está vacío, incompleto o malformado?
+- ¿Cómo evitarías que una búsqueda activa se pierda al entrar al detalle y volver?

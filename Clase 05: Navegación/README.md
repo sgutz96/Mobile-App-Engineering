@@ -1,5 +1,22 @@
 # Clase 05: Navegación, Rutas, Paso de Datos y Detalle de Película
 
+En esta clase la app pasa de una sola vista a varias pantallas conectadas. Se practican rutas, navegación de ida y vuelta, envío de datos entre pantallas y la construcción adaptable del detalle de una película.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Convertir una app de una sola pantalla en una app con **varias pantallas conectadas**. Se trabajan `Navigator` (apilar y desapilar), `MaterialPageRoute`, las **rutas con nombre** del parámetro `routes` de `MaterialApp`, el **envío y la devolución de datos** entre pantallas y, como introducción, el paquete **`go_router`**.
@@ -10,7 +27,9 @@ Al finalizar, al tocar una película del catálogo se abre su **detalle**, y des
 
 ---
 
-## Tarea: De la Lista al Detalle
+## Tarea
+
+### De la Lista al Detalle
 
 Partirás del **proyecto de la Clase 04** (catálogo adaptable) y agregarás la pantalla de detalle, conservando el tema, la rejilla y la escala de espaciado.
 
@@ -27,7 +46,15 @@ Partirás del **proyecto de la Clase 04** (catálogo adaptable) y agregarás la 
 
 ---
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+- **Orientación:** la persona debe saber dónde está y cómo volver; títulos, flecha de regreso y rutas deben ser predecibles.
+- **Continuidad:** el detalle debe corresponder al elemento que se seleccionó, y el regreso debe conservar el contexto de la lista.
+- **Feedback:** confirma acciones importantes con una respuesta visible, como el `SnackBar` después de volver.
+- **Prevención de errores:** valida argumentos de navegación y presenta un estado de error comprensible en vez de cerrar la app.
+- **Accesibilidad:** ofrece más de una forma familiar de regresar (barra, botón principal o gesto del sistema) sin duplicar pantallas en la pila.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -39,7 +66,9 @@ Partirás del **proyecto de la Clase 04** (catálogo adaptable) y agregarás la 
 
 ---
 
-## Dinámica de clase: "El Mapa de tu App"
+## Dinámica de clase
+
+### "El Mapa de tu App"
 
 * **Duración sugerida:** 120 minutos
 * **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
@@ -57,7 +86,7 @@ Partirás del **proyecto de la Clase 04** (catálogo adaptable) y agregarás la 
 
 ---
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### La navegación es una pila
 
@@ -526,7 +555,7 @@ git commit -m "feat: probar navegacion con go_router"
 Vuelve a la rama principal si hiciste el paso opcional (`git switch main` o `git switch master`). Agrega las capturas y el diagrama al `README.md` del proyecto:
 
 ```markdown
-## Rutas
+### Rutas
 / (Inicio)
 ├── /detalle   (recibe una Pelicula, devuelve un mensaje)
 └── /acerca
@@ -542,7 +571,7 @@ git push -u origin main
 
 ---
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia (CineMóvil)
 
@@ -565,7 +594,7 @@ git push -u origin main
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -587,3 +616,22 @@ git push -u origin main
 * **Al volver se repite la pantalla de inicio:** usaste `push` en lugar de `pop`.
 * **El toque en la tarjeta no muestra la onda:** el `InkWell` debe estar dentro de la `Card`.
 * **Cambié las rutas y no pasa nada:** haz *hot restart* (`R`).
+
+## Recursos y documentación
+
+- [Navegación y enrutamiento en Flutter](https://docs.flutter.dev/ui/navigation)
+- [Paquete go_router](https://pub.dev/packages/go_router)
+- [Material navigation patterns](https://m3.material.io/foundations/navigation/overview)
+- El README del proyecto debe contener el diagrama de rutas, las capturas de inicio y detalle, y las decisiones de paso y retorno de datos.
+
+## Ejemplos en la industria
+
+- **Google Play:** permite pasar de una lista de productos a una ficha de detalle y volver al listado conservando el contexto.
+- **Netflix:** presenta una ficha de contenido relacionada con la tarjeta seleccionada y ofrece rutas claras para cerrar el detalle.
+- **Aplicaciones de comercio electrónico:** usan enlaces profundos y rutas declarativas cuando una ficha debe poder abrirse desde una notificación o un enlace compartido.
+
+## Reflexión final
+
+- ¿El usuario puede predecir cómo regresar desde cada pantalla y conservar el lugar donde estaba?
+- ¿Qué estado vacío o argumento inválido puede ocurrir en tu flujo y cómo se comunica?
+- ¿Cuándo las rutas simples dejan de ser suficientes y justificarían adoptar un enrutador declarativo?

@@ -1,5 +1,22 @@
 # Clase 02: Widgets Básicos, Identidad Visual (Logo y Tipografía) y Pantalla de Inicio del Catálogo
 
+En esta clase se aprende a construir interfaces con el árbol de widgets de Flutter y se crea la pantalla inicial de un catálogo de películas. También se trabaja la identidad visual mediante un logo, un ícono propio y tipografías legibles.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Comprender la idea central de Flutter: **todo es un widget**. Se trabajan los widgets `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`, y se aprende a **leer y a escribir el árbol de widgets** que forma una pantalla. Con ellos se arma, paso a paso, la **pantalla de inicio del catálogo de películas** usando datos estáticos.
@@ -8,7 +25,9 @@ Además, la clase aborda la **identidad visual de la app**: por qué una app bie
 
 ---
 
-## Tarea: Pantalla de Inicio del Catálogo de Películas
+## Tarea
+
+### Pantalla de Inicio del Catálogo de Películas
 
 Para esta entrega semanal, construirás la **pantalla de inicio de tu catálogo de películas** con datos fijos: una película destacada, una lista de películas populares, el logo de tu app en la barra superior y tu propio ícono instalado en el dispositivo. Esta pantalla es la base del proyecto integrador: **la Clase 03 continuará sobre ella**.
 
@@ -24,7 +43,15 @@ Para esta entrega semanal, construirás la **pantalla de inicio de tu catálogo 
 
 ---
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+- **Jerarquía visual:** la película destacada, los títulos de sección y las tarjetas deben tener niveles de atención distintos y reconocibles.
+- **Consistencia:** reutiliza la misma pareja tipográfica, paleta y tratamiento de imágenes en toda la pantalla.
+- **Legibilidad:** limita las sinopsis extensas, mantén contraste suficiente y comprueba la lectura de tildes y `ñ`.
+- **Identidad:** el ícono, el logo y la tipografía deben expresar una misma personalidad sin competir con el contenido del catálogo.
+- **Accesibilidad:** evita comunicar género o calificación solo mediante el color; acompaña los datos con texto o íconos.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -36,7 +63,9 @@ Para esta entrega semanal, construirás la **pantalla de inicio de tu catálogo 
 
 ---
 
-## Dinámica de clase: "Armando la Pantalla de Inicio, Widget por Widget"
+## Dinámica de clase
+
+### "Armando la Pantalla de Inicio, Widget por Widget"
 
 * **Duración sugerida:** 120 minutos
 * **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
@@ -61,7 +90,7 @@ Para esta entrega semanal, construirás la **pantalla de inicio de tu catálogo 
 
 ---
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### ¿Por qué importan las aplicaciones móviles?
 
@@ -826,18 +855,18 @@ Reemplaza el `README.md` del proyecto por una versión propia con este contenido
 
 Pantalla de inicio de un catálogo de películas con datos estáticos, hecha con Flutter.
 
-## Capturas
+### Capturas
 ![Pantalla de inicio](docs/inicio.png)
 ![Ícono de la app](docs/icono-app.png)
 
-## Árbol de widgets
+### Árbol de widgets
 (pega aquí el árbol de tu pantalla, como en la guía de la clase)
 
-## Tipografías
+### Tipografías
 - **Títulos: [nombre de la fuente].** Por qué la elegí (personalidad, relación con la temática).
 - **Texto de lectura: [nombre de la fuente].** Por qué la elegí (legibilidad, tamaños, tildes y ñ).
 
-## Identidad
+### Identidad
 Breve descripción del logo: qué representa, qué colores usa y cómo se adapta a la paleta de la app.
 ```
 
@@ -877,7 +906,7 @@ clase02_flutter/
 
 ---
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia (identidad de la app)
 
@@ -907,7 +936,7 @@ clase02_flutter/
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -951,3 +980,23 @@ clase02_flutter/
 * **`build/` o `.dart_tool/` aparecen en `git status`:** el `.gitignore` fue borrado o modificado. Restáuralo y ejecuta `git rm -r --cached build .dart_tool`.
 * **El repositorio pesa demasiado:** probablemente subiste imágenes sin reducir. Optimízalas antes de hacer commit.
 * **`rejected ... fetch first` al hacer `git push`:** creaste el repositorio en GitHub con README o `.gitignore`. Crea uno nuevo completamente vacío.
+
+## Recursos y documentación
+
+- [Catálogo de widgets de Flutter](https://docs.flutter.dev/ui/widgets)
+- [Flutter Inspector](https://docs.flutter.dev/tools/devtools/inspector)
+- [Agregar recursos y fuentes a una app](https://docs.flutter.dev/ui/assets/assets-and-images)
+- [Google Fonts](https://fonts.google.com/) para explorar familias tipográficas con soporte para español.
+- Incluye en el README del proyecto las capturas, el árbol real de widgets, la justificación de las fuentes y la identidad del logo.
+
+## Ejemplos en la industria
+
+- **Netflix:** usa imágenes de contenido como foco visual; el contraste y la jerarquía ayudan a descubrir rápidamente qué ver.
+- **Spotify:** combina carátulas, títulos y metadatos en patrones repetibles, de forma que el usuario puede recorrer catálogos extensos.
+- **Google Play:** muestra íconos de app en tamaños pequeños, donde la silueta y la simplicidad son clave para reconocer una marca.
+
+## Reflexión final
+
+- ¿Qué widget o combinación de widgets hizo más clara la estructura de tu pantalla?
+- ¿Tu logo y tus tipografías siguen siendo reconocibles en tamaños pequeños y en una pantalla con imágenes variadas?
+- ¿Qué mejorarías para que una persona entienda en pocos segundos cuál es el contenido destacado?

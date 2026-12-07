@@ -1,5 +1,22 @@
 # Clase 03: Temas y Estilizado, Teoría del Color, Contraste y Modo Oscuro
 
+En esta clase se centralizan colores, tipografías y estilos de componentes en un tema reutilizable de Flutter. Se aplican principios de teoría del color, contraste y accesibilidad para crear versiones claras y oscuras coherentes.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Aprender a **definir la apariencia de toda la app en un solo lugar** mediante `ThemeData`: paleta de colores (`ColorScheme`), tipografías y estilos de texto (`TextTheme`), estilos de componentes (barra superior, tarjetas, botones) y **modo claro y oscuro**. En lugar de dar estilo widget por widget, se crea un **tema propio** y se aplica de forma global.
@@ -10,7 +27,9 @@ La clase incorpora además la base de diseño que sostiene un buen tema: las **r
 
 ---
 
-## Tarea: Tema Propio para el Catálogo de Películas
+## Tarea
+
+### Tema Propio para el Catálogo de Películas
 
 Para esta entrega semanal, partirás del **proyecto de la Clase 02** (la pantalla de inicio de tu catálogo) y lo reorganizarás para que **toda su apariencia salga de un tema propio**, con versión clara y oscura. La paleta no se elige por gusto: se **justifica con teoría del color, contraste verificado y psicología del color**.
 
@@ -26,7 +45,15 @@ Para esta entrega semanal, partirás del **proyecto de la Clase 02** (la pantall
 
 ---
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+- **Consistencia:** un sistema de diseño centralizado evita que componentes equivalentes se vean distintos en pantallas diferentes.
+- **Accesibilidad:** verifica contraste en los dos modos y no uses el color como único indicador de estado o importancia.
+- **Jerarquía:** reserva el acento para acciones prioritarias; las superficies y el texto secundario deben apoyar, no competir.
+- **Preferencias del usuario:** el modo del sistema y la escala de texto deben respetarse para reducir fricción y mejorar legibilidad.
+- **Contexto visual:** prueba el logo, los íconos y los textos sobre fondos claros y oscuros, no solo el `ColorScheme`.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -38,7 +65,9 @@ Para esta entrega semanal, partirás del **proyecto de la Clase 02** (la pantall
 
 ---
 
-## Dinámica de clase: "Una Sola Fuente de Verdad para el Diseño"
+## Dinámica de clase
+
+### "Una Sola Fuente de Verdad para el Diseño"
 
 * **Duración sugerida:** 120 minutos
 * **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
@@ -63,7 +92,7 @@ Para esta entrega semanal, partirás del **proyecto de la Clase 02** (la pantall
 
 ---
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### ¿Qué es un tema y por qué usarlo?
 
@@ -785,22 +814,22 @@ Reemplaza el `README.md` del proyecto con esta plantilla y complétala con tus d
 
 Catálogo de películas con tema claro y oscuro, hecho con Flutter.
 
-## Capturas
+### Capturas
 | Modo claro | Modo oscuro |
 | :---: | :---: |
 | ![Modo claro](docs/modo-claro.png) | ![Modo oscuro](docs/modo-oscuro.png) |
 
-## Identidad y psicología del color
+### Identidad y psicología del color
 - **Tres adjetivos de la marca:** inmersiva, confiable, cálida.
 - **Justificación:** (explica qué color representa cada adjetivo y por qué)
 
-## Paleta por roles
+### Paleta por roles
 | Rol | Modo claro | Modo oscuro | Uso |
 | :--- | :---: | :---: | :--- |
 | primary | #0369A1 | #38BDF8 | Botón principal |
 | ... | ... | ... | ... |
 
-## Verificación de contraste
+### Verificación de contraste
 | Texto / ícono | Fondo | Contraste | Mínimo | Cumple |
 | :--- | :--- | :---: | :---: | :---: |
 | #F8FAFC | #0F172A | 17 : 1 | 4,5 : 1 | Sí |
@@ -808,7 +837,7 @@ Catálogo de películas con tema claro y oscuro, hecho con Flutter.
 
 Herramienta usada: (WebAIM, Material Theme Builder, etc.)
 
-## Cómo guía la vista el color
+### Cómo guía la vista el color
 (Explica cuál es la acción principal de la pantalla, qué color usa y qué elementos
 quedaron intencionalmente neutros.)
 ```
@@ -845,7 +874,7 @@ clase03_flutter/
 
 ---
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia (identidad de CineMóvil)
 
@@ -875,7 +904,7 @@ clase03_flutter/
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -921,3 +950,23 @@ clase03_flutter/
 
 * **`build/` o `.dart_tool/` aparecen en `git status`:** el `.gitignore` se perdió al copiar el proyecto (es un archivo oculto). Cópialo de nuevo y ejecuta `git rm -r --cached build .dart_tool`.
 * **`rejected ... fetch first` al hacer `git push`:** creaste el repositorio en GitHub con README o `.gitignore`. Crea uno completamente vacío.
+
+## Recursos y documentación
+
+- [Temas y estilos de Flutter](https://docs.flutter.dev/cookbook/design/themes)
+- [Material 3 Color System](https://m3.material.io/styles/color/system/overview)
+- [Material Theme Builder](https://m3.material.io/theme-builder)
+- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
+- En el README del proyecto documenta la paleta por roles, los pares de contraste medidos y la justificación de marca; adjunta las capturas de ambos modos.
+
+## Ejemplos en la industria
+
+- **Material 3:** organiza el color en roles semánticos y pares de contenido/fondo, lo que facilita construir temas coherentes y accesibles.
+- **YouTube y Netflix:** sus interfaces usan superficies oscuras y acentos para destacar acciones y contenido; la jerarquía debe seguir siendo clara aun con muchas imágenes.
+- **Apps bancarias:** suelen reservar colores semánticos para estados como error y confirmación, evitando que el color de marca se confunda con el significado del estado.
+
+## Reflexión final
+
+- ¿Qué decisión de color ayuda más a reconocer la acción principal y cómo comprobaste que funciona en claro y oscuro?
+- ¿Qué elemento no heredó el tema y requirió una variante adicional?
+- ¿Qué mejorarías para que la jerarquía visual se mantenga comprensible sin depender del color?

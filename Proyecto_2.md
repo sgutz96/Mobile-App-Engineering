@@ -1,6 +1,6 @@
 # Segundo Corte: Desarrollo de Aplicaciones Móviles con Flutter
 
-Bienvenido al espacio central del **Segundo Corte (Clases 07 a 11)**. Aquí encontrarás la guía completa del **Proyecto Final del Segundo Corte** (desarrollado en **grupos de 2 a 4 personas**, desde cero, con evaluación UX/UI, prototipo en Figma, implementación en Flutter basada en JSON y listas dinámicas, despliegue y documentación) junto con el seguimiento de las **Tareas Semanales (Clases 07 a 11)**.
+Bienvenido al espacio central del **Segundo Corte (Clases 07 a 11)**. Aquí encontrarás la guía del proyecto integrador —una app de juego social desarrollada en **grupos de 2 a 4 personas**, desde cero, con evaluación UX/UI, prototipo en Figma, JSON, listas dinámicas, pruebas, despliegue y documentación— y el seguimiento de las tareas semanales.
 
 Usa este documento como tu **tablero de control y lista de verificación** para coordinar el trabajo en equipo, validar el avance técnico y asegurar una entrega sólida en los cuatro ejes del curso: **Desarrollo con Flutter**, **UX/UI**, **Evaluación de app** y **Clean Code**.
 
@@ -15,68 +15,82 @@ Usa este documento como tu **tablero de control y lista de verificación** para 
 | **Clase 09** | Estado compartido con `Provider` | `ChangeNotifier`, `watch`, `read`, `select` | \[ \] | 
 | **Clase 10** | Listas dinámicas (`.builder`), búsqueda y JSON | Carga desde JSON, filtros y scroll fluido | \[ \] | 
 | **Clase 11** | Componentes reutilizables y composición | Widgets modulares, API limpia y pruebas | \[ \] | 
-| **Proyecto Final (Corte 2)** | **Juego Tipo Fiesta (Figma + Flutter + JSON + Deploy)** | **Grupos de 2 a 4 personas (catálogo asignado en clase)** | \[ \] | 
+| **Proyecto Final (Corte 2)** | **Juego social gamificado (Flutter + JSON + Provider)** | **Grupos de 2 a 4 personas; modo de juego elegido por el equipo** | \[ \] |
 
 ---
 
-## Proyecto Final del Segundo Corte: Juego Tipo Fiesta en Flutter
+## Proyecto Final del Segundo Corte: Juego Social Gamificado en Flutter
 
 ### Objetivo
 
-Diseñar, evaluar, construir y desplegar **desde cero** una aplicación móvil tipo **juego de fiesta (*party game*)** —con mecánicas como *Verdad o Reto*, *"Yo nunca he"*, preguntas rápidas o dinámicas de juego de mesa— en **grupos de 2 a 4 integrantes**. Cada grupo trabajará sobre un **catálogo o enfoque asignado en clase** (para que cada equipo tenga una propuesta distinta) alimentado por **archivos JSON y listas dinámicas**, aplicando de forma integral lo aprendido entre las **Clases 07 y 11** junto con los fundamentos de diseño, adaptabilidad y navegación del Primer Corte.
+Diseñar y construir, en **grupos de 2 a 4 integrantes**, una aplicación móvil de juego social para usar con **2 a 8 participantes** en fiestas, reuniones, salidas grupales o encuentros casuales. El juego debe ser fácil de iniciar en un solo dispositivo compartido, funcionar sin conexión y usar gamificación —turnos, puntos, rondas, rachas o insignias— para mantener la participación.
+
+Cada equipo elige una temática concreta, por ejemplo trivia por equipos, mímica, retos creativos, preguntas rompehielos o un juego cooperativo. La app debe implementar un flujo jugable completo y los contenidos deben ser voluntarios, inclusivos y seguros: ofrecer siempre una opción para pasar, evitar retos peligrosos, humillantes o que presionen a revelar información privada, y no basar las mecánicas en consumo de alcohol ni en datos de ubicación.
+
+El proyecto se limita a una sesión local en un dispositivo, con contenido desde JSON local. No requiere cuentas, backend, multijugador por internet ni persistencia en base de datos; estos temas no forman parte de las Clases 07–11.
 
 ---
 
-### Fases y Checklist del Proyecto Final (Grupos de 2 a 4 Personas)
+### Fases y checklist del proyecto (grupos de 2 a 4 personas)
 
-#### Fase 1: Evaluación de Experiencia, Mecánica de Juego y Catálogo JSON
-Antes de diseñar pantallas o programar, el equipo debe definir las reglas del juego, el catálogo asignado en clase y validar su jugabilidad inicial:
-* [ ] **Conformación y asignación en clase:** Registrar el equipo (2 a 4 personas), definir el rol o enfoque de cada integrante y confirmar el **catálogo temático o modalidad asignada en clase** (para diferenciar la app de cada grupo).
-* [ ] **Evaluación previa de mecánicas y UX:** Evaluar al menos 2 juegos tipo fiesta existentes o dinámicas de mesa (identificando puntos fuertes y fricciones como textos largos, lectura confusa en grupo, pantallas saturadas o transiciones lentas entre turnos).
-* [ ] **Prueba de dinámica con grupo real (mínimo 6 a 8 jugadores):** Probar una ronda rápida o prototipo en papel/Figma con un grupo de amigos o compañeros y medir claridad de consignas, ritmo de partida y comodidad visual en grupo.
-* [ ] **Diseño del JSON de cartas/retos (`assets/data/...json`):** Crear uno o más archivos JSON estructurados con un mínimo de **25 a 40 cartas/dinámicas** clasificadas por tipo o categoría (por ejemplo: *Verdad*, *Reto*, *"Yo nunca he"*, *Pregunta*, *Ronda de mesa*), intensidad o nivel, y metadatos seguros.
-* [ ] **Síntesis en el `README.md`:** Documentar los hallazgos de la evaluación previa, las reglas del juego, la estructura del JSON y **3 objetivos concretos de UX/UI y calidad**.
+#### Fase 1: Concepto, reglas y prueba de jugabilidad
+Antes de programar, definan el contexto grupal, el bucle de juego y qué hace divertida y clara una ronda:
+* [ ] **Equipo y propuesta:** Registrar 2–4 integrantes, responsabilidades y una temática o mecánica diferenciadora. Todos los equipos construyen un juego social; no se depende de un catálogo asignado.
+* [ ] **Referencia y evaluación:** Revisar al menos 2 juegos o dinámicas conocidas. Identificar qué facilita o dificulta empezar, entender una consigna, tomar turnos y terminar una partida.
+* [ ] **Bucle jugable:** Especificar cómo se inicia una sesión, cómo se determina el turno, cómo se presenta una carta, qué opciones tiene el grupo y cómo se cierra una ronda o partida. El flujo debe incluir entre 2 y 8 participantes.
+* [ ] **Gamificación:** Definir al menos 2 elementos medibles (por ejemplo puntos por ronda, marcador por equipo, rachas, insignias o progreso). Completar una consigna puede sumar progreso; pasarla no resta puntos ni expone a la persona.
+* [ ] **Prueba rápida:** Probar el prototipo en papel o Figma con 4–6 personas en un contexto de reunión o salida simulada. Registrar dónde hubo dudas y qué ajuste hicieron; no registrar datos personales.
+* [ ] **Criterios de éxito:** Definir 3 criterios observables, por ejemplo iniciar una ronda en menos de un minuto, entender la consigna sin explicación adicional y poder pasar/reanudar sin perder el turno.
+* [ ] **README:** Documentar público/contexto, reglas, modo de juego, mecánicas de puntuación, observaciones de la prueba y límites de seguridad e inclusión.
 
-#### Fase 2: Evaluación y Prototipado en Figma
-* [ ] **Sistema de diseño en Figma:** Definir paleta de colores (claro y oscuro) con contraste verificado ($\ge 4.5:1$ en textos y controles clave), tipografía legible a distancia en reuniones/grupos, espaciados en múltiplos de 4/8 y rejilla adaptable (4 columnas en móvil, 8/12 en pantallas amplias).
-* [ ] **Evaluación heurística del prototipo:** Revisar el diseño en Figma aplicando criterios de visibilidad del estado, retroalimentación inmediata, legibilidad rápida en partida y prevención de errores (por ejemplo, evitar avanzar de turno por accidente o dejar rondas sin salida).
-* [ ] **Flujo interactivo en Figma (mínimo 5 vistas/estados):**
-  1. **Inicio / Configuración de partida:** Selección de modo/categoría, número de jugadores o tipo de ronda.
-  2. **Tablero o mazo en juego:** Carta/reto actual, categoría, contador de turno/ronda y acciones principales.
-  3. **Detalle o regla de carta:** Vista ampliada o variante del reto/pregunta con acción de favorito o marcado.
-  4. **Explorador / Búsqueda de cartas:** Listado filtrable por tipo de dinámica (*Verdad*, *Reto*, *"Yo nunca he"*, *Preguntas*, etc.) o texto.
-  5. **Favoritos / Resumen de partida:** Cartas guardadas o historial/resumen de la sesión con opción de deshacer o reiniciar.
-* [ ] **Validación con usuarios:** Recoger observaciones de al menos 4 personas probando el flujo en Figma y anotar ajustes aplicados antes de codificar.
+#### Fase 2: Diseño y prototipo del flujo
+* [ ] **Sistema visual:** Definir color, tipografía de lectura rápida, espaciado y componentes; verificar contraste y estados de interacción. Las consignas y botones deben poder leerse y tocarse cómodamente en un teléfono compartido por el grupo.
+* [ ] **Diseño adaptable:** Priorizar el uso alrededor de un teléfono que el grupo comparte; comprobar también tamaños compactos y amplios.
+* [ ] **Diseño UX/UI en Figma:** Crear un prototipo navegable de al menos 5 pantallas/estados y compartir el enlace de visualización:
+  1. **Inicio y configuración:** modo/categoría y cantidad de jugadores o equipos.
+  2. **Turnos o equipos:** nombres opcionales, orden de turnos y acceso a comenzar.
+  3. **Ronda activa:** consigna legible, progreso de ronda y acciones claras (completar, pasar y siguiente).
+  4. **Explorador de cartas:** búsqueda y filtros por categoría o dificultad.
+  5. **Marcador y cierre:** puntos/insignias, resumen de la sesión y opciones de jugar otra ronda o reiniciar.
+* [ ] **Flujo prototipado:** Permitir recorrer en Figma desde configuración a partida y resultado, incluyendo el caso de pasar una carta.
+* [ ] **Prueba del prototipo:** Validar con 4–6 personas y documentar al menos un cambio aplicado por comprensión, ritmo o legibilidad.
 
-#### Fase 3: Desarrollo en Flutter (Clases 07 a 11 + Bases del Corte 1)
-La aplicación debe crearse **desde cero** (`flutter create`), reflejando el prototipo de Figma y aplicando **Clean Code** y **buenas prácticas de Flutter**:
+#### Fase 3: Desarrollo en Flutter (Clases 07–11)
+La aplicación debe crearse desde cero (`flutter create`), reflejar el flujo diseñado y permitir jugar una sesión completa sin conexión:
 * [ ] **Arquitectura limpia y modular:** Organizar el código en carpetas claras (`lib/models/`, `lib/data/`, `lib/logic/`, `lib/providers/`, `lib/widgets/`, `lib/screens/`, `lib/theme/`, `lib/layout/`).
-* [ ] **Modelos y lógica pura en Dart (Clase 07):** Clase de modelo (ej. `CartaJuego` o `RetoItem`) con constructores con nombre/`factory` (`fromMap`), `toMap`, `copyWith`, funciones de orden superior/closures para filtrar y ordenar sin mutar listas originales, y manejo seguro de asincronía/errores (`Future` / `try-catch`).
-* [ ] **Estado local y retroalimentación UX (Clase 08):** Uso correcto de `StatefulWidget` y `setState` para estados efímeros de pantalla, retroalimentación visual/háptica, `SnackBar` con **"Deshacer"** donde aplique y estados vacíos útiles.
-* [ ] **Estado compartido con `Provider` (Clase 09):** Proveedores con `ChangeNotifier` (sin mezclar UI dentro del modelo), `MultiProvider` sobre `MaterialApp`, uso adecuado de `context.watch`, `context.read`, `context.select` y/o `Consumer` sin notificaciones innecesarias.
-* [ ] **JSON y listas dinámicas (Clase 10):** Carga del JSON desde `assets/` con `jsonDecode` y mapeo tolerante a datos faltantes o tipos inesperados; uso de `ListView.builder` / `ListView.separated` y `GridView.builder` (o slivers) para listas de cartas/categorías y búsqueda/filtrado fluido.
-* [ ] **Componentes reutilizables y calidad (Clase 11):** Widgets modulares en `lib/widgets/` (ej. `TarjetaCarta`, `InsigniaCategoria`, `BotonFavorito`, `EstadoVacioJuego`) con API limpia, `flutter analyze` sin errores y pruebas unitarias o de widgets (`flutter test`).
+* [ ] **Modelo y lógica (Clase 07):** Crear un modelo tipado (por ejemplo `CartaJuego`) con parseo seguro `fromMap`, `toMap`/`copyWith`, filtros y ordenamientos que no muten la lista base, y carga local asíncrona con `Future` y estados de error explícitos. Como extensión, representar eventos o turnos progresivos con `Stream`.
+* [ ] **Sesión jugable (Clase 08):** Usar estado local para el modo, ronda y carta actual. Implementar acciones inequívocas para completar, pasar y avanzar; pasar no penaliza y las acciones que alteren el marcador se pueden deshacer cuando aplique.
+* [ ] **Estado compartido (Clase 09):** Gestionar con `Provider` el marcador, jugadores/equipos y elementos favoritos que se consultan desde más de una pantalla. Mantener el estado puramente visual en la pantalla y usar `watch`, `read` y `select` según corresponda.
+* [ ] **Cartas y colecciones (Clase 10):** Incluir al menos **30 cartas originales** en JSON local, con campos documentados (id, categoría, consigna y nivel o puntos). Cargar y validar los datos, manejar JSON vacío/inválido y usar `.builder` para explorar y jugar con colecciones.
+* [ ] **Búsqueda y filtros:** Filtrar por texto y categoría; mostrar resultados vacíos con una acción para limpiar o cambiar criterios.
+* [ ] **Componentes reutilizables (Clase 11):** Crear al menos 3 widgets cohesivos (por ejemplo `TarjetaJuego`, `IndicadorRonda`, `MarcadorEquipo`, `EstadoVacioJuego`) con API tipada y sin lógica de carga de datos dentro del componente.
+* [ ] **Calidad:** Ejecutar `flutter analyze` y `flutter test`; incluir pruebas para reglas de puntuación, parseo de JSON o un componente interactivo.
 
-#### Fase 4: Despliegue (*Deploy*), Evidencias y Documentación
-* [ ] **Compilación y despliegue web:** Ejecutar `flutter build web` sin errores y publicar la versión desplegada en **Vercel, Netlify, Firebase Hosting o GitHub Pages**, verificando que el JSON, las fuentes, los íconos y las rutas carguen correctamente.
-* [ ] **Repositorio en GitHub:** Repositorio público y limpio (sin `build/` ni `.dart_tool/` en el historial del código fuente), con **commits semánticos** claros (`feat:`, `fix:`, `refactor:`, `docs:`, `test:`) y participación visible del equipo.
+#### Fase 4: Evaluación, evidencias y documentación
+* [ ] **Prueba de juego:** Hacer una partida completa con 4–6 personas. Revisar comprensión de turnos, legibilidad, duración, marcador y opción de pasar; registrar observaciones y cambios.
+* [ ] **Pruebas de implementación:** Ejecutar `flutter analyze` y `flutter test`, probar el flujo completo y registrar los casos de reglas, carga JSON y estados vacíos.
+* [ ] **Trabajo en Git:** Mantener al menos **8 commits semánticos** repartidos durante el proyecto, con contribuciones del equipo. El historial debe mostrar implementación (`feat:`), pruebas (`test:`), correcciones hechas tras probar (`fix:`), refactorización (`refactor:`) y documentación (`docs:`); no se aceptan commits vacíos ni un único commit final.
+* [ ] **Repositorio en GitHub:** Público y limpio (sin `build/` ni `.dart_tool/` en el historial del código fuente), con ramas o autores que permitan identificar el trabajo colaborativo.
+* [ ] **Despliegue obligatorio:** Ejecutar `flutter build web` y publicar la app en una URL accesible (por ejemplo, GitHub Pages, Firebase Hosting, Netlify o Vercel). Verificar desde la URL el inicio de sesión de juego, la carga de JSON, navegación y assets.
 * [ ] **`README.md` completo del proyecto:** Debe incluir:
-  1. Enlaces al **Deploy en vivo**, **Prototipo en Figma** y **Repositorio en GitHub**, más integrantes y catálogo asignado en clase.
-  2. **Evaluación UX y de partida:** Hallazgos previos, prueba con jugadores, evaluación del diseño y métricas/observaciones recogidas.
-  3. **Arquitectura y decisiones técnicas:** Estructura del JSON, árbol de `Provider`, uso de `watch`/`read`/`select`, listas `.builder` y componentes reutilizables.
-  4. **Guía de ejecución y evaluación de calidad:** Pasos para correr en local/web, resultados de `flutter analyze` y `flutter test`, y límites/mejoras futuras.
+  1. Integrantes, propósito, público/contexto, modo de juego y reglas de seguridad/inclusión.
+  2. Enlaces al prototipo Figma, repositorio GitHub y deploy funcional.
+  3. Resultados de evaluación UX y prueba de juego, con ajustes realizados.
+  4. Esquema JSON, diagrama de proveedores, componentes reutilizables y decisiones de estado.
+  5. Instrucciones de ejecución y resultados de `flutter analyze`, `flutter test` y pruebas manuales.
+  6. Resumen del historial de commits de implementación, pruebas y correcciones.
 
 ---
 
-### Rúbrica del Proyecto Final del Segundo Corte (Nota máxima: 5.0)
+### Rúbrica del proyecto (nota máxima de 5.0)
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) |
 | ----- | ----- | ----- | ----- | ----- |
-| **1. Evaluación UX, mecánica y JSON** | Evaluación previa clara, prueba con jugadores documentada, JSON propio bien estructurado según asignación de clase y tolerante a datos incompletos. | Evaluación básica o JSON con pocas cartas/sin validación defensiva ante campos faltantes. | Sin evaluación ni prueba con usuarios o JSON copiado sin adaptar al catálogo asignado. | No presenta fase 1. |
-| **2. Diseño en Figma y UX/UI** | Sistema de diseño coherente, contraste verificado, rejilla adaptable, flujo completo de juego y retroalimentación UX cuidada. | Prototipo funcional pero incompleto en alguna vista o con detalles menores de contraste/espaciado. | Diseño desordenado, sin coherencia visual o desconectado de la app implementada. | No presenta Figma. |
-| **3. Desarrollo en Flutter y Clean Code** | Integra modelos con `fromMap`/`copyWith`, lógica pura, `Provider` (`watch`/`read`/`select`), `.builder`, búsqueda y widgets reutilizables; `flutter analyze` limpio y pruebas en `test/`. | Implementa la mayoría de los temas, pero con algún acoplamiento, abuso de `watch` o faltan pruebas/refinamientos. | Errores de ejecución, listas estáticas sin `.builder`, estado desincronizado o código desordenado. | No presenta código funcional. |
-| **4. Trabajo en equipo y Git** | Distribución equilibrada del trabajo entre los 2–4 integrantes, repositorio limpio sin carpetas de compilación y commits semánticos claros. | Historial de commits aceptable pero con aporte desigual o mensajes poco descriptivos. | Subida tardía o manual con pocos commits y archivos temporales incluidos. | No entrega repositorio. |
-| **5. Despliegue y documentación** | URL de *deploy* activa y sin errores en assets/JSON + `README.md` claro, completo y estructurado con evidencias y análisis. | *Deploy* funcional con fallos menores de carga o documentación parcialmente incompleta. | Enlace de *deploy* roto o `README.md` vacío/genérico. | No realiza despliegue ni documentación. |
+| **1. Concepto y experiencia de juego** | Reglas claras y partida completa; ritmo adecuado para reunión/salida, turnos comprensibles, opción de pasar y juego inclusivo. | El juego funciona, pero hay dudas puntuales en reglas, ritmo o recuperación. | No se entiende cómo iniciar, continuar o terminar una ronda. | No presenta juego. |
+| **2. Gamificación y gestión del estado** | Puntos/progreso aportan al juego; estado local y compartido tienen límites claros y se sincronizan entre vistas. | Mecánicas presentes con alguna inconsistencia o estado redundante. | Marcador desincronizado, puntuación arbitraria o no existe progreso de juego. | No implementa estado jugable. |
+| **3. Datos, listas y componentes** | 30+ cartas propias desde JSON validado, búsqueda/filtros y listas `.builder`; componentes reutilizables con pruebas. | La mayoría funciona, pero falta una validación, filtro, prueba o reutilización clara. | Datos estáticos incrustados en widgets, errores al cargar o listas no funcionales. | No presenta catálogo jugable. |
+| **4. Evaluación, equipo, Git y pruebas** | Prueba documentada con jugadores, responsabilidades visibles, al menos 8 commits semánticos que incluyen implementación/pruebas/correcciones y pruebas automatizadas ejecutadas. | Prueba o historial aceptable, pero faltan commits de pruebas/correcciones o no se distingue el aporte del equipo. | Sin prueba de juego, sin pruebas automatizadas o historial insuficiente/desordenado. | No presenta repositorio ni pruebas. |
+| **5. UX/UI, Figma, deploy y documentación** | Prototipo Figma navegable, interfaz legible/adaptable, deploy accesible verificado y README completo con enlaces y evidencias. | Figma, deploy o documentación presentes con fallos menores o evidencia incompleta. | No hay prototipo navegable, deploy funcional ni instrucciones suficientes. | No presenta documentación ni despliegue. |
 
 ---
 

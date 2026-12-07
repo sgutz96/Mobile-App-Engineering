@@ -1,5 +1,22 @@
 # Clase 11: Componentes Reutilizables, Composición y Arquitectura Limpia de Widgets
 
+En esta clase se refactoriza la interfaz en widgets pequeños y reutilizables para mantener una experiencia coherente entre catálogo, búsqueda, favoritos y detalle. Se diseña una API clara para cada componente, separando presentación, datos y lógica.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Consolidar una arquitectura de interfaz modular y mantenible mediante **componentes reutilizables** que unifiquen la experiencia visual desde la lista hasta el detalle de cada película. Se profundiza en **composición frente a herencia**, diseño de **API pública clara y mínima** en widgets, **desacoplamiento de datos y estado**, **variantes configurables** y **reutilización responsable** sin caer en la sobre-ingeniería.
@@ -8,7 +25,9 @@ Desde los cuatro ejes del curso, la sesión articula **Clean Code** (extraer wid
 
 > **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x) y paquete `provider` configurado desde la Clase 09.
 
-## Tarea: De la Lista al Detalle
+## Tarea
+
+### De la Lista al Detalle
 
 Partirás del **proyecto de la Clase 10**. Refactorizarás la interfaz para que las vistas de catálogo, búsqueda, favoritas y detalle se construyan a partir de **componentes reutilizables bien definidos** en `lib/widgets/`, eliminando código repetido y garantizando que navegar de la lista al detalle mantenga coherencia visual, de estado y de interacción.
 
@@ -28,7 +47,17 @@ Partirás del **proyecto de la Clase 10**. Refactorizarás la interfaz para que 
 
 > **Alcance de la sesión:** En esta clase se perfecciona la modularidad, composición y reutilización de la UI sobre el flujo de lista a detalle. La integración con servicios asíncronos remotos y manejo de estados de carga/error en red corresponde a la **Clase 12**, y la persistencia local a la **Clase 13**.
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+La reutilización debe mejorar la experiencia y no solo reducir líneas de código:
+
+- **Consistencia:** componentes compartidos mantienen el mismo lenguaje visual e interacción en catálogo, búsqueda, favoritas y detalle.
+- **Accesibilidad uniforme:** etiquetas, áreas táctiles, estados seleccionados y mensajes deben comportarse igual donde se reutilice el componente.
+- **API clara:** ofrece únicamente los datos, variantes y callbacks necesarios para que el componente sea fácil de integrar.
+- **Responsabilidad única:** un widget presenta información y emite acciones; la lógica de negocio y la carga de datos permanecen fuera de él.
+- **Reutilización responsable:** extrae componentes cuando comparten estructura o comportamiento real, evitando fragmentar la interfaz sin beneficio.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje | 
 | ----- | ----- | ----- | ----- | ----- | ----- | 
@@ -38,7 +67,9 @@ Partirás del **proyecto de la Clase 10**. Refactorizarás la interfaz para que 
 | **4. Criterio de evaluación y anti-patrones** | Documenta claramente cuándo reutilizar vs. cuándo no extraer, justificando decisiones con criterio técnico y de producto. | Incluye tabla o notas básicas sobre reutilización sin profundizar en trade-offs. | Abusa de extraer widgets diminutos sin propósito o justifica mal las decisiones. | No documenta criterios de evaluación. | **/ 1.0** | 
 | **5. Git, pruebas y evidencias** | $\ge 3$ commits semánticos, 3 capturas en `docs/`, documentación completa en el `README.md` y prueba ejecutada (`flutter test`). | Commits genéricos o falta una evidencia/prueba. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** | 
 
-## Dinámica de clase: "El Mapa de tu App"
+## Dinámica de clase
+
+### "El Mapa de tu App"
 
 * **Duración sugerida:** 120 minutos
 
@@ -70,7 +101,7 @@ Partirás del **proyecto de la Clase 10**. Refactorizarás la interfaz para que 
 
    * Ejecución de `flutter analyze` y `flutter test`, registro de commits semánticos y revisión del checklist.
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### 1. Pensar en componentes y composición
 
@@ -440,17 +471,17 @@ flutter test
 Guarda las capturas `docs/componentes-catalogo.png`, `docs/componente-detalle.png` y `docs/estado-vacio-reutilizable.png`, y añade al `README.md` de tu repositorio las secciones de auditoría:
 
 ```
-## Catálogo de componentes reutilizables
+### Catálogo de componentes reutilizables
 | Componente | Responsabilidad | Parámetros clave | Pantallas donde se usa |
 | :--- | :--- | :--- | :--- |
 | `TarjetaPelicula` | Presentar tarjeta de película y acción al detalle | `pelicula`, `onTap`, `mostrarControlesVotos` | Inicio, búsqueda/catálogo |
 | `InsigniaCalificacion` | Mostrar calificación numérica con semántica | `calificacion`, `compacta` | Tarjeta, detalle |
 | `EstadoVacioCatalogo` | Comunicar ausencia de datos y ofrecer salida | `icono`, `titulo`, `mensaje`, `etiquetaAccion`, `onAccion` | Inicio, favoritas, búsqueda |
 
-## Cuándo NO extraer un widget
+### Cuándo NO extraer un widget
 - ...
 
-## Evaluación UX/UI y accesibilidad
+### Evaluación UX/UI y accesibilidad
 - ...
 ```
 
@@ -462,7 +493,7 @@ git remote add origin https://github.com/TU_USUARIO/NOMBRE_DE_TU_REPO.git
 git push -u origin main
 ```
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia
 
@@ -484,7 +515,7 @@ En **CineMóvil**, la reutilización bien pensada permite que la lista principal
 
 3. **Auditoría de sobre-ingeniería:** Identifica un widget de tu proyecto que tenga demasiados parámetros opcionales y simplifica su diseño.
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -507,3 +538,23 @@ En **CineMóvil**, la reutilización bien pensada permite que la lista principal
 * **`RenderFlex overflow` al insertar `InsigniaCalificacion` junto al título:** Envuelve el título en `Expanded` o `Flexible` dentro del `Row` para que el texto trunque limpiamente (`TextOverflow.ellipsis`).
 
 * **La prueba de widget falla por falta de `Material` o `Directionality`:** Envuelve el widget bajo prueba en `MaterialApp` + `Scaffold` dentro de `testWidgets`.
+
+## Recursos y documentación
+
+- [Flutter: composición de widgets](https://docs.flutter.dev/ui)
+- [API de `Widget`](https://api.flutter.dev/flutter/widgets/Widget-class.html)
+- [Flutter: pruebas de widgets](https://docs.flutter.dev/cookbook/testing/widget/introduction)
+- [Material Design: accesibilidad](https://m3.material.io/foundations/accessible-design/overview)
+- Registra el propósito, parámetros y pantallas donde se usa cada componente reutilizable.
+
+## Ejemplos en la industria
+
+- **Design systems:** equipos grandes publican botones, campos y tarjetas compartidos para sostener consistencia en múltiples flujos.
+- **Aplicaciones de comercio:** las tarjetas de producto reutilizan imagen, precio, metadatos y acciones en resultados, favoritos y recomendaciones.
+- **Plataformas de contenido:** componentes de carátula y metadatos permiten mantener patrones visuales iguales en listas, búsquedas y detalles.
+
+## Reflexión final
+
+- ¿Qué componente extrajiste porque tenía una responsabilidad y patrón de uso compartidos?
+- ¿Qué fragmento decidiste dejar en la pantalla para evitar una abstracción innecesaria?
+- ¿Cómo comprobarías que un cambio en el componente no perjudica la accesibilidad de todos sus usos?

@@ -2,7 +2,7 @@
 
 Este repositorio contiene los materiales, ejercicios prácticos y guías del curso de **Mobile App Engineering** enfocado en el desarrollo de aplicaciones móviles con **Flutter** y **Dart**. El programa recorre los fundamentos del desarrollo móvil, desde la configuración del entorno y la construcción de interfaces adaptables hasta la gestión de estado, el consumo de APIs RESTful, la persistencia local, la arquitectura en capas, las animaciones y la compilación para entrega.
 
-A lo largo de las 16 semanas se desarrolla un proyecto integrador progresivo que evoluciona en cada corte académico, permitiendo aplicar cada concepto sobre una aplicación funcional y escalable en lugar de ejercicios aislados.
+A lo largo de las 16 semanas se desarrollan proyectos integradores por corte. El primero replica un flujo de una app de referencia y mejora cuatro componentes; el segundo construye un juego social gamificado para fiestas, reuniones y salidas grupales. Los cortes posteriores profundizan en integración de datos, persistencia, arquitectura y entrega.
 
 ---
 
@@ -50,13 +50,13 @@ Al finalizar el curso, el estudiante estará en capacidad de:
 
 ## Proyectos integradores por corte
 
-El eje práctico del curso es una aplicación de **Catálogo de películas** que consume una API pública, permite explorar títulos, consultar detalles, gestionar favoritos y conservarlos en el dispositivo. Cada corte consolida un hito funcional sobre la misma base de código:
+Los proyectos integradores aplican los contenidos de cada bloque en productos funcionales. Las clases pueden usar el catálogo de películas como ejemplo técnico, mientras que los proyectos de corte tienen los alcances siguientes:
 
 | Corte | Semanas | Proyecto integrador: hito y entregables |
 |-------|---------|----------------------------------------|
-| **Primer corte** | 01 a 06 | **Base visual y navegable:** pantallas con tema propio (`ThemeData`), diseño adaptable a teléfono y tableta, navegación entre lista y detalle de película, y formulario de búsqueda y filtros con validación. |
-| **Segundo corte** | 07 a 11 | **Interactividad y estado compartido:** lógica de filtrado/ordenamiento y carga asíncrona simulada, acciones interactivas (favoritos y votos), estado compartido con `Provider` entre lista, detalle y favoritos, vistas en lista y cuadrícula con *builders*, y biblioteca de widgets reutilizables. |
-| **Tercer corte** | 12 a 16 | **Aplicación conectada, persistente y compilada:** consumo de API pública con `http` y `FutureBuilder` (estados de carga, vacío y error), persistencia local de favoritos con `shared_preferences` y `sqflite`, reorganización por capas (modelos, servicios, providers y vistas), animaciones y transiciones `Hero`, y compilación de APK firmado con sustentación final. |
+| **Primer corte** | 01 a 06 | **Réplica y mejora de una app:** reproducir un flujo acotado de una aplicación de referencia y mejorar cuatro componentes con Dart, widgets, tema, layout adaptable, navegación y formularios. |
+| **Segundo corte** | 07 a 11 | **Juego social gamificado:** app local para fiestas, reuniones y salidas grupales, con turnos, puntos/progreso, contenido JSON, estado local y compartido, búsqueda y componentes reutilizables. |
+| **Tercer corte** | 12 a 16 | **Evolución y entrega del producto:** integrar servicios y persistencia, ordenar la arquitectura, aplicar animaciones y preparar la compilación final del proyecto acordado para el curso. |
 
 ---
 

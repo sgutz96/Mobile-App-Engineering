@@ -1,5 +1,22 @@
 # Clase 04: Layouts Responsivos, Rejilla de 4, 8 y 12 Columnas y Espaciado en Múltiplos
 
+En esta clase se adapta la interfaz a distintos tamaños y orientaciones, usando restricciones, puntos de quiebre y una rejilla de 4, 8 y 12 columnas. También se aplica una escala consistente de espaciado para mantener el contenido ordenado y legible.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Construir interfaces que **se adaptan al tamaño y a la orientación de la pantalla**. Se trabajan `Flex`, `Expanded`, `Flexible`, `Wrap`, `LayoutBuilder` y `MediaQuery`, apoyados en dos reglas de diseño: una **rejilla de columnas (4, 8 y 12)** para decidir cuánto ocupa cada elemento y una **escala de espaciado en múltiplos de 4 y 8** para decidir cuánto aire hay entre ellos.
@@ -10,7 +27,9 @@ Al finalizar, la pantalla de inicio del catálogo se ve bien en teléfono y en t
 
 ---
 
-## Tarea: Pantalla de Inicio Adaptable
+## Tarea
+
+### Pantalla de Inicio Adaptable
 
 Partirás del **proyecto de la Clase 03** (tu catálogo con tema propio) y harás que la pantalla de inicio se reorganice según el ancho disponible, sin perder el tema claro y oscuro.
 
@@ -26,7 +45,15 @@ Partirás del **proyecto de la Clase 03** (tu catálogo con tema propio) y hará
 
 ---
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+- **Diseño adaptable, no solo fluido:** reorganiza el contenido cuando cambia el espacio; evita estirar una tarjeta hasta volverla difícil de leer.
+- **Continuidad:** conserva la identidad, las acciones y el orden de importancia en teléfono y tableta.
+- **Legibilidad y accesibilidad:** prueba la escala de texto del sistema y deja que el contenido se desplace cuando no cabe verticalmente.
+- **Espaciado y proximidad:** agrupa lo relacionado y separa secciones; usa la escala para que la interfaz se perciba ordenada.
+- **Interacción táctil:** conserva áreas de toque cómodas y evita controles demasiado juntos en pantallas pequeñas.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -38,7 +65,9 @@ Partirás del **proyecto de la Clase 03** (tu catálogo con tema propio) y hará
 
 ---
 
-## Dinámica de clase: "Una Pantalla, Muchos Tamaños"
+## Dinámica de clase
+
+### "Una Pantalla, Muchos Tamaños"
 
 * **Duración sugerida:** 120 minutos
 * **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
@@ -57,7 +86,7 @@ Partirás del **proyecto de la Clase 03** (tu catálogo con tema propio) y hará
 
 ---
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### Responsivo y adaptable
 
@@ -711,7 +740,7 @@ adb shell wm density reset
 Agrega al `README.md` del proyecto las capturas y tu tabla de rejilla:
 
 ```markdown
-## Rejilla
+### Rejilla
 | Clase | Ancho | Columnas | Margen | Medianil | Tarjetas por fila |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Compacta | < 600 | 4 | 16 | 16 | 1 |
@@ -729,7 +758,7 @@ git push -u origin main
 
 ---
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia (CineMóvil)
 
@@ -753,7 +782,7 @@ git push -u origin main
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -775,3 +804,23 @@ git push -u origin main
 * **La pantalla no gira:** activa el giro automático del dispositivo.
 * **El emulador quedó con un tamaño extraño:** ejecuta `adb shell wm size reset` y `adb shell wm density reset`.
 * **No cambia la organización al probar:** compara el ancho en dp, no en píxeles.
+
+## Recursos y documentación
+
+- [Diseño adaptable en Flutter](https://docs.flutter.dev/ui/adaptive-responsive)
+- [Window size classes de Android](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes)
+- [Material Design: layout](https://m3.material.io/foundations/layout/understanding-layout/overview)
+- [Flutter DevTools](https://docs.flutter.dev/tools/devtools)
+- El README del proyecto debe incluir los puntos de quiebre, la tabla de columnas y las capturas de teléfono, tableta y rejilla.
+
+## Ejemplos en la industria
+
+- **Google Maps:** cambia la disposición y el uso de paneles según el espacio disponible, manteniendo el mapa como contenido principal.
+- **Gmail para tabletas:** aprovecha el ancho para mostrar lista y detalle juntos, mientras que en móvil prioriza una vista a la vez.
+- **Spotify:** reorganiza navegación y contenido para pantallas grandes en vez de limitarse a ampliar las tarjetas del diseño móvil.
+
+## Reflexión final
+
+- ¿En qué punto de quiebre cambia realmente la tarea que puede hacer la persona usuaria?
+- ¿Qué elemento de tu interfaz necesitó reorganizarse y cuál solo necesitó cambiar de tamaño?
+- ¿Qué descubriste al probar la escala de texto y una orientación distinta a la habitual?

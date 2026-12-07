@@ -1,5 +1,22 @@
 # Clase 06: Inputs y Formularios, Validación, Búsqueda y Filtros
 
+En esta clase se construye un formulario de búsqueda para el catálogo, con campos apropiados, controladores y validaciones que orientan al usuario. Los criterios se aplican para mostrar resultados, contemplando también el estado sin coincidencias.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 **Capturar datos del usuario** de forma ordenada y segura con `TextField`, `Form`, `TextFormField`, `DropdownButtonFormField`, **controladores** y **validaciones**.
@@ -10,7 +27,9 @@ Al finalizar, el catálogo tiene un formulario de búsqueda y filtros que muestr
 
 ---
 
-## Tarea: Búsqueda y Filtros del Catálogo
+## Tarea
+
+### Búsqueda y Filtros del Catálogo
 
 Partirás del **proyecto de la Clase 05** (catálogo con navegación).
 
@@ -27,7 +46,15 @@ Partirás del **proyecto de la Clase 05** (catálogo con navegación).
 
 ---
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+- **Etiquetas y expectativas:** cada campo debe indicar qué dato se solicita y si es opcional; el teclado debe corresponder al tipo de respuesta.
+- **Prevención y recuperación de errores:** valida cerca del campo, explica cómo corregirlo y conserva los datos ya ingresados.
+- **Control del usuario:** permite limpiar los filtros y volver a editarlos sin perder el contexto.
+- **Eficiencia:** usa menús para opciones conocidas y evita pedir información que no aporte a la búsqueda.
+- **Accesibilidad:** no dependas solo del color para indicar errores y comprueba que el formulario pueda recorrerse con teclado abierto y texto ampliado.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -39,7 +66,9 @@ Partirás del **proyecto de la Clase 05** (catálogo con navegación).
 
 ---
 
-## Dinámica de clase: "Formularios que Ayudan"
+## Dinámica de clase
+
+### "Formularios que Ayudan"
 
 * **Duración sugerida:** 120 minutos
 * **Modalidad:** Demostración guiada + práctica paso a paso + reto individual en aula
@@ -57,7 +86,7 @@ Partirás del **proyecto de la Clase 05** (catálogo con navegación).
 
 ---
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### `TextField` y `TextFormField`
 
@@ -634,7 +663,7 @@ git push -u origin main
 
 ---
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia (CineMóvil)
 
@@ -656,7 +685,7 @@ git push -u origin main
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -676,3 +705,23 @@ git push -u origin main
 * **`The named parameter 'initialValue' isn't defined`:** actualiza Flutter.
 * **El teclado tapa los campos:** el formulario debe estar en un widget desplazable.
 * **La coma decimal no se reconoce:** reemplázala por punto antes de `double.tryParse`.
+
+## Recursos y documentación
+
+- [Flutter: crear y validar formularios](https://docs.flutter.dev/cookbook/forms/validation)
+- [TextField y entrada de texto](https://api.flutter.dev/flutter/material/TextField-class.html)
+- [TextFormField](https://api.flutter.dev/flutter/material/TextFormField-class.html)
+- [Material Design: formularios y campos de texto](https://m3.material.io/components/text-fields/overview)
+- En el README del proyecto describe los filtros disponibles, las validaciones, el estado vacío y enlaza las capturas de formulario, errores y resultados.
+
+## Ejemplos en la industria
+
+- **Google Flights:** combina campos, selectores y valores predeterminados para hacer una búsqueda compleja más guiada.
+- **Airbnb:** usa filtros opcionales y controles especializados para reducir la cantidad de texto que el usuario debe escribir.
+- **Google Forms:** muestra errores asociados al campo y permite corregir respuestas antes de enviar el formulario.
+
+## Reflexión final
+
+- ¿Qué mensaje de validación fue más útil para que otra persona corrigiera el formulario sin pedir ayuda?
+- ¿Qué filtros deberían ser opcionales y cómo evitaste que una búsqueda vacía pareciera un fallo?
+- ¿Cómo cambia la experiencia al completar el formulario con el teclado abierto o con texto más grande?

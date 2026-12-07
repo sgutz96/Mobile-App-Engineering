@@ -1,5 +1,22 @@
 # Clase 01: Entorno de Desarrollo, Primer Proyecto en Flutter y Dart Básico
 
+En esta clase se prepara el entorno de Flutter y se construye la primera app, mientras se aprenden los fundamentos de Dart necesarios para continuar el curso: tipos, null safety, colecciones, funciones y clases.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Configurar un entorno estable de desarrollo móvil (**Flutter SDK, Android Studio o VS Code y un emulador o dispositivo físico**), ejecutar por primera vez una aplicación Flutter, comprender la estructura de carpetas de un proyecto y conocer los fundamentos del lenguaje **Dart**: variables, tipos, *null safety*, listas, mapas, funciones y clases. Al finalizar, el estudiante ejecuta el ciclo completo de trabajo: **crear el proyecto, modificar el código, ver el resultado con *hot reload* y registrar el avance en Git y GitHub**.
@@ -8,7 +25,9 @@ Esta clase es la base de todo el curso: desde la Clase 02 se escribe Dart en cad
 
 ---
 
-## Tarea: Mi Primera App Flutter y Ejercicios de Dart
+## Tarea
+
+### Mi Primera App Flutter y Ejercicios de Dart
 
 Para esta entrega semanal, dejarás tu entorno funcionando, personalizarás la app de ejemplo con la **temática del proyecto integrador (catálogo de películas)** y resolverás un conjunto de ejercicios cortos de Dart.
 
@@ -24,7 +43,16 @@ Para esta entrega semanal, dejarás tu entorno funcionando, personalizarás la a
 
 ---
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+Aunque esta sesión se centra en el entorno y en Dart, las decisiones de desarrollo también afectan la experiencia:
+
+- **Claridad:** los nombres de variables, funciones y clases deben comunicar su propósito para que el equipo pueda mantener la app.
+- **Feedback:** el *hot reload* permite comprobar enseguida el resultado de una modificación y detectar errores durante el aprendizaje.
+- **Accesibilidad:** configura y prueba la app en un dispositivo real o emulado; considera que el tamaño de texto y la legibilidad importan desde el primer prototipo.
+- **Progresión:** primero verifica que el proyecto corre y luego personaliza y amplía; así los errores de configuración no se confunden con errores de código.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -36,7 +64,9 @@ Para esta entrega semanal, dejarás tu entorno funcionando, personalizarás la a
 
 ---
 
-## Dinámica de clase: "Del Instalador a la Primera App Corriendo"
+## Dinámica de clase
+
+### "Del Instalador a la Primera App Corriendo"
 
 * **Duración sugerida:** 90 a 120 minutos
 * **Modalidad:** Práctica guiada paso a paso + reto individual en aula
@@ -64,7 +94,7 @@ Para esta entrega semanal, dejarás tu entorno funcionando, personalizarás la a
 
 ---
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### ¿Qué es Flutter y por qué usarlo?
 
@@ -645,7 +675,7 @@ clase01_flutter/
 
 ---
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia (personalización de la app de ejemplo)
 
@@ -675,7 +705,7 @@ clase01_flutter/
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -714,3 +744,23 @@ clase01_flutter/
 * **El cambio de color no se ve:** revisa que guardaste el archivo y que editaste el `theme` de `MyApp`, no otro archivo.
 * **`build/` o `.dart_tool/` aparecen en `git status`:** el `.gitignore` fue borrado o modificado. Restáuralo y ejecuta `git rm -r --cached build .dart_tool`.
 * **`rejected ... fetch first` al hacer `git push`:** creaste el repositorio con README o `.gitignore`. Crea uno nuevo completamente vacío.
+
+## Recursos y documentación
+
+- [Instalación oficial de Flutter](https://docs.flutter.dev/get-started/install)
+- [Documentación del lenguaje Dart](https://dart.dev/language)
+- [DartPad](https://dartpad.dev/), para probar fragmentos de Dart sin configurar un proyecto local.
+- [Flutter: hot reload](https://docs.flutter.dev/tools/hot-reload)
+- Documenta en el README del proyecto los pasos para ejecutar la app, la estructura de `ejercicios_dart/` y las evidencias de `docs/`.
+
+## Ejemplos en la industria
+
+- **Flutter:** equipos como Google usan Flutter para crear experiencias multiplataforma con una base de código compartida; la decisión de plataforma sigue dependiendo de las necesidades del producto.
+- **Dart:** la separación entre tipos, datos y comportamiento que se practica con `Pelicula` es un patrón común para modelar entidades de dominio en aplicaciones.
+- **Herramientas de desarrollo:** los ciclos rápidos de actualización visual, como *hot reload*, ayudan a validar hipótesis de interfaz antes de invertir en una compilación completa.
+
+## Reflexión final
+
+- ¿Qué parte del proceso de configuración te tomó más tiempo y cómo podrías hacerla reproducible para otra persona?
+- ¿Qué te aportaron los tipos y *null safety* al detectar errores antes de ejecutar el programa?
+- ¿Qué cambio visual verificaste con *hot reload* y qué aprendiste al comparar con *hot restart*?

@@ -1,5 +1,22 @@
 # Clase 07: Dart Avanzado, Colecciones y Programación Asíncrona (`async/await`)
 
+En esta clase se profundiza en Dart para separar la lógica del catálogo de la interfaz. Se practican colecciones, funciones componibles, ordenamiento, modelos inmutables y operaciones asíncronas con `Future` y `Stream`.
+
+## Contenido
+
+- [Objetivo](#objetivo)
+- [Tarea](#tarea)
+- [Fundamentos UX/UI](#fundamentos-uxui)
+- [Rúbrica de evaluación](#rúbrica-de-evaluación)
+- [Dinámica de clase](#dinámica-de-clase)
+- [Fundamentos teóricos](#fundamentos-teóricos)
+- [Guía paso a paso](#guía-paso-a-paso)
+- [Alternativas y retos opcionales](#alternativas-y-retos-opcionales)
+- [Checklist y solución de errores](#checklist-y-solución-de-errores)
+- [Recursos y documentación](#recursos-y-documentación)
+- [Ejemplos en la industria](#ejemplos-en-la-industria)
+- [Reflexión final](#reflexión-final)
+
 ## Objetivo
 
 Profundizar en Dart para que la lógica del negocio viva en **funciones puras, desacopladas y fáciles de probar**, separadas de los widgets de interfaz. Se aplican **funciones de orden superior y closures**, métodos de colecciones (`where`, `map`, `reduce`, `fold`, `sort`, `any`, `every`), **constructores con nombre**, `copyWith`, `extension` y **programación asíncrona** (`Future`, `async/await`, manejo de excepciones y `Stream`), preparando la arquitectura de datos para conectar la vista de lista con el detalle de cada elemento.
@@ -10,7 +27,9 @@ Al finalizar la sesión, el catálogo contará con filtros componibles, ordenami
 
 ---
 
-## Tarea: De la Lista al Detalle
+## Tarea
+
+### De la Lista al Detalle
 
 Partirás del **proyecto base de la Clase 06**. En esta sesión no se modifican pantallas ni widgets: todo el trabajo se concentra en la capa de dominio y datos (`lib/models/pelicula.dart`, `lib/logica/`) y en la batería de pruebas en `ejercicios_dart/`, dejando lista la lógica que alimentará el flujo de navegación entre lista y detalle.
 
@@ -27,7 +46,16 @@ Partirás del **proyecto base de la Clase 06**. En esta sesión no se modifican 
 
 ---
 
-## Rúbrica de Evaluación (nota máxima: 5.0)
+## Fundamentos UX/UI
+
+Aunque esta clase se concentra en la lógica y los datos, su diseño impacta la experiencia de la app:
+
+- **Resultados predecibles:** filtros combinables y ordenamientos deben producir resultados consistentes y no alterar accidentalmente los datos originales.
+- **Feedback de carga:** las operaciones asíncronas deben distinguir carga, éxito y error para que la espera no parezca una interfaz bloqueada.
+- **Resiliencia:** ante datos incompletos o fallos de carga, comunica el problema de forma comprensible y conserva opciones para reintentar.
+- **Coherencia:** los modelos y las funciones de dominio deben representar claramente la información que las pantallas presentan al usuario.
+
+## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
@@ -39,7 +67,9 @@ Partirás del **proyecto base de la Clase 06**. En esta sesión no se modifican 
 
 ---
 
-## Dinámica de clase: "El Mapa de tu App"
+## Dinámica de clase
+
+### "El Mapa de tu App"
 
 - **Duración sugerida:** 120 minutos
 - **Modalidad:** Demostración guiada + laboratorio incremental + reto de cierre en aula
@@ -63,7 +93,7 @@ Partirás del **proyecto base de la Clase 06**. En esta sesión no se modifican 
 
 ---
 
-## Fundamentos teóricos de la semana
+## Fundamentos teóricos
 
 ### 1. Funciones como ciudadanos de primera clase y closures
 
@@ -610,7 +640,7 @@ dart run ejercicios_dart/04_future.dart
 2. Añade al `README.md` de tu repositorio la tabla con las firmas implementadas:
 
 ```markdown
-## Funciones de la lógica
+### Funciones de la lógica
 
 | Función | Firma | Descripción |
 | :--- | :--- | :--- |
@@ -635,7 +665,7 @@ git push -u origin main
 
 ---
 
-## Ejemplo y otras alternativas
+## Alternativas y retos opcionales
 
 ### Ejemplo de referencia
 
@@ -660,7 +690,7 @@ En una aplicación de catálogo como **CineMóvil**, esta arquitectura permite q
 
 ---
 
-## Checklist de verificación y solución rápida de errores
+## Checklist y solución de errores
 
 ### Checklist antes de entregar
 
@@ -684,3 +714,23 @@ En una aplicación de catálogo como **CineMóvil**, esta arquitectura permite q
 - **El script no finaliza en terminal:** Quedó una `StreamSubscription` abierta sin llamar a `await suscripcion.cancel()`.
 - **`Target of URI doesn't exist: 'package:clase07_flutter/...'`:** El nombre del paquete en el `import` no coincide con `name:` en `pubspec.yaml`, o falta ejecutar `flutter pub get`.
 - **`dart run` falla indicando error en `dart:ui` o `material.dart`:** El script importa directa o indirectamente un archivo con dependencias de Flutter. Asegúrate de importar solo `models`, `data` y `logica`.
+
+## Recursos y documentación
+
+- [Dart: colecciones](https://dart.dev/language/collections)
+- [Dart: funciones](https://dart.dev/language/functions)
+- [Dart: programación asíncrona](https://dart.dev/language/async)
+- [Dart API: `Future`](https://api.dart.dev/dart-async/Future-class.html) y [`Stream`](https://api.dart.dev/dart-async/Stream-class.html)
+- Documenta en el README del proyecto la firma y responsabilidad de cada función, junto con la forma de ejecutar los scripts.
+
+## Ejemplos en la industria
+
+- **Catálogos multimedia:** filtran y ordenan colecciones por título, año, popularidad o género sin mutar la fuente de datos.
+- **Aplicaciones de transporte:** reciben actualizaciones progresivas de ubicación o estado, un caso habitual para flujos de eventos.
+- **Tiendas en línea:** cargan resultados de manera asíncrona y muestran estados de espera y error cuando el servicio no responde.
+
+## Reflexión final
+
+- ¿Qué operación del catálogo conviene mantener como función pura y por qué?
+- ¿Cómo puede una interfaz comunicar una demora o fallo sin dejar al usuario sin orientación?
+- ¿Qué riesgos evitaste al copiar la lista antes de ordenarla o transformar los datos?
