@@ -21,7 +21,7 @@ En esta clase se prepara el entorno de Flutter y se construye la primera app, mi
 
 Configurar un entorno estable de desarrollo móvil (**Flutter SDK, Android Studio o VS Code y un emulador o dispositivo físico**), ejecutar por primera vez una aplicación Flutter, comprender la estructura de carpetas de un proyecto y conocer los fundamentos del lenguaje **Dart**: variables, tipos, *null safety*, listas, mapas, funciones y clases. Al finalizar, el estudiante ejecuta el ciclo completo de trabajo: **crear el proyecto, modificar el código, ver el resultado con *hot reload* y registrar el avance en Git y GitHub**.
 
-Esta clase es la base de todo el curso: desde la Clase 02 se escribe Dart en cada widget, y la clase `Pelicula` que se crea hoy reaparece en el **proyecto integrador (catálogo de películas)**.
+Esta clase es la base de todo el curso: desde la Clase 02 se escribe Dart en cada widget. El ejercicio asignado es un **inventario de videojuegos o gadgets** creado desde cero; los proyectos integradores se trabajan por separado.
 
 ### Secuencia de la clase
 
@@ -34,21 +34,48 @@ Esta clase es la base de todo el curso: desde la Clase 02 se escribe Dart en cad
 
 Esta clase empieza desde cero con `flutter create inventario_gadgets`. Utiliza el inventario como temática exclusiva: objetos, estados, cantidades y clasificación básica. No continúes el proyecto de ninguna clase anterior.
 
+### Diagnóstico inicial de programación
+
+Antes de configurar el entorno, registra tu punto de partida en `docs/diagnostico.md`:
+
+- experiencia previa con variables, funciones, clases y Git;
+- plataformas o lenguajes conocidos;
+- área que te resulta más difícil;
+- objetivo personal para el semestre;
+- tres conceptos que puedes explicar en tus propias palabras.
+
+No se califica conocimiento previo: el diagnóstico permite identificar necesidades y comparar el avance final con el inicial.
+
+### Análisis breve de una aplicación móvil
+
+Selecciona una aplicación que uses habitualmente y registra una observación breve en `docs/analisis-app.md`:
+
+- tarea principal que permite completar;
+- público probable;
+- problema o fricción observable;
+- elemento de navegación, legibilidad o feedback que dificulta la tarea;
+- propuesta breve de mejora;
+- captura propia o dibujo anotado sin incluir datos personales.
+
+El ejercicio busca reconocer problemas de usabilidad. No evalúa copiar la interfaz ni conocer el código de la aplicación seleccionada.
+
 ---
 
 ## Tarea
 
 ### Mi Primera App Flutter y Ejercicios de Dart
 
-Para esta entrega semanal, dejarás tu entorno funcionando, personalizarás la app de ejemplo con la **temática del proyecto integrador (catálogo de películas)** y resolverás un conjunto de ejercicios cortos de Dart.
+Para esta entrega semanal, dejarás tu entorno funcionando, crearás un proyecto desde cero llamado `inventario_gadgets`, personalizarás la app de ejemplo con esa temática y resolverás ejercicios cortos de Dart. También registrarás el diagnóstico inicial, analizarás una aplicación móvil y crearás el primer commit del repositorio.
 
 ### Requisitos obligatorios del entregable
 
 1. **Entorno verificado:** Ejecutar `flutter doctor` y adjuntar una captura de pantalla en la carpeta `docs/` del repositorio (`docs/flutter-doctor.png`). Los componentes **Flutter**, **Android toolchain** y el **IDE** deben aparecer en verde.
-2. **App de ejemplo ejecutándose:** Crear un proyecto con `flutter create` y ejecutarlo en un **emulador de Android o en un dispositivo físico**. Adjuntar una captura de la app corriendo, donde se vea el dispositivo (`docs/app-ejecutando.png`).
-3. **Personalización con *hot reload*:** Modificar `lib/main.dart` para que la app de ejemplo ya no diga "Flutter Demo". Como mínimo se deben cambiar **cuatro elementos**: el título de la app y de la barra superior, el color base del tema, el texto del contador y el ícono del botón flotante.
-4. **Ejercicios de Dart:** Resolver los **6 ejercicios** de la carpeta `ejercicios_dart/` (variables, *null safety*, listas, mapas, funciones y clases). Cada archivo debe ejecutarse sin errores con `dart run` y completar la sección **"Tu turno"** indicada en cada ejercicio.
-5. **Git y GitHub:** Repositorio público con **mínimo 3 commits descriptivos** hechos desde terminal, sin las carpetas `build/` ni `.dart_tool/`, y con el enlace al repositorio como evidencia de entrega.
+2. **Diagnóstico y análisis UX:** Crear `docs/diagnostico.md` y `docs/analisis-app.md`, incluyendo punto de partida, fricción observada y propuesta breve.
+3. **Proyecto desde cero y estructura:** Crear `inventario_gadgets` con `flutter create`, explicar `lib/`, `test/`, `android/`, `pubspec.yaml` y el propósito de `build/` y `.dart_tool/`.
+4. **App de ejemplo ejecutándose:** Ejecutar el proyecto en un **emulador de Android o en un dispositivo físico**. Adjuntar una captura de la app corriendo, donde se vea el dispositivo (`docs/app-ejecutando.png`).
+5. **Personalización con *hot reload*:** Modificar `lib/main.dart` para que la app ya no diga "Flutter Demo". Como mínimo se deben cambiar el título, el nombre de la barra superior, el color base, el texto del contador y el ícono del botón flotante. Los datos deben pertenecer al inventario asignado.
+6. **Ejercicios de Dart:** Resolver los **6 ejercicios** de `ejercicios_dart/` (variables, *null safety*, listas, mapas, funciones y clases). Cada archivo debe ejecutarse con `dart run` y completar **"Tu turno"**.
+7. **Git y GitHub:** Inicializar Git desde terminal, realizar al menos el primer commit descriptivo y después subir el historial al repositorio público. Se recomienda mantener al menos 3 commits semánticos. No subir `build/` ni `.dart_tool/`.
 
 > **Alcance:** esta clase no incluye diseño de pantallas propias. La interfaz sigue siendo la de la app de ejemplo; lo que se evalúa es el entorno, la lectura del código y el dominio inicial de Dart.
 
@@ -69,9 +96,9 @@ Aunque esta sesión se centra en el entorno y en Dart, las decisiones de desarro
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | **1. Entorno y `flutter doctor`** | Captura de `flutter doctor` en `docs/` con Flutter, Android toolchain y el IDE en verde `[✓]`. El entorno compila sin errores. | La captura muestra advertencias `[!]` pendientes (por ejemplo, licencias de Android sin aceptar) pero la app logra ejecutarse. O la captura está recortada o incompleta. | `flutter doctor` muestra `[✗]` en Flutter o en Android toolchain y la app no compila. | No presenta evidencia del entorno. | **/ 1.0** |
 | **2. App ejecutándose** | Captura de la app corriendo en emulador o dispositivo físico (se ve el marco del dispositivo). `flutter run` termina sin errores. | La app corre, pero en un destino distinto al pedido (Chrome, escritorio) o la captura no muestra el dispositivo. | El proyecto está creado pero no hay evidencia de que se haya ejecutado, o la ejecución termina con errores. | No presenta proyecto. | **/ 1.0** |
-| **3. Personalización de la app** | Mínimo 4 cambios visibles en `main.dart` (título, color, texto, ícono) alineados al catálogo de películas. No quedan textos de la plantilla ("Flutter Demo", "You have pushed..."). | Entre 1 y 3 cambios, o los 4 cambios pero con textos residuales de la plantilla. | Un único cambio mínimo, o el archivo se modificó pero ya no compila. | `main.dart` queda sin modificar. | **/ 1.0** |
-| **4. Ejercicios de Dart** | Los 6 archivos se ejecutan con `dart run`, usan los tipos correctos y aplican *null safety* (`String?`, `??`). La clase `Pelicula` tiene constructor con parámetros con nombre y al menos un método. "Tu turno" completado en todos. | Entre 4 y 5 ejercicios funcionando, o abusa de `dynamic` y `!` para evitar errores de tipos. | 3 o menos ejercicios, o copia el código del ejemplo sin completar "Tu turno". | No presenta ejercicios. | **/ 1.0** |
-| **5. Git y GitHub** | Repositorio público limpio (sin `build/` ni `.dart_tool/`), con mínimo 3 commits semánticos (ej. `feat: personalizar app del catalogo`). | Repositorio público funcional, pero con commits genéricos (`subiendo tarea`) o menos de 3 commits. | Archivos subidos arrastrando carpetas en la web de GitHub, o el repositorio incluye `build/` y `.dart_tool/`. | No entrega enlace al repositorio. | **/ 1.0** |
+| **3. Diagnóstico, análisis y personalización** | Incluye diagnóstico, análisis móvil con problema y propuesta, explicación de la estructura del proyecto y mínimo 4 cambios visibles en `main.dart` alineados al inventario. | Cumple el diagnóstico y el análisis, pero falta alguna evidencia de estructura o personalización. | Entrega solo capturas o una personalización superficial sin justificar la fricción UX. | No presenta diagnóstico, análisis ni personalización verificable. | **/ 1.0** |
+| **4. Ejercicios de Dart** | Los 6 archivos se ejecutan con `dart run`, usan los tipos correctos y aplican *null safety* (`String?`, `??`). La clase `Gadget` tiene constructor con parámetros con nombre y al menos un método relacionado con el inventario. "Tu turno" completado en todos. | Entre 4 y 5 ejercicios funcionando, o abusa de `dynamic` y `!` para evitar errores de tipos. | 3 o menos ejercicios, o copia el código del ejemplo sin completar "Tu turno". | No presenta ejercicios. | **/ 1.0** |
+| **5. Git y GitHub** | Repositorio público limpio (sin `build/` ni `.dart_tool/`), con primer commit descriptivo y, preferiblemente, mínimo 3 commits semánticos. | Repositorio público funcional, pero con commits genéricos o menos de 3 commits sin romper la trazabilidad mínima. | Archivos subidos arrastrando carpetas en la web de GitHub, o el repositorio incluye `build/` y `.dart_tool/`. | No entrega enlace al repositorio ni primer commit verificable. | **/ 1.0** |
 
 ---
 
@@ -86,8 +113,10 @@ Aunque esta sesión se centra en el entorno y en Dart, las decisiones de desarro
 
 ### Cronograma de la sesión
 
-1. **Bloque 1: Calentamiento, fundamentos y mapa del curso (15 min)**
-   * Presentación del proyecto integrador: el **catálogo de películas** y cómo crece clase a clase.
+1. **Bloque 1: Calentamiento, diagnóstico y mapa del curso (15 min)**
+   * Aplicación del diagnóstico inicial y discusión breve de la experiencia previa.
+   * Análisis rápido de una app móvil usada por el estudiante y presentación del ciclo investigar → diseñar → desarrollar → evaluar.
+   * Presentación de los proyectos integradores y aclaración de que el ejercicio semanal es independiente.
    * Discusión rápida: por qué **Flutter** frente a desarrollo nativo (Kotlin/Swift) y por qué **Dart**.
 2. **Bloque 2: Laboratorio guiado, instalación y entorno (25 min)**
    * Verificación del SDK, Android Studio y configuración de variables de entorno.
@@ -197,20 +226,20 @@ String? sinopsis;            // puede ser null
 
 ### Clases y objetos
 
-Una **clase** es una plantilla que agrupa datos (propiedades) y comportamiento (métodos). Es la base para representar los elementos del catálogo:
+Una **clase** es una plantilla que agrupa datos (propiedades) y comportamiento (métodos). Es la base para representar los elementos del inventario:
 
 ```dart
-class Pelicula {
-  final String titulo;
-  final int anio;
+class Gadget {
+  final String nombre;
+  final int cantidad;
 
-  Pelicula({required this.titulo, required this.anio});   // constructor con nombre
+  Gadget({required this.nombre, required this.cantidad});   // constructor con nombre
 }
 
-final p = Pelicula(titulo: 'Coco', anio: 2017);           // objeto (instancia)
+final p = Gadget(nombre: 'Control inalámbrico', cantidad: 2); // objeto (instancia)
 ```
 
-El constructor `Pelicula({required this.titulo, ...})` asigna automáticamente cada parámetro a su propiedad. Este mismo patrón se usa después en cada widget de Flutter.
+El constructor `Gadget({required this.nombre, ...})` asigna automáticamente cada parámetro a su propiedad. Este mismo patrón se usa después en cada widget de Flutter.
 
 ---
 
@@ -321,12 +350,12 @@ flutter devices
 ### Paso 5: Crear el proyecto y ejecutarlo
 
 ```bash
-flutter create clase01_flutter
-cd clase01_flutter
+flutter create inventario_gadgets
+cd inventario_gadgets
 flutter run
 ```
 
-* El nombre del proyecto va en **minúsculas y con guion bajo** (`clase01_flutter`). No se permiten mayúsculas, espacios ni guiones medios.
+* El nombre del proyecto va en **minúsculas y con guion bajo** (`inventario_gadgets`). No se permiten mayúsculas, espacios ni guiones medios.
 * La **primera ejecución es lenta** (puede tardar varios minutos) porque Gradle descarga dependencias. Las siguientes son mucho más rápidas.
 * Si hay varios dispositivos conectados, Flutter te pedirá elegir uno, o puedes indicarlo con `flutter run -d <id>`.
 * Verás la app de ejemplo: un contador con un botón flotante `+`. Toma una captura donde se vea el dispositivo y guárdala como `docs/app-ejecutando.png`.
@@ -348,7 +377,7 @@ git commit -m "chore: crear proyecto base con flutter create"
 ### Paso 6: Anatomía de carpetas
 
 ```text
-clase01_flutter/
+inventario_gadgets/
 ├── android/              # Proyecto nativo de Android (Gradle, manifiesto, íconos)
 ├── ios/                  # Proyecto nativo de iOS
 ├── web/ linux/ macos/ windows/   # Otras plataformas que genera Flutter
@@ -376,8 +405,8 @@ Con la app en ejecución, abre `lib/main.dart`. El contenido exacto puede variar
 
 ```dart
 // En la clase MyApp, dentro de MaterialApp:
-title: 'Catálogo de películas',
-home: const MyHomePage(title: 'Mi catálogo'),
+title: 'Inventario de gadgets',
+home: const MyHomePage(title: 'Mi inventario'),
 ```
 
 **Cambio 2: color base del tema**
@@ -414,7 +443,7 @@ Revisa que no queden textos como "Flutter Demo" o "Flutter Demo Home Page" y reg
 
 ```bash
 git add .
-git commit -m "feat: personalizar app de ejemplo para el catalogo de peliculas"
+git commit -m "feat: personalizar app de inventario de gadgets"
 ```
 
 ---
@@ -667,7 +696,7 @@ git push -u origin main
 Estructura final esperada:
 
 ```text
-clase01_flutter/
+inventario_gadgets/
 ├── docs/
 │   ├── flutter-doctor.png
 │   └── app-ejecutando.png
@@ -690,8 +719,8 @@ clase01_flutter/
 
 ### Ejemplo de referencia (personalización de la app de ejemplo)
 
-* **Título de la app:** *Catálogo de películas*
-* **Título de la barra superior:** *Mi catálogo*
+* **Título de la app:** *Inventario de gadgets*
+* **Título de la barra superior:** *Mi inventario*
 * **Color base (`seedColor`):** `Colors.indigo`
 * **Texto del contador:** *Películas vistas:*
 * **Ícono del botón flotante:** `Icons.movie`, con tooltip *Marcar como vista*.
@@ -702,7 +731,7 @@ clase01_flutter/
 2. **Elegir el destino de ejecución:**
    * **Emulador o dispositivo físico (recomendado):** es el escenario real del curso.
    * `flutter run -d chrome`: ejecuta la app en el navegador. Sirve como respaldo para practicar si el emulador falla, pero **no cuenta** como evidencia en la entrega.
-3. **Crear un proyecto solo para Android:** `flutter create --platforms=android clase01_flutter` evita generar carpetas de otras plataformas.
+3. **Crear un proyecto solo para Android:** `flutter create --platforms=android inventario_gadgets` evita generar carpetas de otras plataformas.
 4. **Proyecto Dart puro:** `dart create nombre_proyecto` crea un proyecto de consola sin Flutter, útil cuando solo se quiere practicar el lenguaje.
 5. **Tipos explícitos o `var`:** ambos estilos son válidos. Para empezar, escribir el tipo ayuda a entender qué contiene cada variable.
 6. **Gestionar varias versiones de Flutter:** herramientas como **FVM** permiten usar versiones distintas por proyecto. No es necesario en este curso.
@@ -721,10 +750,13 @@ clase01_flutter/
 ### Checklist antes de entregar
 
 - [ ] `flutter doctor` sin `[✗]` y con captura en `docs/flutter-doctor.png`.
+- [ ] Diagnóstico inicial en `docs/diagnostico.md`.
+- [ ] Análisis de una app móvil en `docs/analisis-app.md`, con problema, propuesta y evidencia.
+- [ ] Proyecto creado desde cero como `inventario_gadgets` y estructura explicada en el README.
 - [ ] App ejecutándose en emulador o dispositivo, con captura en `docs/app-ejecutando.png`.
 - [ ] `main.dart` con al menos 4 cambios y sin textos residuales de la plantilla.
 - [ ] 6 archivos en `ejercicios_dart/`, cada uno ejecutándose con `dart run` y con "Tu turno" completado.
-- [ ] Repositorio público con mínimo 3 commits desde terminal.
+- [ ] Primer commit creado desde terminal y repositorio público con historial.
 - [ ] `build/` y `.dart_tool/` no aparecen en GitHub.
 - [ ] Enlace al repositorio listo para entregar.
 
@@ -736,7 +768,7 @@ clase01_flutter/
 * **`Unable to locate Android SDK`:** abre Android Studio al menos una vez, o indica la ruta con `flutter config --android-sdk <ruta>`.
 * **`flutter devices` no muestra nada:** inicia el emulador desde Device Manager. En un dispositivo físico revisa el cable, la depuración USB y el aviso de autorización en la pantalla del teléfono. Si el emulador no arranca, verifica que la virtualización esté habilitada en la BIOS.
 * **La primera ejecución parece congelada:** Gradle está descargando dependencias. Espera unos minutos; no cierres la terminal.
-* **`"Clase01" is not a valid Dart package name`:** usa solo minúsculas, números y guion bajo: `clase01_flutter`.
+* **`"Clase01" is not a valid Dart package name`:** usa solo minúsculas, números y guion bajo: `inventario_gadgets`.
 
 ### Errores frecuentes: Dart
 

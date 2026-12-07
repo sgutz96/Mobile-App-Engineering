@@ -1,6 +1,6 @@
-# Clase 02: Widgets Básicos, Identidad Visual (Logo y Tipografía) y Pantalla de Inicio del Catálogo
+# Clase 02: Widgets Básicos, Composición Visual y Pantalla de Inicio
 
-En esta clase se aprende a construir interfaces con el árbol de widgets de Flutter y se crea la pantalla inicial de un catálogo de películas. También se trabaja la identidad visual mediante un logo, un ícono propio y tipografías legibles.
+En esta clase se aprende a construir interfaces con el árbol de widgets de Flutter. Primero se crea un wireframe en Figma y se aplica la jerarquía visual y los principios Gestalt; después se traduce el diseño a una pantalla de cartelera cultural con logo, ícono propio y tipografías legibles.
 
 ## Contenido
 
@@ -19,7 +19,7 @@ En esta clase se aprende a construir interfaces con el árbol de widgets de Flut
 
 ## Objetivo
 
-Comprender la idea central de Flutter: **todo es un widget**. Se trabajan los widgets `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`, y se aprende a **leer y a escribir el árbol de widgets** que forma una pantalla. Con ellos se arma, paso a paso, la **pantalla de inicio del catálogo de películas** usando datos estáticos.
+Comprender la idea central de Flutter: **todo es un widget**. Se trabajan los widgets `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`, y se aprende a **leer y a escribir el árbol de widgets** que forma una pantalla. Antes de implementar, se diseña un wireframe y se aplican principios de jerarquía visual y composición.
 
 Además, la clase aborda la **identidad visual de la app**: por qué una app bien presentada importa, cómo convertir el **logo** que ya sabes crear en el **ícono de la aplicación** y cómo elegir y aplicar **tipografías** pensando en legibilidad y en diseño.
 
@@ -34,21 +34,34 @@ Además, la clase aborda la **identidad visual de la app**: por qué una app bie
 
 Esta clase empieza desde cero con `flutter create cartelera_eventos`. Construye una pantalla de eventos culturales o conciertos con identidad propia. No reutilices ni continúes proyectos de la Clase 01.
 
+### Proceso obligatorio de diseño e implementación
+
+1. **Investigar y ordenar:** identificar el evento destacado, la tarea principal y la información secundaria.
+2. **Wireframear en Figma:** crear una pantalla móvil de baja fidelidad con jerarquía, espaciado y zonas de contenido.
+3. **Revisar composición:** comprobar proximidad, semejanza, continuidad y alineación antes de programar.
+4. **Traducir a widgets:** convertir cada región del wireframe en `Column`, `Row`, `Stack`, `Container`, `Text`, `Image` e `Icon`.
+5. **Implementar y comparar:** ejecutar la pantalla y cotejar el resultado con el wireframe original.
+6. **Validar:** pedir a una persona que identifique el evento destacado y la acción principal sin explicación previa.
+
 ---
 
 ## Tarea
 
-### Pantalla de Inicio del Catálogo de Películas
+### Pantalla de inicio de la cartelera cultural
 
-Para esta entrega semanal, construirás la **pantalla de inicio de tu catálogo de películas** con datos fijos: una película destacada, una lista de películas populares, el logo de tu app en la barra superior y tu propio ícono instalado en el dispositivo. Esta pantalla es la base del proyecto integrador: **la Clase 03 continuará sobre ella**.
+Para esta entrega semanal, construirás desde cero la **pantalla de inicio de una cartelera de eventos culturales** con datos fijos: un evento destacado, una lista de eventos próximos, el logo propio en la barra superior y el ícono instalado en el dispositivo.
+
+La entrega comienza con un wireframe de Figma y termina con la pantalla Flutter correspondiente. El wireframe debe diferenciar claramente encabezado, evento destacado, lista y acciones. No se evalúa la coincidencia píxel a píxel; sí se evalúa que la estructura, jerarquía y orden visual se hayan mantenido.
 
 ### Requisitos obligatorios del entregable
 
-1. **Widgets y árbol documentado:** La pantalla debe usar, con sentido, los siete widgets de la clase: `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`. Incluir en el `README.md` del proyecto el **árbol de widgets** de la pantalla (en texto, como el de la guía, o con una captura del *Flutter Inspector*).
-2. **Datos estáticos y pantalla completa:** Crear el modelo `Pelicula` en `lib/models/` y una lista de **mínimo 6 películas** en `lib/data/`. La pantalla debe mostrar **una película destacada** (usando `Stack`: imagen, degradado y texto encima) y **una lista de tarjetas** generadas a partir de los datos. Las imágenes se cargan desde `assets/img/`. Ningún dato de película se escribe a mano dentro de la pantalla.
-3. **Logo e ícono de la app:** Usar el logo propio como **ícono de la aplicación** (visible en el menú del dispositivo, sin el ícono de Flutter), cambiar el **nombre de la app** que aparece bajo el ícono y mostrar el logo en la barra superior (`AppBar`).
-4. **Tipografías propias:** Usar **dos familias** (una para títulos y otra para texto de lectura), incluidas como archivos en `assets/fonts/` y declaradas en `pubspec.yaml`. Aplicarlas con una jerarquía clara de tamaños y pesos. Justificar la elección en el `README.md` del proyecto (2 o 3 líneas por familia).
-5. **Git y evidencias:** Repositorio público con **mínimo 3 commits descriptivos** hechos desde terminal, sin `build/` ni `.dart_tool/`. Incluir en `docs/` dos capturas: `inicio.png` (la pantalla en ejecución) e `icono-app.png` (el ícono y el nombre de la app en el menú del dispositivo).
+1. **Wireframe en Figma:** Crear una pantalla móvil de baja fidelidad con al menos una vista, jerarquía visual, evento destacado, información secundaria y lista de eventos. Guardar el enlace público de visualización o una captura en `docs/wireframe.png`.
+2. **Composición y Gestalt:** Aplicar proximidad para agrupar datos relacionados, semejanza para mantener tarjetas consistentes y continuidad para ordenar la lectura. Documentar dos decisiones en el README.
+3. **Traducción wireframe–widgets:** Anotar la correspondencia entre cada bloque del wireframe y su implementación Flutter. La pantalla debe usar con sentido `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`.
+4. **Datos estáticos y pantalla completa:** Crear el modelo `Evento` en `lib/models/` y una lista de mínimo 6 eventos en `lib/data/`. Mostrar un evento destacado con `Stack` y una lista generada a partir de datos. Ningún dato se escribirá repetido dentro de los widgets.
+5. **Logo e ícono de la app:** Usar el logo propio como ícono de la aplicación, cambiar el nombre visible y mostrar el logo en `AppBar`.
+6. **Tipografías propias:** Usar dos familias locales con jerarquía clara y justificarlas en el README.
+7. **Git y evidencias:** Repositorio público con mínimo 3 commits, sin `build/` ni `.dart_tool/`. Incluir `docs/wireframe.png`, `docs/inicio.png` y `docs/icono-app.png`, además de una comparación breve antes/después.
 
 > **Alcance:** los colores y estilos se escriben directamente en los widgets. La Clase 03 los centraliza en un tema (`ThemeData`). No se usan aún `ListView`, navegación ni estado: la lista se arma con datos fijos y la interacción llegará más adelante.
 
@@ -62,12 +75,23 @@ Para esta entrega semanal, construirás la **pantalla de inicio de tu catálogo 
 - **Identidad:** el ícono, el logo y la tipografía deben expresar una misma personalidad sin competir con el contenido del catálogo.
 - **Accesibilidad:** evita comunicar género o calificación solo mediante el color; acompaña los datos con texto o íconos.
 
+### Principios Gestalt aplicados
+
+| Principio | Aplicación en la cartelera |
+|---|---|
+| **Proximidad** | Título, fecha y lugar del evento aparecen cerca dentro de la misma tarjeta. |
+| **Semejanza** | Todas las tarjetas usan la misma estructura, tamaño de metadatos e íconos para representar el mismo tipo de información. |
+| **Continuidad** | La dirección visual guía desde el evento destacado hacia la lista y las siguientes acciones. |
+| **Cierre o figura-fondo** | Una imagen, degradado o contenedor diferencia el contenido destacado del fondo. |
+
+Estos principios permiten agrupar y diferenciar información antes de usar color o tipografía.
+
 ## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Widgets y árbol** | Usa los 7 widgets con sentido y anidación legible. No hay franjas amarillas de desbordamiento. El árbol documentado en el `README.md` coincide con el código. | Usa entre 5 y 6 de los 7 widgets, o el árbol no está documentado o no coincide con el código. | Usa 4 o menos widgets, o la pantalla muestra desbordamientos (*overflow*) visibles. | No presenta código modificado. | **/ 1.0** |
-| **2. Datos y contenido** | Modelo `Pelicula` y datos en archivos propios, mínimo 6 películas. Destacada con `Stack` y lista generada desde los datos. Imágenes desde `assets/` con `BoxFit.cover` y bien proporcionadas. | Datos correctos pero menos de 6 películas, o textos de películas escritos a mano en la pantalla, o imágenes deformadas. | Tarjetas copiadas una a una con datos fijos, o imágenes que no cargan. | No presenta pantalla de inicio. | **/ 1.0** |
+| **1. Wireframe y traducción** | Presenta un wireframe claro en Figma o como captura, relaciona cada bloque con widgets Flutter y mantiene la jerarquía y composición en la implementación. | El wireframe existe, pero falta la correspondencia completa o hay cambios visuales importantes sin justificar. | Hay una maqueta superficial o el código no sigue la estructura diseñada. | No presenta wireframe ni relación con la implementación. | **/ 1.0** |
+| **2. Widgets, Gestalt y datos** | Los 7 widgets se usan con sentido, proximidad y semejanza agrupan información, continuidad organiza la lectura y mínimo 6 eventos provienen de `lib/data/`. | Cumple la mayoría de principios y datos, pero uno de los elementos o widgets principales no está claro. | Datos escritos dentro de los widgets, composición confusa o desbordamientos visibles. | No presenta pantalla de inicio ni datos. | **/ 1.0** |
 | **3. Logo e ícono de la app** | Ícono propio visible en el dispositivo (captura), con versión adaptable de Android, nombre de app actualizado y logo en el `AppBar`. No queda el ícono de Flutter. | El ícono cambió pero se recorta mal en la máscara circular, falta el logo en el `AppBar`, o el nombre sigue siendo `clase02_flutter`. | Sigue el ícono por defecto de Flutter o la configuración del ícono tiene errores. | No presenta logo ni ícono. | **/ 1.0** |
 | **4. Tipografía** | Dos familias locales declaradas en `pubspec.yaml` y aplicadas con jerarquía clara. Tildes y `ñ` se ven bien, el contraste es suficiente y hay justificación breve en el `README.md`. | Usa una sola familia, o la aplica solo en parte de la pantalla, o falta la justificación. | La fuente está declarada pero no se ve aplicada (el nombre no coincide), o el texto es difícil de leer por tamaño o contraste. | Usa solo la fuente por defecto. | **/ 1.0** |
 | **5. Git y evidencias** | Repositorio público limpio (sin `build/` ni `.dart_tool/`), mínimo 3 commits semánticos y las dos capturas en `docs/`. | Funcional, pero con commits genéricos, menos de 3 commits o falta una de las capturas. | Archivos subidos manualmente desde la web de GitHub, el repositorio incluye `build/` o es privado. | No entrega enlace al repositorio. | **/ 1.0** |
@@ -83,16 +107,17 @@ Para esta entrega semanal, construirás la **pantalla de inicio de tu catálogo 
 
 ### Cronograma de la sesión
 
-1. **Bloque 1: Calentamiento, importancia de las apps y "todo es un widget" (20 min)**
-   * Discusión: qué apps usamos a diario, qué las hace buenas y qué comunica su ícono y su primera pantalla.
-   * Idea central de Flutter: la interfaz es un **árbol de widgets**. Lectura del árbol de la pantalla que se va a construir.
+1. **Bloque 1: Jerarquía, composición y wireframe (25 min)**
+   * Identificar evento destacado, tareas principales y niveles de atención.
+   * Aplicar proximidad, semejanza, continuidad y figura-fondo.
+   * Crear el wireframe móvil en Figma.
 2. **Bloque 2: Laboratorio guiado, `Text`, `Container`, `Row`, `Column` e `Icon` (25 min)**
    * Preparación del proyecto y experimentos pequeños con *hot reload*.
    * Ejes principal y cruzado de `Row` y `Column`.
-3. **Bloque 3: `Stack` e `Image`, la película destacada (20 min)**
+3. **Bloque 3: `Stack` e `Image`, el evento destacado (20 min)**
    * Imagen de fondo, degradado y texto superpuesto con `Stack` y `Positioned`.
 4. **Bloque 4: Reto práctico, datos estáticos y tarjetas (25 min)**
-   * Modelo `Pelicula`, lista de datos y tarjetas generadas con `for`.
+   * Modelo `Evento`, lista de datos y tarjetas generadas con `for`.
    * *Checkpoint en aula:* revisión de pantallas para validar rutas de imágenes, desbordamientos y uso del *Flutter Inspector*.
 5. **Bloque 5: Identidad visual, logo y tipografía (20 min)**
    * Fuentes en `pubspec.yaml`, ícono de la app con `flutter_launcher_icons` y cambio del nombre.
@@ -194,7 +219,7 @@ Para `crossAxisAlignment` los valores habituales son `start`, `center`, `end` y 
 ```dart
 Stack(
   children: [
-    Image.asset('assets/img/pelicula_1.jpg'),        // fondo
+    Image.asset('assets/img/evento_1.jpg'),        // fondo
     Positioned(left: 16, bottom: 16, child: Text('Título')),   // encima, abajo a la izquierda
   ],
 )
@@ -336,7 +361,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'CineMóvil',
+      title: 'Cartelera Cultural',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -390,8 +415,8 @@ clase02_flutter/
     │   └── icon_foreground.png       # 1024x1024, fondo transparente
     └── img/
         ├── logo.png                  # logo para el AppBar
-        ├── pelicula_1.jpg
-        ├── pelicula_2.jpg
+        ├── evento_1.jpg
+        ├── evento_2.jpg
         └── ... (mínimo 6)
 ```
 
@@ -401,9 +426,8 @@ clase02_flutter/
 2. Del archivo descomprimido copia a `assets/fonts/` solo los pesos que vas a usar (*Regular*, *SemiBold* y *Bold* para Poppins; *Regular* y *Bold* para Lato).
 3. **Los nombres de archivo pueden variar** según la versión de la descarga (algunas incluyen una carpeta `static/`). Copia el nombre exacto que descargaste en el `pubspec.yaml`.
 
-**Imágenes de las películas:**
-
-* Usa imágenes libres de derechos o de tu propia autoría (por ejemplo, de [Unsplash](https://unsplash.com/) o [Pexels](https://www.pexels.com/)), o afiches de tu propio diseño para películas ficticias.
+**Imágenes de los eventos:**
+* Usa imágenes libres de derechos o de tu propia autoría (por ejemplo, de [Unsplash](https://unsplash.com/) o [Pexels](https://www.pexels.com/)), o pósteres propios para eventos ficticios.
 * **Reduce su tamaño** antes de usarlas: con unos 600 px de ancho y menos de 300 KB por imagen es suficiente. Las imágenes enormes ralentizan la app.
 * Nombres en minúsculas, **sin espacios ni tildes**.
 
@@ -445,57 +469,57 @@ flutter pub get
 
 ### Paso 3: Modelo y datos estáticos
 
-**`lib/models/pelicula.dart`**
+**`lib/models/evento.dart`**
 
 ```dart
-class Pelicula {
+class Evento {
   final int id;
-  final String titulo;
-  final String genero;
-  final int anio;
-  final double calificacion;
+  final String nombre;
+  final String categoria;
+  final String fecha;
+  final String lugar;
   final String imagen;
-  final String sinopsis;
+  final String descripcion;
 
-  const Pelicula({
+  const Evento({
     required this.id,
-    required this.titulo,
-    required this.genero,
-    required this.anio,
-    required this.calificacion,
+    required this.nombre,
+    required this.categoria,
+    required this.fecha,
+    required this.lugar,
     required this.imagen,
-    required this.sinopsis,
+    required this.descripcion,
   });
 }
 ```
 
-Es la clase `Pelicula` de la Clase 01, ampliada. El constructor es `const` para poder declarar los datos como constantes.
+El constructor es `const` para declarar datos estáticos como constantes.
 
-**`lib/data/peliculas.dart`**
+**`lib/data/eventos.dart`**
 
 ```dart
-import '../models/pelicula.dart';
+import '../models/evento.dart';
 
-const List<Pelicula> peliculas = [
-  Pelicula(
+const List<Evento> eventos = [
+  Evento(
     id: 1,
-    titulo: 'Título de la película 1',
-    genero: 'Ciencia ficción',
-    anio: 2014,
-    calificacion: 8.7,
-    imagen: 'assets/img/pelicula_1.jpg',
-    sinopsis: 'Sinopsis corta y coherente con la imagen elegida.',
+    nombre: 'Festival de música',
+    categoria: 'Música',
+    fecha: 'Viernes 18:30',
+    lugar: 'Parque central',
+    imagen: 'assets/img/evento_1.jpg',
+    descripcion: 'Descripción corta del evento.',
   ),
-  Pelicula(
+  Evento(
     id: 2,
-    titulo: 'Título de la película 2',
-    genero: 'Drama',
-    anio: 2019,
-    calificacion: 8.5,
-    imagen: 'assets/img/pelicula_2.jpg',
-    sinopsis: 'Sinopsis corta y coherente con la imagen elegida.',
+    nombre: 'Exposición de arte',
+    categoria: 'Arte',
+    fecha: 'Sábado 11:00',
+    lugar: 'Museo local',
+    imagen: 'assets/img/evento_2.jpg',
+    descripcion: 'Descripción corta del evento.',
   ),
-  // ... hasta completar mínimo 6 películas, cada una con un id distinto
+  // ... hasta completar mínimo 6 eventos, cada uno con un id distinto
 ];
 ```
 
@@ -504,7 +528,7 @@ Registra el primer commit:
 ```bash
 git init
 git add .
-git commit -m "chore: agregar recursos, fuentes, modelo y datos de peliculas"
+git commit -m "chore: agregar recursos, fuentes, modelo y datos de eventos"
 ```
 
 ---
@@ -552,7 +576,7 @@ class HomeScreen extends StatelessWidget {
 
 * Cambia `Row` por `Column` y observa cómo cambia el eje principal. Ajusta `mainAxisAlignment` y `crossAxisAlignment`.
 * Agrega `width: 300` al `Container` y prueba `mainAxisAlignment: MainAxisAlignment.spaceBetween` en el `Row` (quita antes `mainAxisSize: MainAxisSize.min`).
-* Reemplaza el `Icon` por `Image.asset('assets/img/pelicula_1.jpg', width: 60)` y prueba los valores de `fit`: `BoxFit.cover`, `contain` y `fill`.
+* Reemplaza el `Icon` por `Image.asset('assets/img/evento_1.jpg', width: 60)` y prueba los valores de `fit`: `BoxFit.cover`, `contain` y `fill`.
 * Envuelve el `Container` dentro de un `Stack` junto a otro `Container` de otro color y observa el orden de las capas.
 * Escribe un texto más largo que la pantalla y observa la franja amarilla y negra de desbordamiento (`overflow`).
 
@@ -564,8 +588,8 @@ Reemplaza `lib/screens/home_screen.dart` por la versión completa. Léela de arr
 
 ```dart
 import 'package:flutter/material.dart';
-import '../data/peliculas.dart';
-import '../models/pelicula.dart';
+import '../data/eventos.dart';
+import '../models/evento.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -623,7 +647,7 @@ class HomeScreen extends StatelessWidget {
             Image.asset('assets/img/logo.png', height: 32),
             const SizedBox(width: 10),
             const Text(
-              'CineMóvil',
+              'Cartelera Cultural',
               style: TextStyle(
                 fontFamily: 'Poppins',
                 fontWeight: FontWeight.w700,
@@ -641,11 +665,11 @@ class HomeScreen extends StatelessWidget {
             children: [
               const Text('Destacada', style: _estiloSeccion),
               const SizedBox(height: 12),
-              _construirDestacada(peliculas.first),
+              _construirDestacado(eventos.first),
               const SizedBox(height: 24),
               const Text('Populares', style: _estiloSeccion),
               const SizedBox(height: 12),
-              for (final pelicula in peliculas) _construirTarjeta(pelicula),
+              for (final evento in eventos) _construirTarjeta(evento),
             ],
           ),
         ),
@@ -653,14 +677,14 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Película destacada: imagen + degradado + texto, superpuestos con Stack
-  Widget _construirDestacada(Pelicula pelicula) {
+  // Evento destacado: imagen + degradado + texto, superpuestos con Stack
+  Widget _construirDestacado(Evento evento) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(16),
       child: Stack(
         children: [
           Image.asset(
-            pelicula.imagen,
+            evento.imagen,
             width: double.infinity,
             height: 240,
             fit: BoxFit.cover,
@@ -693,17 +717,17 @@ class HomeScreen extends StatelessWidget {
                     color: _acento,
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  child: Text(pelicula.genero, style: _estiloEtiqueta),
+                  child: Text(evento.categoria, style: _estiloEtiqueta),
                 ),
                 const SizedBox(height: 8),
-                Text(pelicula.titulo, style: _estiloTituloDestacada),
+                Text(evento.nombre, style: _estiloTituloDestacada),
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    const Icon(Icons.star, color: Colors.amber, size: 18),
+                    const Icon(Icons.location_on, color: Colors.amber, size: 18),
                     const SizedBox(width: 4),
                     Text(
-                      '${pelicula.calificacion} · ${pelicula.anio}',
+                      '${evento.fecha} · ${evento.lugar}',
                       style: _estiloCuerpo,
                     ),
                   ],
@@ -716,8 +740,8 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Tarjeta de película: Container con un Row (imagen + textos)
-  Widget _construirTarjeta(Pelicula pelicula) {
+  // Tarjeta de evento: Container con un Row (imagen + textos)
+  Widget _construirTarjeta(Evento evento) {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(12),
@@ -732,7 +756,7 @@ class HomeScreen extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: Image.asset(
-              pelicula.imagen,
+              evento.imagen,
               width: 80,
               height: 110,
               fit: BoxFit.cover,
@@ -743,23 +767,25 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(pelicula.titulo, style: _estiloTituloTarjeta),
+                Text(evento.nombre, style: _estiloTituloTarjeta),
                 const SizedBox(height: 2),
                 Text(
-                  '${pelicula.genero} · ${pelicula.anio}',
+                  '${evento.categoria} · ${evento.fecha}',
                   style: _estiloMeta,
                 ),
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    const Icon(Icons.star, color: Colors.amber, size: 16),
+                    const Icon(Icons.location_on, color: Colors.amber, size: 16),
                     const SizedBox(width: 4),
-                    Text('${pelicula.calificacion}', style: _estiloMeta),
+                    Expanded(
+                      child: Text(evento.lugar, style: _estiloMeta),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  pelicula.sinopsis,
+                  evento.descripcion,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: _estiloCuerpo,
@@ -776,7 +802,7 @@ class HomeScreen extends StatelessWidget {
 
 **Puntos para observar:**
 
-* `for (final pelicula in peliculas) _construirTarjeta(pelicula)` es un **`for` dentro de una lista de widgets**: genera una tarjeta por cada película. Es el `for` de la Clase 01 aplicado a la interfaz. En la Clase 10 se reemplaza por `ListView.builder`.
+* `for (final evento in eventos) _construirTarjeta(evento)` es un **`for` dentro de una lista de widgets**: genera una tarjeta por cada evento. Es el `for` de la Clase 01 aplicado a la interfaz. En la Clase 10 se reemplaza por `ListView.builder`.
 * `Expanded` hace que la columna de textos use **solo el ancho sobrante** de la fila; sin él, un texto largo desborda.
 * `Column(mainAxisSize: MainAxisSize.min)` dentro de `Positioned` evita que la columna ocupe todo el alto del `Stack` y deje el texto arriba.
 * `ClipRRect` recorta la imagen con esquinas redondeadas. `Container` no recorta a sus hijos por sí solo.
@@ -833,7 +859,7 @@ Abre `android/app/src/main/AndroidManifest.xml` y modifica el atributo `android:
 
 ```xml
 <application
-    android:label="CineMóvil"
+    android:label="Cartelera Cultural"
     android:name="${applicationName}"
     android:icon="@mipmap/ic_launcher">
 ```
@@ -862,16 +888,25 @@ git commit -m "feat: agregar icono propio y nombre de la app"
 Reemplaza el `README.md` del proyecto por una versión propia con este contenido mínimo:
 
 ```markdown
-# CineMóvil - Pantalla de inicio (Clase 02)
+# Cartelera Cultural - Pantalla de inicio (Clase 02)
 
-Pantalla de inicio de un catálogo de películas con datos estáticos, hecha con Flutter.
+Pantalla de inicio de una cartelera cultural construida desde un wireframe en Figma.
 
 ### Capturas
+![Wireframe](docs/wireframe.png)
 ![Pantalla de inicio](docs/inicio.png)
 ![Ícono de la app](docs/icono-app.png)
 
 ### Árbol de widgets
 (pega aquí el árbol de tu pantalla, como en la guía de la clase)
+
+### Correspondencia wireframe–widgets
+Explica qué bloque del wireframe corresponde a `Column`, `Row`, `Stack`, `Container`, `Text`, `Image` e `Icon`.
+
+### Decisiones de composición
+- **Proximidad:** agrupa...
+- **Semejanza:** mantiene...
+- **Continuidad:** organiza...
 
 ### Tipografías
 - **Títulos: [nombre de la fuente].** Por qué la elegí (personalidad, relación con la temática).
@@ -896,7 +931,7 @@ git push -u origin main
 Estructura final esperada:
 
 ```text
-clase02_flutter/
+cartelera_eventos/
 ├── android/ ios/ ...            # generados por Flutter (con tu ícono)
 ├── assets/
 │   ├── fonts/
@@ -906,8 +941,8 @@ clase02_flutter/
 │   ├── inicio.png
 │   └── icono-app.png
 ├── lib/
-│   ├── data/peliculas.dart
-│   ├── models/pelicula.dart
+│   ├── data/eventos.dart
+│   ├── models/evento.dart
 │   ├── screens/home_screen.dart
 │   └── main.dart
 ├── .gitignore
@@ -921,11 +956,11 @@ clase02_flutter/
 
 ### Ejemplo de referencia (identidad de la app)
 
-* **Nombre:** *CineMóvil*
-* **Logo:** una claqueta o un triángulo de reproducción simplificado, en celeste (`#38BDF8`) sobre azul noche (`#0F172A`).
-* **Ícono adaptable:** fondo color azul noche, logo centrado en la capa frontal.
+* **Nombre:** *Cartelera Cultural*
+* **Logo:** una combinación de escenario y estrellas, simplificada en celeste (`#38BDF8`) sobre azul noche (`#0F172A`).
+* **Ícono adaptable:** fondo azul noche, logo centrado en la capa frontal.
 * **Tipografías:** Poppins (títulos) y Lato (texto de lectura).
-* **Pantalla:** una película destacada con degradado y etiqueta de género, seguida de una lista de tarjetas con póster, título, género, año, calificación y sinopsis.
+* **Pantalla:** un evento destacado con imagen y categoría, seguido de una lista de tarjetas con fecha, lugar, descripción y una estructura visual repetible.
 
 ### Otras alternativas técnicas
 
@@ -939,7 +974,7 @@ clase02_flutter/
 
 ### Retos opcionales
 
-1. **Calificación sobre el póster:** coloca la calificación en una esquina de la imagen de la tarjeta usando un `Stack` y un `Positioned`.
+1. **Categoría sobre la imagen:** coloca la categoría en una esquina de la imagen usando un `Stack` y un `Positioned`.
 2. **Sombras:** agrega `boxShadow` a la `BoxDecoration` de las tarjetas.
 3. **Íconos de acción:** agrega a la `AppBar` el parámetro `actions` con un `Icon(Icons.search)` (aún sin funcionalidad).
 4. **Prueba de accesibilidad:** en los ajustes del teléfono aumenta el tamaño de la letra y comprueba que la pantalla no muestra desbordamientos.
@@ -951,8 +986,13 @@ clase02_flutter/
 
 ### Checklist antes de entregar
 
+- [ ] Wireframe móvil creado en Figma y guardado o enlazado.
+- [ ] Wireframe aplica jerarquía visual y los principios de proximidad, semejanza y continuidad.
+- [ ] README relaciona bloques del wireframe con widgets y explica cambios realizados al implementar.
+- [ ] `Evento` y mínimo 6 eventos están separados de la construcción visual.
+- [ ] Captura `docs/wireframe.png` o enlace Figma y capturas `docs/inicio.png` e `docs/icono-app.png`.
 - [ ] La pantalla usa `Text`, `Container`, `Row`, `Column`, `Stack`, `Image` e `Icon`.
-- [ ] Existen `lib/models/pelicula.dart` y `lib/data/peliculas.dart` con mínimo 6 películas.
+- [ ] Existen `lib/models/evento.dart` y `lib/data/eventos.dart` con mínimo 6 eventos.
 - [ ] No hay franjas amarillas de desbordamiento ni advertencias en la consola.
 - [ ] Las imágenes cargan, están proporcionadas y no pesan demasiado.
 - [ ] Dos familias de fuentes en `assets/fonts/`, declaradas en `pubspec.yaml` y visibles en pantalla.
@@ -967,15 +1007,15 @@ clase02_flutter/
 * **`A RenderFlex overflowed by N pixels on the right` (franja amarilla y negra):** el contenido de un `Row` o `Column` es más grande que el espacio. Envuelve el hijo largo en `Expanded`, limita el texto con `maxLines` y `overflow: TextOverflow.ellipsis`, o permite desplazar con `SingleChildScrollView`.
 * **`Incorrect use of ParentDataWidget`:** `Positioned` solo funciona como hijo directo de un `Stack`, y `Expanded` solo dentro de un `Row` o `Column`.
 * **`Cannot provide both a color and a decoration to the Container`:** si usas `decoration`, el color va dentro de `BoxDecoration(color: ...)`, no como parámetro aparte.
-* **`Not a constant expression` o `Invalid constant value`:** usaste `const` con un dato que se conoce al ejecutar (por ejemplo, `const Text(pelicula.titulo)`). Quita el `const` de ese widget.
+* **`Not a constant expression` o `Invalid constant value`:** usaste `const` con un dato que se conoce al ejecutar (por ejemplo, `const Text(evento.nombre)`). Quita el `const` de ese widget.
 * **El texto del `Stack` queda arriba y no abajo:** falta `mainAxisSize: MainAxisSize.min` en la `Column` que está dentro del `Positioned`.
 * **Vertical viewport was given unbounded height:** colocaste un `ListView` o similar dentro de una `Column` sin límite de altura. En esta clase no hace falta `ListView`: usa `SingleChildScrollView` + `Column`.
 * **La imagen se ve estirada o deformada:** agrega `fit: BoxFit.cover` y define `width` y `height`.
-* **`Bad state: No element`:** usaste `peliculas.first` con una lista vacía. Verifica que `peliculas.dart` tenga datos.
+* **`Bad state: No element`:** usaste `eventos.first` con una lista vacía. Verifica que `eventos.dart` tenga datos.
 
 ### Errores frecuentes: recursos, fuentes e ícono
 
-* **`Unable to load asset: "assets/img/pelicula_1.jpg"`:** la ruta no coincide (mayúsculas, extensión o carpeta), la carpeta no está declarada en `pubspec.yaml`, o no se ejecutó `flutter pub get`. Tras cambiar `pubspec.yaml` haz *hot restart* o vuelve a ejecutar la app.
+* **`Unable to load asset: "assets/img/evento_1.jpg"`:** la ruta no coincide (mayúsculas, extensión o carpeta), la carpeta no está declarada en `pubspec.yaml`, o no se ejecutó `flutter pub get`. Tras cambiar `pubspec.yaml` haz *hot restart* o vuelve a ejecutar la app.
 * **`Error on line X, column Y: Mapping values are not allowed here` en `pubspec.yaml`:** error de indentación. YAML usa **espacios** (no tabuladores) y cada nivel debe estar bien alineado.
 * **La fuente no se aplica y no aparece ningún error:** Flutter usa la fuente por defecto en silencio. Verifica que el nombre de `family:` en `pubspec.yaml` sea **idéntico** a `fontFamily:` en el código, que las rutas de los `.ttf` existan y que hayas reiniciado la app.
 * **Aparecen cuadros vacíos en lugar de tildes o `ñ`:** la fuente no incluye esos caracteres. Elige una con soporte para el alfabeto latino extendido (las de la tabla de la clase lo tienen).

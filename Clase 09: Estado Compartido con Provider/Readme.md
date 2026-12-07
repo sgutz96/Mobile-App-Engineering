@@ -19,7 +19,7 @@ En esta clase el estado que necesitan varias pantallas se centraliza con `Provid
 
 ## Objetivo
 
-Superar la frontera arquitectónica de la Clase 08: el favorito marcado en la lista **no se reflejaba** en la pantalla de detalle ni en los resultados de búsqueda porque el estado vivía encapsulado dentro de un único widget. En esta sesión trasladamos los favoritos y los votos a una **única fuente de verdad** (`ChangeNotifier`) accesible desde cualquier ruta de la aplicación mediante `Provider`.
+Superar la frontera arquitectónica de la Clase 08: los datos de jugadores, turnos y puntuación no pueden vivir únicamente dentro de una pantalla si varias rutas necesitan leerlos o modificarlos. En esta sesión se trasladan a una **única fuente de verdad** (`ChangeNotifier`) accesible mediante `Provider`.
 
 Se trabajan `ChangeNotifier`, `notifyListeners`, `ChangeNotifierProvider`, `MultiProvider`, `Consumer`, `context.watch`, `context.read` y `context.select`, estableciendo criterios claros de **Clean Code** (separar el estado de dominio de la interfaz y encapsular colecciones mutables), **UX/UI** (coherencia total entre lista, detalle, búsqueda y pantalla de favoritas) y **Evaluación de app** (medición de reconstrucciones innecesarias y pruebas unitarias sobre proveedores).
 
@@ -43,13 +43,13 @@ Crea desde cero un proyecto llamado `panel_equipo`. El estado de tareas o puntos
 
 ### Requisitos obligatorios del entregable
 
-1. **Proveedores desacoplados (`lib/providers/`):** Implementar `FavoritosProvider` (`lib/providers/favoritos_provider.dart`) y `VotosProvider` (`lib/providers/votos_provider.dart`) extendiendo `ChangeNotifier`, sin importar `package:flutter/material.dart`, encapsulando sus colecciones privadas y llamando a `notifyListeners()` **únicamente cuando el estado cambie realmente**.
-2. **Inyección en la raíz del árbol:** Registrar ambos proveedores mediante `MultiProvider` **por encima de `MaterialApp`** en `lib/main.dart`, garantizando cobertura sobre todas las rutas del `Navigator`.
-3. **Coherencia entre pantallas (UX/UI):** Sincronizar el mismo favorito y los mismos votos en **4 pantallas**: inicio (`HomeScreen`), detalle (`DetalleScreen`), resultados de búsqueda (`ResultadosScreen`) y la nueva pantalla dedicada (`FavoritosScreen`). La barra superior del inicio debe mostrar un **`Badge`** actualizado con el total de favoritas.
-4. **Uso preciso y medido del contexto:** Emplear `context.watch` solo dentro de `build`, `context.read` en acciones (`onPressed`), y al menos **un `context.select` o `Consumer`** justificado por escrito tras medir reconstrucciones con `debugPrintRebuildDirtyWidgets`.
-5. **Componentes reutilizables (Clean Code):** Extraer `BotonFavorito` y `ControlVotos` en `lib/widgets/` y centralizar `abrirDetalle` en `lib/utils/navegacion.dart`, eliminando la duplicación de código de la Clase 08.
-6. **Pantalla de favoritas con recuperación:** Implementar `FavoritosScreen` con un **estado vacío accionable** y un botón *"Quitar todas"* reversible mediante `SnackBarAction(label: 'Deshacer', ...)`.
-7. **Git, evaluación y evidencias:** Mínimo **3 commits semánticos**, repositorio limpio (sin `build/` ni `.dart_tool/`, `flutter analyze` sin errores), capturas en `docs/` (`favorito-inicio.png`, `favorito-detalle.png` y `pantalla-favoritas.png`), y en el `README.md` del proyecto: el **diagrama de proveedores y suscriptores**, la **tabla de decisiones** (estado compartido vs. local), la **justificación de `watch`/`read`/`select`** y los **límites vigentes** (persistencia en Clase 13).
+1. **Proveedores desacoplados (`lib/providers/`):** Implementar `EquipoProvider` y `TurnoProvider` o una separación equivalente, extendiendo `ChangeNotifier`, sin importar widgets y llamando a `notifyListeners()` solo ante cambios reales.
+2. **Inyección en la raíz:** Registrar los proveedores con `MultiProvider` por encima de `MaterialApp` y conservar cobertura sobre todas las rutas.
+3. **Coherencia entre pantallas:** Sincronizar jugadores, turno actual y puntuación en al menos tres pantallas: configuración, ronda activa y resumen.
+4. **Estado local y compartido:** Mantener filtros o selección visual como estado local; documentar por qué jugadores, turnos y puntuaciones viven en providers.
+5. **Uso preciso del contexto:** Usar `context.watch` dentro de `build`, `context.read` en acciones y al menos `context.select` o `Consumer` para acotar reconstrucciones.
+6. **Gamificación verificable:** Definir al menos dos reglas medibles, como puntos y racha o progreso por ronda, y mostrar el efecto de una acción.
+7. **Git y evidencias:** Mínimo 3 commits semánticos, capturas de las tres pantallas y documentación del diagrama de providers, decisiones y reconstrucciones.
 
 > **Alcance de la sesión:** El cambio de vista (`detallada`/`compacta`) y el filtro temporal *"Favoritas"* **permanecen como estado local** en `HomeScreen`, ya que solo afectan la presentación de esa pantalla. La persistencia en almacenamiento local corresponde a la **Clase 13**.
 
@@ -65,15 +65,48 @@ El estado compartido evita que la misma acción tenga resultados distintos segú
 - **Responsabilidad clara:** decide qué estado debe persistir entre pantallas y qué estado es temporal de una sola vista.
 - **Evaluación:** prueba el flujo entre rutas y comunica estados vacíos, actualizaciones y fallos de forma comprensible.
 
+### Gamificación
+
+En un juego o actividad por equipos, el estado compartido representa reglas visibles:
+
+- **turnos:** indican quién actúa y en qué momento;
+- **puntos y rachas:** hacen explícitos el progreso y el esfuerzo;
+- **progreso:** explica qué falta para completar una ronda o alcanzar una meta;
+- **feedback inmediato:** confirma una acción sin relegar el resultado a una pantalla invisible;
+- **recuperación:** permite deshacer o pasar sin confundir el turno o penalizar de forma ambigua.
+
+El estado compartido no debe decorar con insignias: cada elemento debe corresponder a una regla, una acción y una consecuencia comprensible.
+
+### Gamificación en e-learning
+
+En e-learning, los mismos principios pueden representar aprendizaje:
+
+- puntos o estrellas por completar ejercicios;
+- progreso de módulos o unidades;
+- rachas de práctica;
+- insignias obtenidas tras cumplir criterios definidos;
+- niveles que desbloquean contenido solo cuando la condición es verificable.
+
+La gamificación debe apoyar comprensión y motivación. Evita puntuaciones arbitrarias, presión excesiva, datos sociales sensibles y mecánicas que castigan el error. Ofrece siempre una vía para revisar, continuar o recuperarse.
+
+### Estado local frente a estado compartido
+
+| Estado | Dónde vive | Ejemplo |
+|---|---|---|
+| **Local** | Dentro de una pantalla o widget | Filtro temporal, texto de búsqueda, vista compacta o carta mostrada |
+| **Compartido** | En `ChangeNotifier`/`Provider` | Jugadores, turno actual, puntuación, progreso y selección consultada desde varias rutas |
+
+Usa estado local cuando el dato solo afecta una vista. Usa estado compartido cuando varias pantallas necesitan leer o modificar la misma información. La persistencia es una decisión posterior: compartir en memoria no significa guardar en SQLite.
+
 ## Rúbrica de evaluación
 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| **1. Proveedores y Clean Code** | Dos `ChangeNotifier` puros (sin `material.dart`), API expresiva, encapsulan colecciones privadas y notifican solo ante cambios reales. | Funcionan, pero notifican siempre sin verificar cambios o exponen el `Set`/`Map` mutable. | Un único proveedor monolítico con lógica mezclada con widgets o `BuildContext`. | No implementa `Provider`. | **/ 1.0** |
-| **2. Arquitectura e integración** | `MultiProvider` ubicado sobre `MaterialApp`; las 4 pantallas leen y mutan la misma fuente de verdad y el `Badge` responde al instante. | Sincroniza 2 o 3 pantallas, o ubica el proveedor debajo de `MaterialApp` rompiendo rutas hijas. | Persisten copias locales desincronizadas del estado en las pantallas. | La app lanza excepciones de `ProviderNotFound`. | **/ 1.0** |
+| **1. Proveedores y Clean Code** | Dos `ChangeNotifier` puros (sin widgets), API expresiva, encapsulan jugadores/puntuaciones y notifican solo ante cambios reales. | Funcionan, pero notifican siempre o exponen colecciones mutables. | Un proveedor monolítico mezcla reglas con `BuildContext` o widgets. | No implementa `Provider`. | **/ 1.0** |
+| **2. Arquitectura e integración** | `MultiProvider` sobre `MaterialApp`; configuración, ronda y resumen usan una fuente coherente para jugadores, turno y puntos. | Sincroniza solo dos pantallas o ubica el proveedor de forma incorrecta. | Persisten copias locales desincronizadas del estado. | La app lanza excepciones de `ProviderNotFound`. | **/ 1.0** |
 | **3. Rendimiento (`watch`, `read`, `select`)** | Uso estricto según contexto, reconstrucciones acotadas con `select`/`Consumer` y evidencia medida en el README. | Funciona, pero abusa de `watch` reconstruyendo listas completas o usa `watch` en callbacks. | Excepciones en ejecución por escucha fuera del árbol de widgets. | No justifica ni optimiza lecturas. | **/ 1.0** |
-| **4. UX/UI y componentes reutilizables** | `BotonFavorito`, `ControlVotos` y `abrirDetalle` reutilizados; coherencia visual total; `FavoritosScreen` con estado vacío y *"Deshacer"* en *"Quitar todas"*. | Falta extraer algún componente o *"Quitar todas"* no permite deshacer. | Código duplicado entre pantallas o estados visuales inconsistentes. | No implementa `FavoritosScreen`. | **/ 1.0** |
-| **5. Evaluación, Git y evidencias** | $\ge 3$ commits semánticos, 3 capturas, árbol de proveedores, tabla de decisiones, análisis de reconstrucción y límites documentados. | Commits genéricos o falta una evidencia documental/captura. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** |
+| **4. UX/UI, gamificación y componentes** | Turnos, puntos y progreso se muestran sin ambigüedad, con feedback y reglas medibles; los componentes reutilizables mantienen coherencia. | Falta una métrica, estado de recuperación o componente reutilizable. | Marcador desincronizado o reglas que el usuario no puede comprender. | No implementa una experiencia gamificada jugable. | **/ 1.0** |
+| **5. Evaluación, Git y evidencias** | $\ge 3$ commits, 3 capturas, diagrama de providers, tabla estado local/compartido y análisis de reconstrucción. | Commits genéricos o falta una evidencia documental/captura. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** |
 
 ---
 

@@ -29,7 +29,7 @@ Esta clase introduce la lógica pura como un laboratorio independiente de la int
 
 ### Ejercicio asignado: Motor lógico de un torneo
 
-Esta clase empieza desde cero con `flutter create torneo_logico` o `dart create torneo_logico`. Implementa participantes, fases, puntuaciones y cierres de ronda como lógica pura. Practica funciones, colecciones, modelos y `Future`; no implemente una interfaz ni continúe una app anterior.
+Esta clase empieza desde cero con `flutter create torneo_logico`. Implementa participantes, fases, puntuaciones y cierres de ronda como lógica pura y crea un formulario funcional para registrar o configurar una ronda. Practica funciones, colecciones, modelos, `Future` y estados de interfaz; no continúes una app anterior.
 
 > **Requisito técnico:** Flutter 3.35 o superior (Dart 3.x: se emplean `switch` como expresión y `enum` con campos).
 
@@ -37,18 +37,22 @@ Esta clase empieza desde cero con `flutter create torneo_logico` o `dart create 
 
 ## Tarea
 
-### De la Lista al Detalle
+### Registro y lógica de un torneo
 
-Crea desde cero un proyecto nuevo llamado `torneo_logico`. En esta sesión no se modifican pantallas ni se continúa una app anterior: el trabajo se concentra en la capa de dominio y datos (`lib/models/`, `lib/logica/`) y en ejercicios en `ejercicios_dart/`.
+Crea desde cero un proyecto nuevo llamado `torneo_logico`. El trabajo combina la capa de dominio y datos (`lib/models/`, `lib/logica/`) con un formulario que permite registrar participantes o configurar una ronda.
 
 ### Requisitos obligatorios del entregable
 
-1. **Modelo ampliado (`lib/models/pelicula.dart`):** Implementar al menos **un constructor con nombre** (por ejemplo, `Pelicula.estreno`), `Pelicula.fromMap`, `toMap` y `copyWith`, garantizando valores por defecto seguros ante datos incompletos.
-2. **Filtrado componible (`lib/logica/catalogo.dart`):** Definir al menos 3 criterios de búsqueda como **closures** (funciones que devuelven funciones) y una función combinadora (`todos`) que evalúe múltiples criterios simultáneamente sin alterar la lista original.
-3. **Ordenamiento inmutable y agregaciones:** Implementar ordenamiento ascendente y descendente por título, año y calificación **sobre una copia de la lista**, cálculo de promedio con `fold` (controlando listas vacías) y agrupación por género.
-4. **Carga asíncrona y flujo de datos (`lib/logica/carga.dart`):** Implementar una función `Future` con retardo simulado y **excepción personalizada** (`ErrorDeCarga`), además de un `Stream` (`async*` / `yield`) que emita elementos progresivamente.
-5. **Scripts de verificación (`ejercicios_dart/`):** Crear y ejecutar los 5 scripts con `dart run` sin errores, resolviendo cada sección **"Tu turno"**.
-6. **Control de versiones y documentación:** Registrar mínimo **3 commits semánticos**, excluir `build/` y `.dart_tool/`, guardar `docs/salida-dart.png` con la ejecución de los scripts 03 y 04, e incluir en el `README.md` del proyecto una tabla con la **firma y responsabilidad** de cada función creada.
+1. **Modelo ampliado (`lib/models/participante.dart`):** Implementar constructor con nombre, `fromMap`, `toMap` y `copyWith`, garantizando valores por defecto seguros ante datos incompletos.
+2. **Filtrado componible (`lib/logica/torneo.dart`):** Definir al menos 3 criterios como closures y una función combinadora que evalúe múltiples criterios sin alterar la lista original.
+3. **Ordenamiento inmutable y agregaciones:** Ordenar participantes por nombre y puntuación sobre una copia, calcular promedios con `fold` y controlar listas vacías.
+4. **Carga asíncrona y flujo de datos (`lib/logica/carga.dart`):** Implementar `Future` con retardo y excepción propia, además de un `Stream` opcional para cambios progresivos.
+5. **Formulario funcional:** Crear un `Form` con mínimo 4 campos: nombre, categoría o fase, puntuación y participantes/equipos. Liberar los controladores en `dispose()`.
+6. **UX Writing y prevención de errores:** Usar etiquetas persistentes, instrucciones breves, mensajes accionables y límites válidos; no depender solo del marcador de posición.
+7. **Estados completos:** Diferenciar inicial, escribiendo, validando, éxito, error de validación y estado vacío o sin participantes.
+8. **Validación y evaluación UX:** Implementar al menos 3 validadores, uno cruzado, probar el formulario con al menos una persona y documentar una mejora aplicada.
+9. **Scripts de verificación (`ejercicios_dart/`):** Crear y ejecutar los 5 scripts con `dart run`, resolviendo cada sección "Tu turno".
+10. **Control de versiones y documentación:** Registrar mínimo 3 commits semánticos, excluir `build/` y `.dart_tool/`, guardar capturas en `docs/` y documentar funciones y decisiones UX.
 
 > **Alcance de la sesión:** En esta clase se construye y valida la lógica pura en Dart. La reactividad en pantalla con `setState` corresponde a la **Clase 08**, y el consumo asíncrono en widgets con `FutureBuilder` / `StreamBuilder` a la **Clase 12**.
 
@@ -62,6 +66,10 @@ Aunque esta clase se concentra en la lógica y los datos, su diseño impacta la 
 - **Feedback de carga:** las operaciones asíncronas deben distinguir carga, éxito y error para que la espera no parezca una interfaz bloqueada.
 - **Resiliencia:** ante datos incompletos o fallos de carga, comunica el problema de forma comprensible y conserva opciones para reintentar.
 - **Coherencia:** los modelos y las funciones de dominio deben representar claramente la información que las pantallas presentan al usuario.
+- **UX Writing:** los mensajes deben explicar qué ocurrió y cómo corregirlo. Ejemplo: "La puntuación máxima es 100. Ingresa un número entre 0 y 100".
+- **Prevención de errores:** limita opciones imposibles con menús, rangos y validación cruzada antes del envío.
+- **Etiquetas accesibles:** conserva etiquetas visibles y asociadas al campo; no uses el marcador de posición como reemplazo.
+- **Estados completos:** el usuario debe reconocer si el formulario está inicial, incompleto, validando, guardado o fallido.
 
 ## Rúbrica de evaluación
 
@@ -71,7 +79,7 @@ Aunque esta clase se concentra en la lógica y los datos, su diseño impacta la 
 | **2. Filtrado (Clean Code)** | Implementa $\ge 3$ criterios como closures, los combina con `every` y mantiene intacta la colección original. | Usa condicionales `if` repetitivos sin closures o implementa menos de 3 criterios. | Muta la lista original al filtrar o mezcla lógica con UI. | No implementa filtros. | **/ 1.0** |
 | **3. Orden y cálculos** | Ordena en ambos sentidos sobre una copia, usa `fold` controlando listas vacías y agrupa correctamente por género. | Ordena la lista original o lanza excepción con listas vacías. | Solo ordena en un sentido o presenta errores de cálculo. | No implementa orden ni cálculos. | **/ 1.0** |
 | **4. Asincronía (`Future` / `Stream`)** | `Future` con retardo y excepción propia capturada con `try/catch/finally`; `Stream` consumido con `await for` y uso correcto de `await`. | Implementa `Future`, pero omite manejo de errores o el `Stream`. | Usa `then` sin sincronizar o imprime resultados antes de completarse el `Future`. | No hay simulación asíncrona. | **/ 1.0** |
-| **5. Git, análisis y evidencias** | Repositorio limpio (`flutter analyze` sin errores), $\ge 3$ commits semánticos, captura en `docs/` y tabla de firmas en `README.md`. | Commits poco descriptivos o falta una evidencia documental. | Subida manual sin historial Git, incluye `build/` o repositorio privado. | No entrega repositorio. | **/ 1.0** |
+| **5. UX, formulario y evidencias** | Formulario completo con estados inicial, válido, error y éxito; UX Writing accionable, etiquetas accesibles y prueba breve documentada. | El formulario funciona, pero falta un estado, una etiqueta o la evidencia de prueba. | Hay validaciones, pero mensajes confusos, estado vacío de error o controles difíciles de identificar. | No presenta formulario evaluable ni evidencias. | **/ 1.0** |
 
 ---
 
@@ -96,8 +104,9 @@ Aunque esta clase se concentra en la lógica y los datos, su diseño impacta la 
    - *Checkpoint en aula:* explicar con palabras propias por qué `main` retorna `Future<void>` al usar `await` y qué ocurre si una excepción asíncrona no se captura.
 5. **Bloque 5: Práctica guiada y sección "Tu turno" (25 min)**
    - Ejecución y extensión de los 5 scripts de prueba en `ejercicios_dart/`.
+   - Diseño breve del formulario y selección de estados inicial, validación, éxito y error.
 6. **Bloque 6: Análisis estático, Git y cierre (5 min)**
-   - Validación con `flutter analyze`, registro de commits semánticos y revisión del checklist.
+   - Validación con `flutter analyze`, prueba del formulario con una persona, registro de una mejora y revisión del checklist.
 
 ---
 
@@ -692,9 +701,9 @@ En una aplicación de catálogo como **CineMóvil**, esta arquitectura permite q
 
 ### Retos opcionales
 
-1. **Desempate determinista en `ordenar`:** Si dos películas tienen la misma calificación o año, desempata alfabéticamente por `titulo`.
-2. **Índice en tiempo constante ($O(1)$):** Implementa `Map<int, Pelicula> indexarPorId(List<Pelicula> lista)` para preparar búsquedas rápidas al navegar al detalle de una película.
-3. **Pruebas unitarias reales:** Crea `test/catalogo_test.dart` usando `package:flutter_test` y verifica filtros, inmutabilidad y excepciones con `flutter test`.
+1. **Desempate determinista en `ordenar`:** Si dos participantes tienen la misma puntuación, desempata alfabéticamente por nombre.
+2. **Índice en tiempo constante ($O(1)$):** Implementa `Map<int, Participante> indexarPorId(List<Participante> lista)` para preparar búsquedas rápidas.
+3. **Pruebas unitarias reales:** Crea `test/torneo_test.dart` usando `package:flutter_test` y verifica filtros, inmutabilidad y excepciones con `flutter test`.
 4. **Resiliencia ante fallos:** Implementa `cargarConReintentos` y pruébalo con una función que falle las dos primeras llamadas y responda en la tercera.
 
 ---
@@ -703,10 +712,14 @@ En una aplicación de catálogo como **CineMóvil**, esta arquitectura permite q
 
 ### Checklist antes de entregar
 
-- [ ] `Pelicula` implementa constructor con nombre, `fromMap`, `toMap` y `copyWith`.
+- [ ] `Participante` implementa constructor con nombre, `fromMap`, `toMap` y `copyWith`.
 - [ ] Existen al menos 3 criterios como closures y la función combinadora `todos`.
-- [ ] `ordenar` devuelve una copia sin mutar `peliculas`; `promedioCalificacion` y `mejorCalificada` manejan listas vacías.
-- [ ] `cargarPeliculas` incluye retardo y excepción propia; `emitirPeliculas` se consume con `await for`.
+- [ ] `ordenar` devuelve una copia sin mutar la lista; los cálculos manejan listas vacías.
+- [ ] `cargarParticipantes` incluye retardo y excepción propia; el flujo opcional se consume con `await for`.
+- [ ] El formulario tiene mínimo 4 campos, controladores con `dispose()` y al menos 3 validadores.
+- [ ] Mensajes de error explican el problema y cómo corregirlo; las etiquetas son visibles y accesibles.
+- [ ] Se muestran estados inicial, escribiendo, validación, éxito y error.
+- [ ] Una persona prueba el formulario y el README registra observación y ajuste aplicado.
 - [ ] Los 5 archivos de `ejercicios_dart/` ejecutan con `dart run` y resuelven la sección **"Tu turno"**.
 - [ ] `flutter analyze` finaliza sin errores ni advertencias críticas.
 - [ ] El repositorio contiene `docs/salida-dart.png`, la tabla de funciones en `README.md` y al menos 3 commits semánticos.
@@ -743,3 +756,5 @@ En una aplicación de catálogo como **CineMóvil**, esta arquitectura permite q
 - ¿Qué operación del catálogo conviene mantener como función pura y por qué?
 - ¿Cómo puede una interfaz comunicar una demora o fallo sin dejar al usuario sin orientación?
 - ¿Qué riesgos evitaste al copiar la lista antes de ordenarla o transformar los datos?
+
+**Entregable final:** un motor lógico de torneo desde cero con modelo, filtros, ordenamiento, asincronía y un formulario funcional evaluado desde UX.

@@ -31,25 +31,46 @@ Construye el tema desde un pequeño Design System: tokens de color y espaciado, 
 
 Esta clase empieza desde cero con `flutter create directorio_cafeterias`. Crea una paleta y tema propios para cafeterías o restaurantes locales, con modo claro y oscuro. No continúes la cartelera cultural.
 
+### Design System y Design Tokens
+
+Construye el resultado como un pequeño sistema visual, no como una colección de colores sueltos:
+
+- **Primitivos:** paletas base, tamaños tipográficos y unidades de espaciado.
+- **Semánticos:** `primary`, `onPrimary`, `surface`, `onSurface`, `success`, `warning`, `error` y sus variantes sobre claro y oscuro.
+- **Componentes:** AppBar, tarjeta, botón principal, campo de entrada y estados deshabilitados.
+- **Tipografía:** escala de display, título, cuerpo y etiqueta, con línea y peso definidos.
+- **Espaciado:** tokens `space4`, `space8`, `space16`, `space24` y `space32`.
+
+El sistema debe representarse en Figma y traducirse a `ThemeData`, `ColorScheme`, `TextTheme` y temas de componentes.
+
 > **Requisito de versión:** esta clase usa las clases `AppBarThemeData`, `CardThemeData` y `FilledButtonThemeData`, que exige **Flutter 3.35 o superior**. Verifica con `flutter --version` y, si hace falta, actualiza con `flutter upgrade`.
 
 ---
 
 ## Tarea
 
-### Tema Propio para el Catálogo de Películas
+### Tema propio para el directorio de cafeterías
 
 Crea desde cero un proyecto nuevo llamado `directorio_cafeterias`. Diseña **toda su apariencia desde un tema propio**, con versión clara y oscura. La paleta no se elige por gusto: se **justifica con teoría del color, contraste verificado y psicología del color**.
 
 ### Requisitos obligatorios del entregable
 
-1. **Tema propio en un archivo:** Crear `lib/theme/app_theme.dart` con `AppTheme.claro` y `AppTheme.oscuro`. Cada uno debe incluir un `ColorScheme` con la paleta propia, un `TextTheme` con las **dos familias** de la Clase 02 (títulos y lectura) y **mínimo 3 temas de componente** (por ejemplo `AppBarThemeData`, `CardThemeData` y `FilledButtonThemeData`).
-2. **Aplicación global:** `MaterialApp` debe usar `theme`, `darkTheme` y `themeMode`. En la pantalla de inicio **no puede quedar ningún `Color(0x...)` ni `fontFamily` escrito a mano**: todo se lee con `Theme.of(context)`. La única excepción es el texto superpuesto sobre una imagen (por ejemplo, `Colors.white` sobre el degradado).
-3. **Modo claro y oscuro:** Ambos modos deben verse bien (texto, íconos, tarjetas y logo) y cambiar según la configuración del dispositivo. Adjuntar dos capturas en `docs/`: `modo-claro.png` y `modo-oscuro.png`.
-4. **Paleta documentada y justificada:** En el `README.md` del proyecto incluir: la paleta por roles (con códigos hexadecimales), una tabla con **mínimo 4 pares de color** (texto/fondo) con su **relación de contraste verificada con una herramienta**, **tres adjetivos** que describan la marca con la **justificación psicológica** de los colores elegidos, y cómo se **guía la vista** (un único botón de acción principal en el color de acento).
-5. **Git y evidencias:** Repositorio público con **mínimo 3 commits descriptivos** hechos desde terminal, sin `build/` ni `.dart_tool/`.
+1. **Sistema visual en Figma:** Crear una página con tokens de color, escalas tipográficas y espaciado, estados de componentes y una vista clara/oscura.
+2. **Paleta semántica:** Definir roles visuales y utilizar `success`, `warning` y `error` para comunicar estados con texto e icono además del color.
+3. **Tipografía y espaciado:** Documentar al menos cinco niveles tipográficos y una escala de espaciado coherente; aplicarlos mediante el tema.
+4. **Accesibilidad WCAG:** Verificar contraste texto/fondo (4.5:1 para texto normal y 3:1 para texto grande) y áreas táctiles; documentar al menos 4 pares reales.
+5. **Modo claro y oscuro:** Implementar `theme`, `darkTheme` y `ThemeMode.system`, sin valores manuales de color o fuente fuera de casos justificados sobre imágenes.
+6. **Contraste en estados:** Comprobar botón, tarjeta, campo, seleccionados, deshabilitados y texto secundario en ambos modos.
+
+7. **Tema propio en un archivo:** Crear `lib/theme/app_theme.dart` con `AppTheme.claro` y `AppTheme.oscuro`. Cada uno debe incluir un `ColorScheme` con la paleta propia, un `TextTheme` con las familias locales y mínimo 3 temas de componente.
+8. **Aplicación global:** `MaterialApp` debe usar `theme`, `darkTheme` y `themeMode`. La pantalla no debe contener colores ni fuentes manuales salvo texto sobre una imagen.
+9. **Modo claro y oscuro:** Ambos modos deben verse bien y cambiar según la configuración del dispositivo. Adjuntar `modo-claro.png` y `modo-oscuro.png`.
+10. **Paleta documentada:** Incluir roles semánticos, contrastes verificados, tres adjetivos de marca y el foco visual de las acciones principales.
+11. **Git y evidencias:** Repositorio público con mínimo 3 commits descriptivos, sin `build/` ni `.dart_tool/`.
 
 > **Alcance:** el modo claro/oscuro sigue la configuración del sistema (`ThemeMode.system`). Un botón que cambie el tema dentro de la app requiere estado y se trabaja más adelante (Clases 08 y 09). El botón "Ver ahora" de la película destacada aún no hace nada: la navegación llega en la Clase 05.
+
+**Entregable final:** un directorio de cafeterías desde cero con un pequeño sistema visual reproducido en Figma y Flutter, paleta semántica, tipografía, espaciado, contraste comprobado y modos claro/oscuro funcionando.
 
 ---
 

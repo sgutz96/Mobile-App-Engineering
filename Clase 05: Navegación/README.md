@@ -34,6 +34,18 @@ Al finalizar, al tocar una película del catálogo se abre su **detalle**, y des
 
 Esta clase empieza desde cero con `flutter create guia_turistica`. Implementa inicio, detalle y un destino adicional; usa objetos turísticos reales o ficticios documentados. No continúes el catálogo de cursos.
 
+### Arquitectura de información y flujo
+
+Antes de escribir rutas, diseña:
+
+- el objetivo principal del usuario;
+- navegación principal (inicio, exploración y detalle);
+- navegación secundaria (acerca de, ayuda o filtros);
+- profundidad de pantallas y regreso;
+- estados de ruta válida, ruta desconocida y datos ausentes.
+
+El User Flow y el diagrama de navegación deben existir en Figma o como archivo/documento antes de implementar `Navigator`.
+
 > **Requisito de versión:** Flutter 3.35 o superior.
 
 ---
@@ -46,14 +58,23 @@ Crea desde cero un proyecto llamado `guia_turistica`. Implementa inicio, detalle
 
 ### Requisitos obligatorios del entregable
 
-1. **Pantallas separadas:** Mínimo **3 pantallas** en `lib/screens/`: inicio, detalle y una adicional (por ejemplo, "Acerca de").
-2. **Rutas con nombre:** Declararlas en `routes` de `MaterialApp`, con el nombre de cada ruta como constante en su pantalla.
-3. **Paso de datos:** Tocar cualquier tarjeta o el botón "Ver ahora" abre el detalle de **esa** película. Si el dato no llega, se muestra una pantalla de error en lugar de fallar.
-4. **Regreso con respuesta:** El detalle tiene un botón principal que vuelve al inicio y devuelve un mensaje, que se muestra en un `SnackBar`.
-5. **Detalle adaptable y con tema:** Usa la rejilla de la Clase 04 y `Theme.of(context)`; sin desbordamientos en teléfono ni tableta.
+1. **User Flow en Figma:** Dibujar el recorrido desde inicio hasta detalle, retorno y al menos un destino secundario.
+2. **Arquitectura de información:** Diferenciar navegación principal y secundaria y justificar la profundidad de la estructura.
+3. **Navegación base:** Mantener `Navigator`, `routes` o `MaterialPageRoute` y paso de parámetros tipado y validado.
+4. **Estados de navegación:** Manejar dato correcto, dato inválido o ausente y ruta desconocida.
+5. **Retorno y continuidad:** Recuperar información al volver y evitar duplicar pantallas en la pila.
+6. **Ampliación opcional:** `go_router` puede usarse como alternativa documentada, pero no sustituye la comprensión de rutas y retorno.
+
+7. **Pantallas separadas:** Mínimo 3 pantallas: inicio, detalle y una adicional.
+8. **Rutas con nombre:** Declarar `routes` en `MaterialApp` y constantes de ruta en cada pantalla.
+9. **Paso de datos:** Abrir el detalle del destino seleccionado y mostrar una pantalla segura si falta o es inválido el dato.
+10. **Regreso con respuesta:** Volver al inicio y devolver un mensaje visible mediante `SnackBar`.
+11. **Detalle adaptable:** Mantener tema y adaptación sin desbordamientos en teléfono ni tableta.
 6. **Git y evidencias:** Mínimo **3 commits descriptivos**, sin `build/` ni `.dart_tool/`. En `docs/`: `inicio.png`, `detalle.png` y `detalle-tableta.png`. En el `README.md` del proyecto, un diagrama de las rutas.
 
 > **Alcance:** el mensaje "Me interesa" no se guarda. El estado se trabaja en la Clase 08 y las animaciones de transición (`Hero`) en la Clase 15. `go_router` es **opcional** en esta entrega.
+
+**Entregable final:** una guía turística desde cero con arquitectura de información, User Flow en Figma y un flujo navegable implementado en Flutter, incluyendo retorno y estados seguros de parámetros.
 
 ---
 

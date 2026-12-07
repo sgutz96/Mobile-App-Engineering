@@ -31,6 +31,17 @@ Aplica un enfoque mobile-first y evalúa comportamiento, no solo dimensiones. De
 
 Esta clase empieza desde cero con `flutter create catalogo_cursos`. Construye una interfaz adaptable para cursos o talleres creativos usando 4, 8 y 12 columnas. No continúes el directorio de cafeterías.
 
+### Estrategia mobile-first
+
+Diseña primero el tamaño compacto y agrega comportamiento a medida que aumenta el ancho:
+
+1. Contenido y acciones imprescindibles primero.
+2. Una columna en teléfono compacto.
+3. Dos columnas en tamaño medio.
+4. Tres columnas o una composición destacada en tamaño expandido.
+
+En el README, documenta en qué tamaño cambia cada elemento y qué contenido se conserva en cada orientación.
+
 > **Requisito de versión:** Flutter 3.35 o superior, igual que en las clases anteriores.
 
 ---
@@ -43,13 +54,21 @@ Crea desde cero un proyecto llamado `catalogo_cursos`. Diseña la pantalla de in
 
 ### Requisitos obligatorios del entregable
 
-1. **Rejilla de columnas:** Crear `lib/layout/rejilla.dart` con tres clases de ventana: **compacta (4 columnas)**, **media (8)** y **expandida (12)**, cada una con su margen y su medianil (*gutter*). La pantalla calcula los anchos con la rejilla.
-2. **Espaciado en múltiplos:** Crear `lib/theme/espaciado.dart` con la escala (4, 8, 16, 24, 32). En la pantalla de inicio todo espacio, margen y relleno es **múltiplo de 4**.
-3. **Reorganización real:** Con `LayoutBuilder`, la lista de películas pasa de **1 tarjeta por fila** (compacta) a **2** (media) y **3** (expandida). En la expandida, la película destacada ocupa **8 columnas** y su ficha las **4** restantes. Usar además `Expanded`, `Flexible` y `MediaQuery` con sentido.
-4. **Sin desbordamientos:** No aparecen franjas amarillas en teléfono ni en tableta, en vertical ni en horizontal, tampoco con el texto del sistema aumentado.
-5. **Git y evidencias:** Repositorio público con **mínimo 3 commits descriptivos**, sin `build/` ni `.dart_tool/`. En `docs/`: `telefono-vertical.png`, `telefono-horizontal.png`, `tableta.png` y `rejilla.png` (con las columnas visibles). En el `README.md` del proyecto, la tabla de tu rejilla.
+1. **Pruebas mobile-first:** Probar teléfono vertical como punto de partida y añadir progresivamente teléfono horizontal, tableta y tamaño extendido.
+2. **Orientación:** Verificar que cursos destacados y acciones sigan disponibles al rotar y que el diseño no pierda el orden de lectura.
+3. **Texto dinámico:** Aumentar el tamaño de fuente del sistema y comprobar que no haya recortes, superposiciones ni controles inaccesibles.
+4. **Contenido extenso:** Usar títulos y descripciones largos en al menos dos tarjetas y comprobar truncamiento, ajuste de altura y desplazamiento.
+5. **Uso combinado:** Mantener `LayoutBuilder`, `MediaQuery`, `Flex`, `Expanded`, `Flexible` y `Wrap` con una justificación escrita para cada uso relevante.
+
+6. **Rejilla de columnas:** Crear `lib/layout/rejilla.dart` con ventanas compacta (4), media (8) y expandida (12), con margen y medianil.
+7. **Espaciado en múltiplos:** Crear `lib/theme/espaciado.dart` con 4, 8, 16, 24 y 32; todo margen y relleno debe ser múltiplo de 4.
+8. **Reorganización real:** Mostrar 1 tarjeta por fila en compacto, 2 en medio y 3 en expandido; usar además `Expanded`, `Flexible`, `Wrap` y `MediaQuery`.
+9. **Sin desbordamientos:** Verificar teléfono vertical/horizontal y tableta sin franjas amarillas ni texto truncado de forma accidental.
+10. **Git y evidencias:** Repositorio público con mínimo 3 commits y capturas vertical, horizontal, tableta y rejilla.
 
 > **Alcance:** no hay navegación ni estado todavía. El botón "Ver ahora" sigue sin hacer nada (Clase 05) y las listas eficientes (`ListView`, `GridView`) se estudian en la Clase 10.
+
+**Entregable final:** un catálogo de cursos desde cero que conserve jerarquía y acciones en teléfono vertical, teléfono horizontal y tableta, con texto ampliado y contenido extenso sin desbordamientos.
 
 ---
 

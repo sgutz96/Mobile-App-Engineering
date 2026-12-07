@@ -34,6 +34,19 @@ Al finalizar, el catálogo tiene un formulario de búsqueda y filtros que muestr
 
 Esta clase empieza desde cero con `flutter create buscador_adopcion` o `flutter create buscador_biblioteca`. Construye un formulario con filtros, validaciones, resultados y estado vacío propio de ese dominio. No continúes la guía turística.
 
+### UX Writing y prevención de errores
+
+El formulario debe ayudar antes, durante y después de una acción:
+
+- etiquetas explícitas y ejemplos que describan el formato;
+- instrucciones antes de que aparezca un error;
+- mensajes que indiquen qué ocurrió y cómo corregirlo;
+- prevención de combinaciones imposibles;
+- estado exitoso que confirme dónde quedaron los resultados;
+- estado vacío distinto de un error técnico.
+
+Las etiquetas no pueden depender solo del marcador de posición; cada campo debe conservar su nombre y estar asociado a su estado de error.
+
 > **Requisito de versión:** Flutter 3.35 o superior (se usan `initialValue` en el menú desplegable e `InputDecorationThemeData`).
 
 ---
@@ -46,14 +59,23 @@ Crea desde cero un proyecto llamado `buscador_adopcion` o `buscador_biblioteca`,
 
 ### Requisitos obligatorios del entregable
 
-1. **Formulario:** Pantalla de búsqueda con un `Form` y **mínimo 4 campos**: título, género (menú desplegable), rango de años y calificación mínima.
-2. **Controladores:** Un `TextEditingController` por campo de texto, liberados en `dispose()`.
-3. **Validación:** Mínimo 3 validadores con **mensajes que digan cómo corregir**, uno de ellos comparando dos campos (año "desde" y "hasta").
-4. **Resultados:** Al validar, se navega a los resultados con las películas filtradas. Incluir el **estado vacío** y el acceso al detalle.
-5. **Usabilidad:** Teclado adecuado para cada dato, un solo botón principal ("Buscar"), botón "Limpiar", estilo de campos desde el tema y sin desbordamientos con el teclado abierto.
-6. **Git y evidencias:** Mínimo **3 commits descriptivos**, sin `build/` ni `.dart_tool/`. En `docs/`: `formulario.png`, `errores.png` y `resultados.png`.
+1. **UX Writing:** Crear instrucciones y mensajes con tono claro, breve y accionable; evitar textos técnicos o culpabilizantes.
+2. **Prevención de errores:** Limitar opciones inválidas, usar teclados adecuados y validar rangos o campos cruzados antes del envío.
+3. **Estados completos:** Diferenciar inicial, escribiendo, error, validando, éxito y resultados vacíos.
+4. **Accesibilidad:** Etiquetas visibles, mensajes asociados al campo, foco legible, contraste y áreas táctiles suficientes.
+5. **Prueba con usuarios:** Pedir a al menos una persona que complete una búsqueda y registrar dónde dudó o no entendió un mensaje.
+6. **Evaluación UX:** Documentar al menos un ajuste realizado después de observar un error o duda.
+
+7. **Formulario:** Pantalla con `Form` y mínimo 4 campos adecuados al dominio elegido.
+8. **Controladores:** Crear controladores en `State` y liberarlos en `dispose()`.
+9. **Validación:** Implementar mínimo 3 validadores con mensajes accionables y una validación cruzada.
+10. **Resultados:** Navegar a resultados válidos, mostrar estado vacío y permitir volver o limpiar.
+11. **Usabilidad:** Usar teclado adecuado, un botón principal, limpiar formulario y evitar desbordamientos con el teclado.
+12. **Git y evidencias:** Mínimo 3 commits y capturas de formulario, errores y resultados.
 
 > **Alcance:** se usa `StatefulWidget` solo para crear y liberar los controladores. `setState` y los filtros que actualizan la lista en vivo se trabajan en la Clase 08.
+
+**Entregable final:** un formulario de adopción o biblioteca desde cero, con UX Writing claro, prevención de errores, estados completos, accesibilidad y evidencia de una prueba breve con usuarios.
 
 ---
 

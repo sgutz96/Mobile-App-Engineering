@@ -21,7 +21,7 @@ En esta clase la interfaz responde a acciones del usuario mediante estado local 
 
 Lograr que la interfaz **reaccione de forma predecible, accesible y limpia a las acciones del usuario**. Se trabajan `StatefulWidget`, `setState`, el **ciclo de vida** de un widget con estado y el principio declarativo central de Flutter: **la interfaz es una función del estado** ($UI = f(\text{estado})$).
 
-Con ello se incorporan al catálogo tres interacciones principales: **botón de favorito**, **contador de votos** y **cambio de vista** (detallada o compacta), junto con un filtro *"Solo favoritas"* y su correspondiente **estado vacío**, preparando la experiencia que acompaña al usuario desde la lista hasta el detalle de cada película.
+En el ejercicio se incorporan tres microinteracciones independientes: **marcar un hábito como completado con deshacer**, **ajustar una racha o contador con límites** y **seleccionar la vista o periodo mostrado**. Cada interacción debe justificar qué comunica al usuario y verificarse con una prueba básica.
 
 Desde los ejes del curso, la sesión conecta **Clean Code** (separar el estado mutable de los datos inmutables y mantener funciones de construcción pequeñas), **UX/UI** (retroalimentación inmediata, redundante y accesible ante cada acción) y **Evaluación de app** (verificación de casos borde, límites y pruebas de usabilidad).
 
@@ -33,22 +33,33 @@ Además del catálogo, diseña tres microinteracciones y explica qué comunica c
 
 Esta clase empieza desde cero con `flutter create seguimiento_habitos`. Implementa tres microinteracciones distintas: completar hoy, ajustar una racha y cambiar una vista. Usa `StatefulWidget` y `setState`; no continúes el ejercicio del torneo ni introduzcas Provider.
 
+### Entregable: tres interacciones justificadas
+
+La entrega debe contener exactamente tres microinteracciones funcionales y documentadas:
+
+1. **Selección/completado:** cambia entre pendiente y completado con forma, texto o ícono, muestra feedback y permite deshacer.
+2. **Contador/racha:** suma y resta con límites claros y un estado deshabilitado cuando no sea válido continuar.
+3. **Cambio de vista o selección:** alterna una vista, filtro o periodo y conserva una selección coherente.
+
+Cada interacción debe incluir propósito UX, respuesta visual, estado inicial, caso límite, accesibilidad y prueba de interacción.
+
 > **Requisito de versión:** Flutter 3.35 o superior.
 
 ## Tarea
 
-### De la Lista al Detalle
+### Seguimiento diario desde cero
 
 Crea desde cero un proyecto llamado `seguimiento_habitos`. Construye una app independiente con `StatefulWidget` para gestionar el estado local del seguimiento diario, sin continuar ni copiar el ejercicio de la Clase 07.
 
 ### Requisitos obligatorios del entregable
 
-1. **Favorito accesible con deshacer:** Cada película tiene un botón de corazón que alterna entre favorita y no favorita. El estado se comunica **sin depender solo del color** (ícono relleno o vacío mediante `isSelected` y `selectedIcon`), incluye `tooltip` dinámico, retroalimentación háptica y confirma con un `SnackBar` que ofrece la acción **"Deshacer"**.
-2. **Contador de votos con límites:** Cada tarjeta detallada incorpora un contador con botones de sumar y restar. El valor **no baja de 0**, el botón de restar aparece **deshabilitado** (`onPressed: null`) en 0, el área táctil cumple al menos $48 \times 48\text{ dp}$ y el cambio se anuncia a lectores de pantalla (`Semantics(liveRegion: true)`).
-3. **Cambio de vista:** Un `SegmentedButton` alterna entre vista **detallada** (tarjetas horizontales con acciones completas) y **compacta** (pósters en cuadrícula). Ambas muestran el estado de favorito y permiten navegar al detalle.
-4. **Filtro y estado vacío accionable:** Un `FilterChip` *"Favoritas"* filtra el catálogo en vivo; cuando no existen coincidencias, se renderiza un **estado vacío** claro que explica qué hacer y ofrece un botón para restaurar la vista completa.
-5. **Análisis UX/UI, evaluación y Clean Code en el README:** Incluir una tabla con **mínimo 4 interacciones** (acción, respuesta del sistema, retroalimentación y consecuencia si faltara), una **prueba de usabilidad con 2 personas** (qué hicieron, dónde dudaron, qué mejorarías) y una sección documentando los **límites del estado local**.
-6. **Git y evidencias:** Mínimo **3 commits semánticos**, repositorio limpio (sin `build/` ni `.dart_tool/`, `flutter analyze` sin errores) y capturas en `docs/`: `favoritos.png`, `vista-compacta.png` y `estado-vacio.png`.
+1. **Completar hábito con deshacer:** Alternar pendiente/completado sin depender solo del color. Comunicar selección con forma, texto o ícono y ofrecer `Tooltip` y `SnackBar` con **"Deshacer"**.
+2. **Racha o contador con límites:** Permitir sumar y restar dentro de límites definidos. El valor no debe bajar de 0, los controles inválidos deben deshabilitarse y el cambio debe anunciarse a lectores de pantalla.
+3. **Cambio de vista o selección:** Usar `SegmentedButton`, `FilterChip` o `ChoiceChip` para cambiar periodo o vista y mostrar la selección actual de forma inmediata.
+4. **Ciclo de vida:** Usar `initState`, liberar recursos en `dispose` y explicar cuándo aplicar `didChangeDependencies`, `mounted` y `setState`.
+5. **Prueba básica de interacción:** Crear al menos una `testWidgets` por microinteracción o una prueba parametrizada que valide selección, límites y cambio de vista.
+6. **Análisis UX/UI:** Incluir una tabla de las tres microinteracciones con acción, propósito, feedback, caso límite y consecuencia si falla; añadir prueba breve con al menos 2 personas.
+7. **Git y evidencias:** Mínimo 3 commits semánticos, `flutter analyze`, `flutter test`, repositorio limpio y capturas de las tres interacciones en `docs/`.
 
 > **Alcance arquitectónico:** El estado vive **dentro de `HomeScreen`** y se pierde al cerrar la aplicación o al navegar a pantallas hermanas que no reciban el dato. Compartir estado global entre pantallas corresponde a la **Clase 09 (`Provider`)** y persistirlo en almacenamiento local a la **Clase 13**. Documentar explícitamente esta frontera forma parte de la evaluación.
 
@@ -67,10 +78,10 @@ La clase aplica principios de interacción que ayudan a que el estado local sea 
 | Criterio | Excelente (1.0) | Aceptable (0.6) | Insuficiente (0.2) | No entrega (0.0) | Puntaje |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | **1. Estado y Clean Code (`setState`)** | `StatefulWidget` bien estructurado; el estado muta únicamente dentro de `setState`; `build` libre de efectos secundarios; métodos de UI desacoplados y legibles. | Funciona, pero muta variables fuera de `setState` o concentra demasiada lógica dentro de `build`. | Algunas interacciones no actualizan la interfaz o causan errores de ciclo de vida. | No implementa estado. | **/ 1.0** |
-| **2. Favorito (UX/UI y accesibilidad)** | Respuesta inmediata, ícono relleno/vacío (`isSelected`), `tooltip` dinámico, `SnackBar` con "Deshacer" idempotente y vibración leve. | Alterna el estado, pero depende solo del color o carece de la opción "Deshacer". | El estado visual no coincide con el conjunto real de favoritas. | No implementa favorito. | **/ 1.0** |
-| **3. Contador y prevención de errores** | Suma y resta protegidas ante valores negativos, botón deshabilitado en 0, área táctil de $48\text{ dp}$ y `Semantics` activo. | Funciona, pero permite valores negativos, tiene área táctil reducida o no anuncia cambios. | El contador se reinicia o se comparte erróneamente entre tarjetas. | No implementa contador. | **/ 1.0** |
-| **4. Cambio de vista, filtro y estado vacío** | Ambas vistas respetan la rejilla responsiva, el filtro opera sin mutar datos base y el estado vacío ofrece mensaje claro y salida. | Falta una de las vistas o el estado vacío no incluye acción de recuperación. | Muestra pantalla en blanco cuando no hay favoritas. | No implementa cambio de vista. | **/ 1.0** |
-| **5. Evaluación UX/UI, Git y evidencias** | Tabla de 4 interacciones bien argumentada, prueba con 2 personas, límites documentados, 3 capturas y $\ge 3$ commits semánticos. | Análisis superficial o falta una evidencia documental/captura. | Archivos subidos manualmente sin historial Git, incluye `build/` o repositorio privado. | No entrega enlace. | **/ 1.0** |
+| **2. Completar y deshacer** | Selección con respuesta inmediata, forma/texto además del color, semántica, `Tooltip` y reversibilidad idempotente. | Alterna el estado, pero falta una forma redundante, tooltip o deshacer. | La interfaz no coincide con el dato interno o no permite recuperar la acción. | No implementa la interacción. | **/ 1.0** |
+| **3. Contador y prevención de errores** | Suma/resta protegidas, límite inferior válido, área táctil de $48\text{ dp}$ y `Semantics` activo. | Funciona, pero permite un estado inválido menor o falta anuncio accesible. | El contador reinicia o comparte valores entre elementos incorrectamente. | No implementa contador o racha. | **/ 1.0** |
+| **4. Cambio de vista o selección** | El control comunica selección, mantiene consistencia interna y cambia el contenido sin mutar datos base ni duplicar estados. | Falta claridad visual, conserva datos redundantes o omite un caso vacío. | El control cambia solo la apariencia o pierde la selección al reconstruir. | No implementa cambio de vista. | **/ 1.0** |
+| **5. Ciclo de vida, pruebas y evidencias** | Tabla de 3 microinteracciones, ciclo de vida documentado, pruebas `testWidgets`, prueba con 2 personas, capturas y commits. | Falta una prueba, evidencia o explicación del ciclo de vida. | Pruebas solo manuales o código sin verificar casos límite. | No entrega pruebas ni evidencias. | **/ 1.0** |
 
 ## Dinámica de clase
 
@@ -711,14 +722,17 @@ En **CineMóvil**, el estado local convierte una vitrina estática en una interf
 
 ### Checklist antes de entregar
 
-- [ ] `HomeScreen` es `StatefulWidget` y todas las mutaciones de estado ocurren dentro de `setState`.
-- [ ] El botón de favorito cambia forma y color (`isSelected` / `selectedIcon`), tiene `tooltip` y `SnackBar` con *"Deshacer"* funcional.
-- [ ] El contador de votos no baja de `0`, deshabilita el botón de restar en `0` y cumple el área táctil mínima de $48\text{ dp}$.
-- [ ] Existen las vistas detallada y compacta funcionando sobre la rejilla responsiva.
-- [ ] El filtro *"Favoritas"* muestra un estado vacío con explicación y botón *"Ver todas"* cuando no hay resultados.
+- [ ] `HomeScreen` es `StatefulWidget` y todas las mutaciones ocurren dentro de `setState`.
+- [ ] Existe una interacción de completar hábito con confirmación y deshacer.
+- [ ] Existe una racha o contador con límites, control deshabilitado y semántica accesible.
+- [ ] Existe una selección o cambio de vista que mantiene consistencia interna.
+- [ ] `initState`, `dispose` y `mounted` están usados o documentados según corresponda.
+- [ ] Hay al menos una prueba de interacción por microinteracción o una prueba parametrizada equivalente.
+- [ ] Se incluyó una prueba breve con al menos 2 personas y un ajuste derivado.
+- [ ] Las tres microinteracciones tienen propósito, feedback y caso límite documentados.
 - [ ] `flutter analyze` finaliza sin errores ni desbordamientos visuales en tema claro y oscuro.
-- [ ] El `README.md` incluye la tabla de 4 interacciones UX/UI, la prueba de usabilidad con 2 personas y los límites del estado local.
-- [ ] El repositorio contiene las 3 capturas en `docs/` y al menos 3 commits semánticos.
+- [ ] `flutter test` verifica selección, límites y cambio de vista.
+- [ ] El repositorio contiene 3 capturas en `docs/` y al menos 3 commits semánticos.
 
 ### Errores frecuentes
 
@@ -751,3 +765,5 @@ En **CineMóvil**, el estado local convierte una vitrina estática en una interf
 - ¿Qué interacción de tu pantalla ofrece una confirmación más clara y cuál podría generar dudas?
 - ¿Qué estado solo pertenece a una pantalla y qué información necesitará compartirse con otras vistas?
 - ¿Qué cambio harías después de observar a una persona usando la interfaz sin instrucciones?
+
+**Entregable final:** un proyecto `seguimiento_habitos` desde cero con tres microinteracciones funcionales y justificadas: selección/completado, racha o contador y cambio de vista o selección.
